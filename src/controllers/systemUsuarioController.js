@@ -9,72 +9,67 @@ class systemUsuarioController {
   // GET - listar usuario por name com paginação 
   static listar = async (req, res) => {
     try {
-      // fazer uma busca no banco de dados por todos os registros em system_usuario
-      const userExists = await prisma.system_usuario.findMany({
-        where: {
-          active: 'Y',
-          email: {
-            contains: '@gmail.com' //like
+      const {
+        usu_nome,
+        usu_tel,
+        usu_email,
+        usu_matricula,
+        usu_cpf
+      } = req.query;
+
+      let filtros = {
+        where:{
+          id: {
+            $ne: null
           }
         },
-
-        // include: {
-        //   system_user_group: {
-        //     select: {
-        //       system_group: {
-        //         select: {
-        //           name: true,
-        //         }
-        //       }
-        //     }
-        //   }
-        // },
-      
-
         select: {
           usu_id: true,
           usu_nome: true,
           usu_tel: true,
-          password: false,
-          active: true,
-          system_user_group: {
-            select: {
-              system_group: {
-                select: {
-                  name: true,
-                }
-              }
-            }
-          },
+          usu_email: true,
+          usu_matricula: true,
+          usu_cpf: true,
+          usu_senha: true
         }
-        }
-      );
+      };
 
-      if (!userExists) {
+      // Filtros
+      if (usu_nome) {
+        // pode aplicar validação antes de incluir o filtro
+        filtros.where.usu_nome = {
+          contains: usu_nome, // Utiliza o 'contains' para simular um 'like'
+        };
+      }
+      
+      const users = await prisma.system_users.findMany(filtros);
+  
+      if (users.length === 0) {
         return res.status(400).json([{
            error: true, 
            code: 400, 
-           message: "Nenhum usuário encontrado" }])
+           message: "Nenhum usuário encontrado" 
+        }]);
       } else {
-        return res.status(200).json(
-          {
-            error: false,
-            code: 200,
-            message: "Usuário encontrado",
-            data: userExists
-      });
+        return res.status(200).json({
+          error: false,
+          code: 200,
+          message: "Usuários encontrados",
+          data: users
+        });
       }
-
+  
     } catch (err) {
-      if (process.env.DEBUG === 'true'){
+      if (process.env.DEBUG === 'true') {
         console.log(err);
       };
       return res.status(500).json([{ 
         error: true, 
         code: 500, 
         message: "Erro interno do Servidor",
-        data: [] }])
-    }
+        data: [] 
+      }]);
+  }
   }
 
   // GET por ID - listar Usuario por ID 
