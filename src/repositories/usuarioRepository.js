@@ -1,16 +1,138 @@
+import { number } from "zod";
 import {prisma} from "../configs/prismaClient.js";
+import bcrypt from 'bcrypt';
+
 
 class usuarioRepository {
-  async create(data) {
-    return await prisma.usuario.create({ data });
+  
+  static async listarUsuarios(filtros) {
+    return await prisma.usuario.findMany({
+        where: filtros,
+        select: {
+            id: true,
+            nome: true,
+            matricula: true,
+            active: true,
+        },
+    });
+}
+
+static async buscarUsuarioPorId(id) {
+  
+    return await prisma.usuario.findUnique({
+        where: { id:id },
+        select: {
+            id: true,
+            nome: true,
+            matricula: true,
+            active: true,
+        },
+    });
+};
+
+static async deletarUsuarioPorId(){
+    return await prisma.usuario.findUnique
+
+}
+
+
+static async buscarId(id) {
+  return await prisma.usuario.findUnique({
+      where: { id:id }
+  });
+};
+
+static async atualizarUsuario(filtro) {
+  return await prisma.usuario.update(filtro);
+};
+
+
+static async buscarGrupoPorId(id) {
+  return await prisma.grupo.findUnique({
+      where: { id },
+      select: {
+          id: true,
+      },
+  });
+};
+
+//lucas que fez
+static async buscarSenha(id){
+  return await prisma.usuario.findUnique({
+    where: { id:id },
+    select: {
+        id: true,
+        matricula: true,
+        senha:true
+    },
+})
+}
+
+
+static async removerDependencias(idAluno) {
+
+  return await prisma.aluno.delete({ where: { id: parseInt(idAluno)} });
+
+}
+
+
+
+
+
+static async buscarUsuarioPorMatricula(filtro){
+  return await prisma.usuario.findFirst(filtro)
+}
+
+
+  static async criarUsuario(data) {
+    data.senha = await bcrypt.hash(data.senha, parseInt(process.env.SALT, 10));
+
+return await prisma.usuario.create({data});
+
+}
+
+
+
+  static async listar_csv() {
+    return await prisma.usuario.findMany({
+      select: {
+        nome: true,
+        matricula: true,
+      },
+    });
   }
 
-  async update(id, data) {
-    return await prisma.usuario.update({ where: { id }, data });
+  static async buscar_turmas() {
+    return await prisma.turma.findMany();
   }
 
-  async delete(id) {
-    return await prisma.usuario.delete({ where: { id } });
+  static async inserir_alunos(insert) {
+    return await prisma.aluno.createMany({
+      data: insert,
+    });
+  }
+
+  static async grupo_alunos() {
+    return await prisma.grupo.findFirst({
+      where: {
+        nome: { contains: "alunos" },
+      },
+    });
+  }
+
+  static async inserir_usuarios(insert) {
+    return await prisma.usuario.create({
+      data: {
+        ...insert,
+      },
+      select: {
+        id: true,
+        nome: true,
+        matricula: true,
+        grupo_id: true,
+        active: true,
+      },
+    });
   }
 
   async findByMatricula(matricula) {
@@ -41,41 +163,38 @@ class usuarioRepository {
   }
 
   async findAll(filtros, page, perPage) {
-    const skip = (page -1) * perPage;
+    const skip = (page - 1) * perPage;
     const take = perPage;
 
     const [users, total] = await Promise.all([
-        prisma.usuario.findMany({
-            ...filtros,
-            skip,
-            take,
-        }),
-        prisma.usuario.count({ where: filtros.where })
-    ])
+      prisma.usuario.findMany({
+        ...filtros,
+        skip,
+        take,
+      }),
+      prisma.usuario.count({ where: filtros.where }),
+    ]);
     return { users, total, page, perPage };
   }
-
-  constructFilters(nome, matricula) {
-    let filtros = {
+  static createFilterUsuario(parametros) {
+    let filtro = {
       where: {
-        active: "Y",
+        ...(parametros.nome && { nome: { contains: parametros.nome } }),
+        ...(parametros.matricula != undefined && {
+          matricula: parametros.matricula,
+        }),
+        ...(parametros.active != undefined && { active: parametros.active }),
       },
       select: {
-        usu_id: true,
-        usu_nome: true,
-        usu_tel: true,
-        usu_email: true,
-        usu_matricula: true,
-        usu_cpf: true,
-        usu_senha: false,
+        id: true,
+        nome: true,
+        senha: true,
+        matricula: true,
+        active: true,
       },
     };
-
-    if (nome) filtros.where.usu_nome = { contains: nome };
-    if (matricula) filtros.where.usu_matricula = { contains: matricula };
-
-    return filtros;
+    return filtro;
   }
 }
 
-export default new usuarioRepository();
+export default usuarioRepository;
