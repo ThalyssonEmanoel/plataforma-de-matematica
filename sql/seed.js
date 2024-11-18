@@ -6,6 +6,7 @@ async function clearDatabase() {
   try {
     await prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 0;`;
     await prisma.$executeRaw`TRUNCATE TABLE permissoes;`;
+    await prisma.$executeRaw`TRUNCATE TABLE feito;`;
     await prisma.$executeRaw`TRUNCATE TABLE rota;`;
     await prisma.$executeRaw`TRUNCATE TABLE grupo;`;
     await prisma.$executeRaw`TRUNCATE TABLE usuario;`;

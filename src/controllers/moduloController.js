@@ -37,7 +37,6 @@ class ModuloController{
     static listarPorId = async (req, res) => {
       try {
         const id = { id: req.params.id };
-        console.log(id)
         const response = await moduloService.listarPorId(parseInt(id.id));
        
         return sendResponse(res,200, {data:response});
@@ -82,7 +81,6 @@ class ModuloController{
       return sendResponse(res,201, {data: response});
 
     } catch (err) {
-      console.error(err)
         if(err instanceof ZodError){
           return sendError(res,400,err.errors[0].message);
   
@@ -104,7 +102,6 @@ class ModuloController{
       return sendResponse(res,200, {data:response});
 
   } catch (err) {
-    console.error(err)
       if(err instanceof ZodError){
           return sendError(res,400,err.errors[0].message);
   
@@ -142,7 +139,6 @@ class ModuloController{
 
       return sendResponse(res,200, {data: response});
     } catch (err) {
-      console.error(err)
 
         if(err instanceof ZodError){
           return sendError(res,400,err.errors[0].message);

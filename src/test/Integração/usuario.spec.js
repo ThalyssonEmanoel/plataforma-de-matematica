@@ -212,8 +212,6 @@ describe('PATCH /usuario - Atualizar usuário', () => {
           grupo_id: 2                  
         });
       
-      console.log(req.body);
-  
    
       expect(req.body.error).toEqual(false);
       expect(req.status).toBe(200); 

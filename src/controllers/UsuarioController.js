@@ -76,7 +76,6 @@ static atualizar = async (req, res) => {
 
     return sendResponse(res, 200, { data: usuario });
   } catch (err) {
-console.log(err)
 
     if (err instanceof ZodError) {
       return sendError(res, 400, err.errors[0].message);

@@ -362,7 +362,6 @@ describe('DELETE /aula/:id - Dele uma aula através do id dela.', () => {
             .delete("/aula/"+aula_id_criado)
             .set("Accept", "application/json")
             .set("Authorization", `Bearer ${token}`)
-        console.log(res.body)
 
         expect(res.status).toBe(200);
         expect(res.body.code).toBe(200);

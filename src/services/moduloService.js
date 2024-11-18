@@ -48,7 +48,6 @@ class ModuloService {
             }
 
             const turma = await moduloRepository.turma_exist(moduloResponse.turma_id)
-            console.log(turma)
             if (!turma) {
                 throw new Error("A turma informada não existe.");
             }

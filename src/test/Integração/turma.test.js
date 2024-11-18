@@ -44,7 +44,7 @@ describe('GET /turma - Listar todas as turmas.', () => {
             .query({
                 nome: "nome que não existe no banco"
             });
-            console.log(res.body)
+
 
 
         expect(res.body.error).toBe(true);

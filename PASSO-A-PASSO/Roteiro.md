@@ -1,5 +1,7 @@
 # Instalação de Dependências
 
+//node ./sql/seed.js && eu tirei quando fui rodar o coverage pois estava dando problema no meu coverage isso é do packetjson, quando o seed tiver sem problemas eu coloco novamente
+
 - __(Thalysson)__ Hove um problema na instalação do pacote Sharp no meu computador, na hora de executar o comando `npm run dev`, a versão miníma que o node deve estar é 20.3.0,ou seja, atualize ou mude de versão do node e vá
 na parte de __Sharp Problem__ 
 
