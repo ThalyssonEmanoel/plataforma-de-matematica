@@ -60,32 +60,35 @@ describe('aula Controller',  () => {
         });
     });    
     
-//     describe('POST /aula', () => {
-//         it('Deve retornar erro 500 para erros desconhecidos', async () => {
-//             AulaService.create.mockRejectedValue(new Error('Ocorreu um erro interno no servidor!'));
-    
-//             const response = await request(app)
-//                 .post('/usuario')
-//                 .send({
-//                     titulo: faker.commerce.productName(), 
-//                     modulo_id: 2,
-//                     video: faker.internet.url(), 
-//                     descricao: faker.commerce.productMaterial(), 
-//                     pdf_questoes: "questoes1.pdf", 
-//                     pdf_resolucao: "gabarito1.pdf"
-//                 })
-            
-// console.log(response.body)
-
-//             expect(AulaService.create).toHaveBeenCalled();
-//             expect(response.body.data).toBeDefined();
-//             expect(response.body.error).toBeDefined();
-//             expect(response.body.code).toBeDefined();
-//             expect(response.body.message).toBeDefined();
-//             expect(response.body.errors).toBeDefined();
-//             expect(response.body.errors[0].message).toBeDefined();
-//         });
-//     });
+    describe('POST /aula', () => {
+        it('Deve retornar erro 500 para erros desconhecidos', async () => {
+          // Mockando o erro no serviço
+          AulaService.create.mockRejectedValue(new Error('Ocorreu um erro interno no servidor!'));
+      
+          // Enviando a requisição
+          const response = await request(app)
+            .post('/aula')
+            .send({
+              titulo: faker.commerce.productName(),
+              modulo_id: 2,
+              video: faker.internet.url(),
+              descricao: faker.commerce.productMaterial(),
+              pdf_questoes: "gabarito1.pdf",
+              pdf_resolucao: "gabarito1.pdf"
+            });
+      
+          console.log(response.body);
+      
+          // Verificando se o mock foi chamado
+          expect(AulaService.create).toHaveBeenCalled();
+      
+          // Verificando a resposta de erro 500
+          expect(response.status).toBe(500);
+          expect(response.body.message).toBe('Ocorreu um erro interno no servidor!');
+          expect(response.body.error).toBe(true);
+        });
+      });
+      
 
     // describe('patch /aula',  () => {
     //     it('Deve retornar erro 400 para erros do zod', async () => {
