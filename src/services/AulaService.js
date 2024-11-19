@@ -93,7 +93,15 @@ class AulaService {
   }
 
   static async create(parametros) {
-    const insert = AulaSchema.schemaInsert.parse(parametros);
+    let insert;
+    try {
+      insert = AulaSchema.schemaInsert.parse(parametros);
+    } catch (error) {
+      if (error instanceof ZodError) {
+        throw new ValidationError("Erro de validação: " + error.errors.map(e => e.message).join(", "));
+      }
+      throw error;
+    }
 
     const modulo = await AulaRepository.modulo_exist(insert.modulo_id);
     if (!modulo) {
