@@ -1,28 +1,11 @@
 import path from "path";
 import request from 'supertest';
 import app from '../../app';
+import express from 'express';
 import turmaService from "../../services/turmaService";
 import { ZodError } from 'zod';
 import faker from 'faker-br';
 jest.mock('../../services/turmaService');
-
-// describe('turma Controller',  () => {
-//     describe('GET /turma',  () => {
-//         describe("500",()=>{
-//             it("Dever retornar o erro 500 ao listar turmas",async ()=> {
-//                 turmaService.listar.mockRejectedValue(new Error('Erro desconhecido'));
-
-//                 const response = await request(app).get('/turma')
-
-//                 expect(turmaService.listar).toHaveBeenCalled();
-//                 expect(response.status).toBe(500);
-//                 expect(response.body.data).toBeDefined();
-//                 expect(response.body.message).toBeDefined();
-//                 expect(response.body.error).toEqual(true);
-
-//             });
-//         });
-//     });
 
     describe('GET ID /turma',  () => {
         describe("500",()=>{
@@ -56,7 +39,21 @@ jest.mock('../../services/turmaService');
         
                 });
             });
-        });  
+        // describe('GET /turma', () => {
+        //   describe("500", () => {
+        //     it("Dever retornar o erro 500 ao listar turmas", async () => {
+        //       turmaService.listar.mockRejectedValue(new Error('Erro desconhecido'));
 
-        
+        //       const response = await request(app).get('/turma');
+
+        //       expect(turmaService.listar).toHaveBeenCalled();
+        //       expect(response.status).toBe(500);
+        //       expect(response.body.data).toBeDefined();
+        //       expect(response.body.message).toBeDefined();
+        //       expect(response.body.error).toEqual(true);
+        //     });
+        //   });
+        // });
+        // });  
     });
+});
