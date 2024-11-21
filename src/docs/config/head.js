@@ -29,9 +29,9 @@ const getSwaggerOptions = () => {
         swaggerDefinition: {
             openapi: "3.0.0",
             info: {
-                title: "API AUTH SGBD",
+                title: "Plataforma de matemática",
                 version: "1.0-alpha",
-                description: "API AUTH SGBD\n\nÉ necessário autenticar com token JWT antes de utilizar a maioria das rotas, faça isso na rota /login com uma matricula e senha válidas.",
+                description: "Plataforma de matemática\n\nÉ necessário autenticar com token JWT antes de utilizar as rotas, a rota /login deverá ser feita utilizando uma matricula e senha válidas.",
             },
             servers: getServersInCorrectOrder(),
             tags: [
@@ -40,11 +40,11 @@ const getSwaggerOptions = () => {
                     description: "Rotas para autenticação"
                 },
                 {
-                    name: "Aula",
+                    name: "Aulas",
                     description: "Rotas para gestão de aulas"
                 },
                 {
-                    name: "Modulo",
+                    name: "Módulos",
                     description: "Rotas para gestão de modulos"
                 },
                 {
@@ -57,7 +57,7 @@ const getSwaggerOptions = () => {
                 },
                 {
                     name: "Usuários/csv", 
-                    description: "Rotas para gestão de usuários"
+                    description: "Rotas para inserir usuários utilizando um arquivo no formato CSV"
                 },
             ],
             paths: {

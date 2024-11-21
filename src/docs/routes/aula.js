@@ -5,8 +5,8 @@ import { request } from "https";
 const aulaRoutes = {
     "/aula": {
         get: {
-            tags: ["Aula"],
-            summary: "Lista aulas de acordo com o filtro ou mostra todas as aulas paginadas.",
+            tags: ["Aulas"],
+            summary: "Lista aulas de acordo com o filtro.",
             security: [{ bearerAuth: [] }],
             parameters: [
                 {
@@ -89,7 +89,7 @@ const aulaRoutes = {
             }
         },
         post: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Cria uma aula e salva seus arquivos pdf na api.",
             security: [{ bearerAuth: [] }],
             requestBody: {
@@ -165,7 +165,7 @@ const aulaRoutes = {
     },
     "/aula/{id}": {  
         get: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Busca uma aula pelo ID.",
             security: [{ bearerAuth: [] }],
             parameters: [
@@ -211,7 +211,7 @@ const aulaRoutes = {
             }
         },
         patch: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Atualiza uma aula pelo ID.",
             security: [{ bearerAuth: [] }],
             parameters: [
@@ -295,7 +295,7 @@ const aulaRoutes = {
             }
         },
         delete: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Deleta uma aula pelo ID.",
             security: [{ bearerAuth: [] }],
             parameters: [
@@ -343,8 +343,8 @@ const aulaRoutes = {
     },
     "/aula/arquivo/{fileName}": {
         get: {
-            tags: ["Aula"],
-            summary: "busca arquivos pdf na api.",
+            tags: ["Aulas"],
+            summary: "Busca arquivos pdf na api.",
             security: [{ bearerAuth: [] }],
             parameters: [
                 {
@@ -385,8 +385,8 @@ const aulaRoutes = {
     },
     "/aula/status": {
         post: {
-            tags: ["Aula"],
-            summary: "Coloca uma aula com o status de feita para um certo aluno.",
+            tags: ["Aulas"],
+            summary: "Coloca uma aula com o status de feito para um certo aluno.",
             security: [{ bearerAuth: [] }],
             requestBody: {
                 content: {
