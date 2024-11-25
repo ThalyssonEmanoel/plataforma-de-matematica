@@ -1,7 +1,9 @@
 import env from "dotenv";
 import turmaService from "../services/turmaService.js"
 import { ZodError } from "zod";
-import { messages, sendError, sendResponse } from "../utils/messages.js";
+import { sendError, sendResponse } from "../utils/messages.js";
+import { APIErro } from "../utils/ApiError.js";
+import { zodCommon } from "../utils/zodCommonError.js";
 
 env.config();
 
@@ -19,12 +21,12 @@ class TurmaController{
 
     } catch (err) {
       
-        if(err instanceof Error ){
-          return sendError(res,404,["nem um modulo foi encontrado."]);
-  
-        }else{
-          return sendError(res,500,"Ocorreu um erro interno no servidor!");
-        }
+      if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
   };
 
@@ -37,15 +39,15 @@ class TurmaController{
 
     } catch (err) {
 
-        if(err instanceof ZodError){
-          return sendError(res,400,err.errors[0].message);
-  
-        }else if(err.message ===  "nenhuma turma foi encontrada."){
-          return sendError(res,404,["Nenhuma turma foi encontrada."]);
-  
-        }else{
-          return sendError(res,500,"Ocorreu um erro interno no servidor!");
-        }
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
+
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
    
   };
@@ -62,15 +64,15 @@ class TurmaController{
 
     } catch (err) {
 
-        if(err instanceof ZodError){
-          return sendError(res,400,err.errors[0].message);
-  
-        }else if(err.message == "O recurso solicitado não foi encontrado no servidor." ){
-          return sendError(res,404,["O recurso solicitado não foi encontrado no servidor."]);
-  
-        }else{
-          return sendError(res,500,"Ocorreu um erro interno no servidor!");
-        }
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
+
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
   }
 }

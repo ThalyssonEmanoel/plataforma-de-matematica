@@ -2,6 +2,8 @@ import env from "dotenv";
 import { sendError, sendResponse } from "../utils/messages.js";
 import moduloService from "../services/moduloService.js";
 import { ZodError } from "zod";
+import { APIErro } from "../utils/ApiError.js";
+import { zodCommon } from "../utils/zodCommonError.js";
 
 env.config()
 
@@ -21,16 +23,15 @@ class ModuloController{
 
     } catch (err) {
 
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
 
-        if(err instanceof ZodError){
-          return sendError(res,400,err.errors[0].message);
-  
-        }else if(err.message == "nem um modulo foi encontrado." ){
-          return sendError(res,404,["nem um modulo foi encontrado."]);
-  
-        }else{
-          return sendError(res,500,"Ocorreu um erro interno no servidor!");
-        }
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
   };
 
@@ -43,19 +44,17 @@ class ModuloController{
         return sendResponse(res,200, {data:response});
   
       } catch (err) {
+
+        if (err instanceof ZodError) {
+          return sendError(res, 400, await zodCommon(err));
   
+        } else if (err instanceof APIErro) {
+          const { code, errors } = err.toJson();
+          return sendError(res, code, ...errors);
+        }
   
-          if(err instanceof ZodError){
-            return sendError(res,400,err.errors[0].message);
-    
-          }else if(err.message == "nem um modulo foi encontrado." ){
-            return sendError(res,404,["nem um modulo foi encontrado."]);
-    
-          }else{
-            return sendError(res,500,"Ocorreu um erro interno no servidor!");
-          }
+        return sendError(res, 500, "Ocorreu um erro interno no servidor!");
       }
-     
     };
 
   //POST
@@ -82,19 +81,17 @@ class ModuloController{
       return sendResponse(res,201, {data: response});
 
     } catch (err) {
-      console.error(err)
-        if(err instanceof ZodError){
-          return sendError(res,400,err.errors[0].message);
-  
-        }else if(err.message == "Arquivo não é uma imagem." ){
-          return sendError(res,400,[err.message]);
-  
-        }else if(err.message == "A turma informada não existe." ){
-          return sendError(res,404,[err.message]);
-  
-        }else{
-          return sendError(res,500,"Ocorreu um erro interno no servidor!");
-        }
+      
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
+
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+    
     }
   };    
 
@@ -104,16 +101,16 @@ class ModuloController{
       return sendResponse(res,200, {data:response});
 
   } catch (err) {
-    console.error(err)
-      if(err instanceof ZodError){
-          return sendError(res,400,err.errors[0].message);
+    if (err instanceof ZodError) {
+      return sendError(res, 400, await zodCommon(err));
+
+    } else if (err instanceof APIErro) {
+      const { code, errors } = err.toJson();
+      return sendError(res, code, ...errors);
+    }
+
+    return sendError(res, 500, "Ocorreu um erro interno no servidor!");
   
-      }else if(err.message == "Modulo não existe." ){
-          return sendError(res,404,[err.message]);
-  
-      }else{
-          return sendError(res,500,"Ocorreu um erro interno no servidor!");
-      }
     }
   }
 
@@ -142,23 +139,15 @@ class ModuloController{
 
       return sendResponse(res,200, {data: response});
     } catch (err) {
-      console.error(err)
-
-        if(err instanceof ZodError){
-          return sendError(res,400,err.errors[0].message);
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
   
-        }else if(err.message == "O modulo não existe." ){
-          return sendError(res,404,[err.message]);
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
   
-        }else if(err.message == "Arquivo não é uma imagem." ){
-          return sendError(res,400,[err.message]);
-  
-        }else if(err.message == "A turma informada não existe." ){
-          return sendError(res,404,[err.message]);
-  
-        }else{
-          return sendError(res,500,"Ocorreu um erro interno no servidor!");
-        }
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
   }
 }
