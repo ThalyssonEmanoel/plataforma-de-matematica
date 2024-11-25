@@ -114,7 +114,7 @@ class ModuloController{
     }
   }
 
-    // PUT
+  
   static atualizar = async (req, res) => {
     try {
       const generateRandomNumber = () => Math.floor(Math.random() * 1000) + 1;

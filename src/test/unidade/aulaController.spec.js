@@ -86,29 +86,24 @@ describe('aula Controller',  () => {
         });
     });
 
-    // describe('post /aula inserir', () => {
-    //     it('Deve retornar erro 400 quando tiver parametros errado erro do zod', async () => {
-    //         AulaService.create.mockRejectedValue(new ZodError([{ message: 'sintax com erro' }]));
     
-    //         const response = await request(app)
-    //             .post('/aula')
-    //             .send({titulo: faker.commerce.productName(), 
-    //                 video: faker.internet.url(), 
-    //                 descricao: faker.commerce.productMaterial(), 
-    //                 pdf_questoes: true, 
-    //                 pdf_resolucao: "gabarito1.pdf" });
-            
-    //                 console.log(response.body)
-    //         expect(AulaService.create).toHaveBeenCalled();
-    //         expect(response.status).toBe(400);
-    //         expect(response.body.data).toBeDefined();
-    //         expect(response.body.error).toBeDefined();
-    //         expect(response.body.code).toBeDefined();
-    //         expect(response.body.message).toBeDefined();
-    //         expect(response.body.errors).toBeDefined();
-    //     });
-    // });
+    describe('deletar /aula',  () => {
+        describe("500",()=>{
+            it("Dever retornar o erro 500 ao tentar deletar uma aula",async ()=> {
+                AulaService.deletar.mockRejectedValue(new Error('Erro desconhecido'));
     
+                const response = await request(app).delete('/aula/4')
+    
+    
+                expect(AulaService.deletar).toHaveBeenCalled();
+                expect(response.status).toBe(500);
+                expect(response.body.data).toBeDefined();
+                expect(response.body.message).toBeDefined();
+                expect(response.body.error).toEqual(true);
+    
+            });
+        });
 
+});
 });
 
