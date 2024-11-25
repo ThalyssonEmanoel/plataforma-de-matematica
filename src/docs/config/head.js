@@ -37,27 +37,27 @@ const getSwaggerOptions = () => {
             tags: [
                 {
                     name: "Login",
-                    description: "Rotas para autenticação"
+                    description: "Rota para autenticação"
                 },
                 {
                     name: "Aulas",
-                    description: "Rotas para gestão de aulas"
+                    description: "Rota para gestão de aulas"
                 },
                 {
                     name: "Módulos",
-                    description: "Rotas para gestão de modulos"
+                    description: "Rota para gestão de módulos"
                 },
                 {
                     name: "Turmas",
-                    description: "Rotas para gestão de turmas"
+                    description: "Rota para gestão de turmas"
                 },
                 {
                     name: "Usuários", 
-                    description: "Rotas para gestão de usuários"
+                    description: "Rota para gestão de usuários"
                 },
                 {
                     name: "Usuários/csv", 
-                    description: "Rotas para inserir usuários utilizando um arquivo no formato CSV"
+                    description: "Rota para inserir usuários utilizando um arquivo no formato CSV"
                 },
             ],
             paths: {

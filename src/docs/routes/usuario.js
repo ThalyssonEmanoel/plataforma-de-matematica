@@ -3,7 +3,7 @@ const usuarioRoutes = {
     "/usuario": {
         get:{
             tags:["Usuários"],
-            summary:"Lista todos os usuarios",
+            summary:"Lista todos os usuários",
             security: [{ bearerAuth: [] }],
             parameters:[
                 {
@@ -99,7 +99,7 @@ const usuarioRoutes = {
     "/usuario/{id}": {
         get: {
             tags: ["Usuários"],
-            summary: "Lista todos os usuario",
+            summary: "Lista um usuário pelo id dele",
             security: [{ bearerAuth: [] }],
             parameters: [
                 {

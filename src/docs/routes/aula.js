@@ -6,7 +6,7 @@ const aulaRoutes = {
     "/aula": {
         get: {
             tags: ["Aulas"],
-            summary: "Lista aulas de acordo com o filtro.",
+            summary: "Lista as aulas de acordo com o filtro.",
             security: [{ bearerAuth: [] }],
             parameters: [
                 {
@@ -344,7 +344,7 @@ const aulaRoutes = {
     "/aula/arquivo/{fileName}": {
         get: {
             tags: ["Aulas"],
-            summary: "Busca arquivos pdf na api.",
+            summary: "Busca arquivos em pdf na api.",
             security: [{ bearerAuth: [] }],
             parameters: [
                 {
@@ -386,7 +386,7 @@ const aulaRoutes = {
     "/aula/status": {
         post: {
             tags: ["Aulas"],
-            summary: "Coloca uma aula com o status de feito para um certo aluno.",
+            summary: "Coloca uma aula com o status \"feito\" para um aluno específico.",
             security: [{ bearerAuth: [] }],
             requestBody: {
                 content: {

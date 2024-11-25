@@ -16,7 +16,7 @@ const moduloRoutes = {
                 {
                     name: "titulo",
                     in: "query",
-                    description: "título do modulo.",
+                    description: "título do módulo.",
                     schema: {
                         type: "string"
                     }
@@ -24,7 +24,7 @@ const moduloRoutes = {
                 {
                     name: "descricao",
                     in: "query",
-                    description: "descricao do modulo.",
+                    description: "descricao do módulo.",
                     schema: {
                         type: "string"
                     }
@@ -64,7 +64,7 @@ const moduloRoutes = {
     
         post: {
             tags: ["Módulos"],
-            summary: "Cria um modulo e salva sua imagem na api",
+            summary: "Cria um módulo e salva sua imagem na api",
             security: [{ bearerAuth: [] }],
             requestBody: {
                 content: {
