@@ -3,6 +3,8 @@ import AulaService from "../services/AulaService.js";
 import path from "path";
 import { sendError, sendResponse } from "../utils/messages.js";
 import { ZodError } from 'zod';
+import { APIErro } from "../utils/ApiError.js";
+import { zodCommon } from "../utils/zodCommonError.js";
 
 env.config();
 
@@ -31,15 +33,17 @@ class AulaController {
       return sendResponse(res, 200, { data: aulaExist });
 
     } catch (err) {
+
       if (err instanceof ZodError) {
-        return sendError(res, 400, err.errors[0].message);
+        return sendError(res, 400, await zodCommon(err));
 
-      } else if (err.message == "Nenhuma aula encontrada.") {
-        return sendError(res, 404, ["Nenhuma aula encontrada."]);
-
-      } else {
-        return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
       }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+      
     }
   };
 
@@ -53,14 +57,14 @@ class AulaController {
     } catch (err) {
 
       if (err instanceof ZodError) {
-        return sendError(res, 400, err.errors[0].message);
+        return sendError(res, 400, await zodCommon(err));
 
-      } else if (err.message == "Nenhuma aula encontrada.") {
-        return sendError(res, 404, ["Nenhuma aula encontrada."]);
-
-      } else {
-        return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
       }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
   };
 
@@ -77,15 +81,17 @@ class AulaController {
       return sendResponse(res, 200, { data: aula });
 
     } catch (err) {
+
       if (err instanceof ZodError) {
-        return sendError(res, 400, err.errors[0].message);
+        return sendError(res, 400, await zodCommon(err));
 
-      } else if (err.message == "Nenhuma aula encontrada.") {
-        return sendError(res, 404, ["Nenhuma aula encontrada."]);
-
-      } else {
-        return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
       }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+    
     }
   }
 
@@ -109,14 +115,15 @@ class AulaController {
     } catch (err) {
 
       if (err instanceof ZodError) {
-        return sendError(res, 400, [err.errors[0].message, err.errors[0].path]);
+        return sendError(res, 400, await zodCommon(err));
 
-      } else if (err.message == "O modulo informado não existe.") {
-        return sendError(res, 404, [err.message]);
-
-      } else {
-        return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
       }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+
     }
   }
 
@@ -134,16 +141,15 @@ class AulaController {
       return sendResponse(res, 201, { data: feitoDone });
 
     } catch (err) {
-
       if (err instanceof ZodError) {
-        return sendError(res, 400, err.errors[0].message);
+        return sendError(res, 400, await zodCommon(err));
 
-      } else if (err.message == "A aula já foi assistida.") {
-        return sendError(res, 404, ["A aula já foi assistida."]);
-
-      } else {
-        return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
       }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
   };
 
@@ -174,16 +180,16 @@ class AulaController {
       return sendResponse(res, 200, { data: aulaDeletada } );
 
     } catch (err) {
-      console.error(err)
+      
       if (err instanceof ZodError) {
-        return sendError(res, 400, err.errors[0].message);
+        return sendError(res, 400, await zodCommon(err));
 
-      } else if (err.message == "Nenhuma aula encontrada.") {
-        return sendError(res, 404, ["Nenhuma aula encontrada."]);
-
-      } else {
-        return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
       }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
   };
 }
