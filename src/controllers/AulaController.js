@@ -91,34 +91,45 @@ class AulaController {
 
   static inserir = async (req, res) => {
     try {
+      console.log(res.body);
       const files = req.files;
-
+  
+      // Verificação de files
+      const pdf_questoes = files && files.pdf_questoes ? files.pdf_questoes[0].filename : undefined;
+      const pdf_resolucao = files && files.pdf_resolucao ? files.pdf_resolucao[0].filename : undefined;
+  
+      // Validação de módulo_id
+      if (!req.body.modulo_id) {
+        return sendError(res, 400, ['modulo_id é obrigatório']);
+      }
+  
       const parametros = {
         modulo_id: req.body.modulo_id,
-        titulo: req.body.titulo == '' ? undefined : req.body.titulo,
+        titulo: req.body.titulo === '' ? undefined : req.body.titulo,
         video: req.body.video,
-        descricao: req.body.descricao == '' ? undefined : req.body.descricao,
-        pdf_questoes: files.pdf_questoes ? files.pdf_questoes[0].filename : undefined,
-        pdf_resolucao: files.pdf_resolucao ? files.pdf_resolucao[0].filename : undefined
+        descricao: req.body.descricao === '' ? undefined : req.body.descricao,
+        pdf_questoes,
+        pdf_resolucao
       };
-
-      const questaoCreate = await AulaService.create(parametros)
-
+  
+      const questaoCreate = await AulaService.create(parametros);
+  
       return sendResponse(res, 201, { data: questaoCreate });
-
+  
     } catch (err) {
-
+      console.error("Erro inesperado:", err);
+  
       if (err instanceof ZodError) {
-        return sendError(res, 400, [err.errors[0].message, err.errors[0].path]);
-
-      } else if (err.message == "O modulo informado não existe.") {
+        const errorMessages = err.errors.map(e => `${e.path.join('.')} - ${e.message}`);
+        return sendError(res, 400, errorMessages);
+      } else if (err.message === "O modulo informado não existe.") {
         return sendError(res, 404, [err.message]);
-
       } else {
         return sendError(res, 500, "Ocorreu um erro interno no servidor!");
       }
     }
-  }
+  };
+  
 
   static feito_status = async (req, res) => {
     try {

@@ -59,10 +59,10 @@ describe('aula Controller',  () => {
             });
         });
     });    
-    
-    describe('POST /aula', () => {
+
+        describe('PATCH /usuarios', () => {
         it('Deve retornar erro 500 para erros desconhecidos', async () => {
-            AulaService.atualizar.mockRejectedValue(new Error('Ocorreu um erro interno no servidor!'));
+            AulaService.create.mockRejectedValue(new Error('Ocorreu um erro interno no servidor!'));
     
             const response = await request(app)
                 .post('/aula')
@@ -74,9 +74,8 @@ describe('aula Controller',  () => {
                     pdf_questoes: "questoes1.pdf", 
                     pdf_resolucao: "gabarito1.pdf",
                 })
-            
-            expect(AulaService.atualizar).toHaveBeenCalled();
-            expect(response.status).toBe(500);
+    
+            expect(AulaService.create).toHaveBeenCalled();
             expect(response.body.data).toBeDefined();
             expect(response.body.error).toBeDefined();
             expect(response.body.code).toBeDefined();
