@@ -1,6 +1,7 @@
 // Importando as dependências e mockando o moduloRepository
 import moduloService from "../../services/moduloService.js";
 import moduloRepository from '../../repositories/moduloRepository.js';
+import { APIErro } from "../../utils/ApiError.js";
 
 // Mock dos métodos do moduloRepository
 jest.mock('../../repositories/moduloRepository.js', () => ({
@@ -40,7 +41,7 @@ describe('ModuloService', () => {
             moduloRepository.constructFilters.mockReturnValue(filtro);
             moduloRepository.listar.mockResolvedValue([]);
 
-            await expect(moduloService.listar(filtro)).rejects.toThrow("nem um modulo foi encontrado.");
+            await expect(moduloService.listar(filtro)).rejects.toBeInstanceOf(APIErro);
         });
     });
 
@@ -65,7 +66,7 @@ describe('ModuloService', () => {
             moduloRepository.constructFilters.mockReturnValue({ id });
             moduloRepository.listarPorId.mockResolvedValue(null);
 
-            await expect(moduloService.listarPorId(id)).rejects.toThrow("nem um modulo foi encontrado.");
+            await expect(moduloService.listarPorId(id)).rejects.toBeInstanceOf(APIErro);
         });
     });
 
@@ -76,7 +77,7 @@ describe('ModuloService', () => {
             const file = { mimetype: 'application/pdf' }; // Arquivo não é uma imagem
             const imageUrl = 'http://example.com/imagem.png';
 
-            await expect(moduloService.inserir(data, file, imageUrl)).rejects.toThrow("Arquivo não é uma imagem.");
+            await expect(moduloService.inserir(data, file, imageUrl)).rejects.toBeInstanceOf(APIErro);
         });
     });
 
@@ -102,7 +103,7 @@ describe('ModuloService', () => {
             moduloRepository.constructFilters.mockReturnValue({ id });
             moduloRepository.listarPorId.mockResolvedValue(null);
 
-            await expect(moduloService.deletar(id)).rejects.toThrow("Modulo não existe.");
+            await expect(moduloService.deletar(id)).rejects.toBeInstanceOf(APIErro);
         });
     });
 });

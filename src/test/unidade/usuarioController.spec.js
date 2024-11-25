@@ -2,6 +2,7 @@ import path from "path";
 import request from 'supertest';
 import app from '../../app'; // Certifique-se de ajustar o caminho para o seu arquivo de aplicação
 import UsuarioService from '../../services/usuarioService';
+import { APIErro } from "../../utils/ApiError";
 jest.mock('../../services/usuarioService');
 
 
@@ -80,7 +81,7 @@ describe('Usuario Controller',  () => {
 
 describe('patch /usuarios', () => {
     it('Deve retornar erro 400 quando já existe um usuário com essa matrícula', async () => {
-        UsuarioService.atualizar.mockRejectedValue(new Error('já existe um usuário com essa matrícula'));
+        UsuarioService.atualizar.mockRejectedValue(new APIErro( 400 ,[{message: "já existe um usuário com essa matrícula",}]));
 
         const response = await request(app)
             .patch('/usuario/3')
