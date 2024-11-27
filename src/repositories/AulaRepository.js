@@ -110,6 +110,19 @@ class AulaRepository {
     return await prisma.feito.create({data});
   }
 
+  static async buscarAluno(id) {
+  
+    return await prisma.usuario.findFirst({
+        where: { id:id },
+        select: {
+            id: true,
+            nome: true,
+            matricula: true,
+            active: true,
+        },
+    });
+};
+
 }
   
 
