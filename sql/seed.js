@@ -5,6 +5,8 @@ import bcrypt from 'bcryptjs';
 async function clearDatabase() {
   try {
     await prisma.$executeRaw`SET FOREIGN_KEY_CHECKS = 0;`;
+    await prisma.$executeRaw`TRUNCATE TABLE arquivos;`;
+    await prisma.$executeRaw`TRUNCATE TABLE feito;`;
     await prisma.$executeRaw`TRUNCATE TABLE permissoes;`;
     await prisma.$executeRaw`TRUNCATE TABLE rota;`;
     await prisma.$executeRaw`TRUNCATE TABLE grupo;`;
@@ -137,6 +139,36 @@ async function seedDatabase() {
         { modulo_id: 6, titulo: 'Aula 2.2', video: faker.internet.url(), pdf_questoes: faker.internet.url(), pdf_resolucao: faker.internet.url(), descricao: 'Descrição da Aula 2.2 do 3º Ano' },
       ],
     });
+
+    // Inserindo dados na tabela `arquivos`
+const arquivos = await prisma.arquivos.createMany({
+  data: [
+    { aula_id: 1, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 1, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 2, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 2, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 3, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 3, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 4, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 4, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 5, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 5, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 6, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 6, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 7, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 7, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 8, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 8, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 9, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 9, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 10, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 10, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 11, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 11, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+    { aula_id: 12, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+    { aula_id: 12, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+  ],
+});
 
     // Inserindo dados na tabela `professor`
     const professores = await prisma.professor.createMany({

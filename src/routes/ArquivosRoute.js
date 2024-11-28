@@ -1,0 +1,51 @@
+import { sendError } from "../utils/messages.js";
+import path from "path";
+import fs from 'fs'
+import ArquivosController from "../controllers/arquivosController.js";
+import express from "express"
+const router = express.Router();
+
+import AuthMiddleware from "../middlewares/AuthMiddleware.js";
+import PermissaoMiddleware from "../middlewares/permissaoMiddleware.js";
+
+import multer from "multer";
+
+const fileFilter = (req, file, cb) => {
+    const allowedTypes = [
+        'application/pdf', // PDF
+        'application/msword', // DOC
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document', // DOCX
+    ];
+
+    if (allowedTypes.includes(file.mimetype)) {
+        cb(null, true);
+    } else {
+        cb(new Error('Tipo de arquivo enviado não é suportado. Envie no formato: .PDF, .DOC, .DOCX'));
+    }
+};
+
+const upload = multer({
+    storage: multer.memoryStorage(), 
+    fileFilter,
+    limits: { fileSize: 20 * 1024 * 1024 }, 
+}).fields([
+    { name: 'conteudo', maxCount: 10 }, 
+    { name: 'gabarito', maxCount: 10 }, 
+]);
+
+
+router
+    router.get("/arquivos", ArquivosController.listar)
+    router.get('/arquivos/*', ArquivosController.buscar_arquivo);
+    router.post(
+        '/arquivos',
+        upload,
+        (req, res, next) => {
+            ArquivosController.inserir(req, res, next); 
+        }
+    );
+    
+    router.delete('/arquivos/:id', ArquivosController.deletar)
+    
+
+export default router;
