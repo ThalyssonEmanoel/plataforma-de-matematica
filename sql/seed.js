@@ -145,8 +145,6 @@ async function seedDatabase() {
       data: [
         { aula_id: 1, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
         { aula_id: 1, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-        { aula_id: 2, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-        { aula_id: 2, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
         { aula_id: 3, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
         { aula_id: 3, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
         { aula_id: 4, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },

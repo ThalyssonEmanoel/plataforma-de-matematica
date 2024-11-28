@@ -1,6 +1,4 @@
 import { sendError } from "../utils/messages.js";
-import path from "path";
-import fs from 'fs'
 import ArquivosController from "../controllers/arquivosController.js";
 import express from "express"
 const router = express.Router();
@@ -40,9 +38,15 @@ router
     router.post(
         '/arquivos',
         upload,
-        (req, res, next) => {
-            ArquivosController.inserir(req, res, next); 
-        }
+        (err, req, res, next) => {
+            if (err.message == "Tipo de arquivo enviado não é suportado. Envie no formato: .PDF, .DOC, .DOCX") {
+                return sendError(res,400,[err.message]);
+            }
+            next();
+        },
+        ArquivosController.inserir
+            
+        
     );
     
     router.delete('/arquivos/:id', ArquivosController.deletar)

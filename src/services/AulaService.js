@@ -139,13 +139,7 @@ class AulaService {
 
         const folderPath = path.join(process.cwd(), './uploads/arquivos', String(aulaExists.id));
 
-        fs.rm(folderPath, { recursive: true, force: true }, (err) => {
-            if (err) {
-                console.error(`Erro ao apagar a pasta: ${err.message}`);
-                return;
-            }
-            console.log('Pasta apagada com sucesso.');
-        });
+        fs.rm(folderPath, { recursive: true, force: true }, () => {});
 
         const aulaDeletada = await AulaRepository.delete(aulaExists.id)
 

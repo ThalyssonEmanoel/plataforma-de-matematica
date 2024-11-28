@@ -33,7 +33,6 @@ class ArquivosController {
             }
 
             return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-
         }
     };
 
@@ -65,7 +64,6 @@ class ArquivosController {
             }
 
             return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-
         }
     }
 
@@ -73,7 +71,7 @@ class ArquivosController {
     static buscar_arquivo = async (req, res) => {
         try {
             const fileName = req.params[0]
-            const filePath = path.join(process.cwd(), './uploads/pdf', fileName);
+            const filePath = path.join(process.cwd(), './uploads/arquivos', fileName);
             console.log(filePath)
 
             res.sendFile(filePath, (err) => {
@@ -83,9 +81,7 @@ class ArquivosController {
             });
 
         } catch (err) {
-            console.error(err)
             return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-
         }
     };
 
@@ -99,7 +95,8 @@ class ArquivosController {
             return sendResponse(res, 200, { data: arquivoDeletada });
 
         } catch (err) {
-            console.error(err)
+            
+            
             if (err instanceof ZodError) {
                 return sendError(res, 400, await zodCommon(err));
 

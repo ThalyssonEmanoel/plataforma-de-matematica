@@ -65,18 +65,13 @@ class ArquivosService {
             throw new APIErro(404, [{ message: "Nenhum arquivo encontrado.", }])
         };
 
-        const arquivoDuplicado = await ArquivosRepository.buscarPorUrl(idValidado.aula_id, arquivoExists.url);
         const arquivoDeletado = await ArquivosRepository.deletarArquivo(arquivoExists.id)
+        const arquivoDuplicado = await ArquivosRepository.buscarPorUrl(arquivoExists.aula_id, arquivoExists.url);
 
         const filePath = path.join(process.cwd(), './uploads/arquivos', arquivoDeletado.url);
 
-        if(arquivoDuplicado == []){
-            fs.unlink(filePath, (err) => {
-                if (err) {
-                    console.error(`Erro ao apagar o arquivo: ${err.message}`);
-                    return;
-                }
-            });
+        if(arquivoDuplicado.length == 0){
+            fs.unlink(filePath, () => {});
         }
 
         return arquivoDeletado;

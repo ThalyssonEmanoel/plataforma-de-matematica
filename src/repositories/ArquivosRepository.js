@@ -31,6 +31,7 @@ class ArquivosRepository {
     }
 
     static async buscarPorUrl(id, url) {
+        console.log(id, url)
         return await prisma.arquivos.findMany({
             where: { aula_id: id, url: url }
         });
