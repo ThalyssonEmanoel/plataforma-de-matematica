@@ -40,44 +40,46 @@ describe('modulo Controller',  () => {
     
             });
         });
-});
 // describe('POST /modulo', () => {
-//     it('Deve retornar erro 500 para erros desconhecidos', async () => {
-//         moduloService.inserir.mockRejectedValue(new Error('Ocorreu um erro interno no servidor!'));
+//   describe("500", () => {
+//     it("Dever retornar o erro 500 ao inserir modulo", async () => {
+//       moduloService.inserir.mockRejectedValue(new Error('Erro desconhecido'));
 
-//         const response = await request(app)
-//             .post('/modulo')
-//             .send({
-//             turma_id: 1, titulo: 'titulo2', descricao: 'Descriçã2o de Teste', image: 'im2agem.png'
-//             })
-        
-//         expect(moduloService.inserir).toHaveBeenCalled();
-//         expect(response.status).toBe(500);
-//         expect(response.body.data).toBeDefined();
-//         expect(response.body.error).toBeDefined();
-//         expect(response.body.code).toBeDefined();
-//         expect(response.body.message).toBeDefined();
-//         expect(response.body.errors).toBeDefined();
-//         expect(response.body.errors[0].message).toBeDefined();
-//     });
-// });
-
-// describe('patch /modulo',  () => {
-//     describe("500",()=>{
-//         it("Dever retornar o erro 500 ao tentar atualiza um modulo",async ()=> {
-//             moduloService.atualizar.mockRejectedValue(new Error('Erro desconhecido'));
-
-//             const response = await request(app)
-//             .patch('/modulo/1')
-
-
-//             expect(moduloService.atualizar).toHaveBeenCalled();
-//             expect(response.status).toBe(500);
-//             expect(response.body.data).toBeDefined();
-//             expect(response.body.message).toBeDefined();
-//             expect(response.body.error).toEqual(true);
-
+//       const response = await request(app)
+//         .post('/modulo')
+//         .send({
+//           turma_id: 1,
+//           titulo: "Titulo Teste",
+//           descricao: "Descricao Teste"
 //         });
+
+//       expect(moduloService.inserir).toHaveBeenCalled();
+//       expect(response.status).toBe(500);
+//       expect(response.body.data).toBeDefined();
+//       expect(response.body.message).toBeDefined();
+//       expect(response.body.error).toEqual(true);
 //     });
-// });    
+//   });
+// });
+// });
+});
+describe('deletar /modulo',  () => {
+    describe("500",()=>{
+        it("Dever retornar o erro 500 ao tentar deletar um modulo",async ()=> {
+            moduloService.deletar.mockRejectedValue(new Error('Erro desconhecido'));
+
+            const response = await request(app)
+            .delete('/modulo/1')
+
+
+            expect(moduloService.deletar).toHaveBeenCalled();
+            expect(response.status).toBe(500);
+            expect(response.body.data).toBeDefined();
+            expect(response.body.message).toBeDefined();
+            expect(response.body.error).toEqual(true);
+
+        });
+    });
+
+});
 });

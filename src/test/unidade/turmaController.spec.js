@@ -39,21 +39,5 @@ jest.mock('../../services/turmaService');
         
                 });
             });
-        // describe('GET /turma', () => {
-        //   describe("500", () => {
-        //     it("Dever retornar o erro 500 ao listar turmas", async () => {
-        //       turmaService.listar.mockRejectedValue(new Error('Erro desconhecido'));
-
-        //       const response = await request(app).get('/turma');
-
-        //       expect(turmaService.listar).toHaveBeenCalled();
-        //       expect(response.status).toBe(500);
-        //       expect(response.body.data).toBeDefined();
-        //       expect(response.body.message).toBeDefined();
-        //       expect(response.body.error).toEqual(true);
-        //     });
-        //   });
-        // });
-        // });  
     });
 });
