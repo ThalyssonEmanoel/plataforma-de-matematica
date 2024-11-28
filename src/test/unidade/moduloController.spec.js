@@ -40,30 +40,30 @@ describe('modulo Controller',  () => {
     
             });
         });
-// describe('POST /modulo', () => {
-//   describe("500", () => {
-//     it("Dever retornar o erro 500 ao inserir modulo", async () => {
-//       moduloService.inserir.mockRejectedValue(new Error('Erro desconhecido'));
+describe('POST /modulo', () => {
+  describe("500", () => {
+    it("Dever retornar o erro 500 ao inserir modulo", async () => {
+      moduloService.inserir.mockRejectedValue(new Error('Erro desconhecido'));
 
-//       const response = await request(app)
-//         .post('/modulo')
-//         .send({
-//           turma_id: 1,
-//           titulo: "Titulo Teste",
-//           descricao: "Descricao Teste"
-//         });
+      const response = await request(app)
+        .post('/modulo')
+        .send({
+          turma_id: 1,
+          titulo: "Titulo Teste",
+          descricao: "Descricao Teste"
+        });
 
-//       expect(moduloService.inserir).toHaveBeenCalled();
-//       expect(response.status).toBe(500);
-//       expect(response.body.data).toBeDefined();
-//       expect(response.body.message).toBeDefined();
-//       expect(response.body.error).toEqual(true);
-//     });
-//   });
-// });
-// });
+      expect(moduloService.inserir).toHaveBeenCalled();
+      expect(response.status).toBe(500);
+      expect(response.body.data).toBeDefined();
+      expect(response.body.message).toBeDefined();
+      expect(response.body.error).toEqual(true);
+    });
+  });
 });
-describe('deletar /modulo',  () => {
+});
+});
+describe('modulo Controller',  () => {
     describe("500",()=>{
         it("Dever retornar o erro 500 ao tentar deletar um modulo",async ()=> {
             moduloService.deletar.mockRejectedValue(new Error('Erro desconhecido'));
@@ -80,6 +80,29 @@ describe('deletar /modulo',  () => {
 
         });
     });
+    describe('PATCH /modulo', () => {
+        beforeEach(() => {
+            moduloService.atualizar.mockClear();
+        });
+        describe("500", () => {
+            it("Dever retornar o erro 500 ao atualizar modulo", async () => {
+                moduloService.atualizar.mockRejectedValue(new Error('Erro desconhecido'));
 
-});
+                const response = await request(app)
+                    .patch('/modulo/1')
+                    .send({
+                        turma_id: 1,
+                        titulo: "Titulo Atualizado",
+                        descricao: "Descricao Atualizada"
+                    });
+
+                expect(moduloService.atualizar).toHaveBeenCalled();
+                expect(response.status).toBe(500);
+                expect(response.body.data).toBeDefined();
+                expect(response.body.message).toBeDefined();
+                expect(response.body.error).toEqual(true);
+            });
+        });
+    });
+
 });
