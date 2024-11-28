@@ -30,47 +30,47 @@ async function seedDatabase() {
 
     // Inserindo dados na tabela `grupo`
     const grupos = await prisma.grupo.createMany({
-        data: [
-          { nome: 'alunos' },
-          { nome: 'professores' },
-        ],
-      });
-  
-      // Inserindo dados na tabela `rota`
-      const rotas = await prisma.rota.createMany({
-        data: [
-          { rota: 'aula', get: true, post: false, patch: false, put: false, delete: false },
-          { rota: 'modulo', get: true, post: false, patch: false, put: false, delete: false },
-          { rota: 'turma', get: true, post: false, patch: false, put: false, delete: false },
-          { rota: 'usuario', get: true, post: false, patch: false, put: false, delete: false },
+      data: [
+        { nome: 'alunos' },
+        { nome: 'professores' },
+      ],
+    });
 
-          { rota: 'aula/status', get: false, post: true, patch: false, put: false, delete: false },
+    // Inserindo dados na tabela `rota`
+    const rotas = await prisma.rota.createMany({
+      data: [
+        { rota: 'aula', get: true, post: false, patch: false, put: false, delete: false },
+        { rota: 'modulo', get: true, post: false, patch: false, put: false, delete: false },
+        { rota: 'turma', get: true, post: false, patch: false, put: false, delete: false },
+        { rota: 'usuario', get: true, post: false, patch: false, put: false, delete: false },
 
-          { rota: 'usuario/csv', get: false, post: true, patch: false, put: false, delete: false },
-          { rota: 'aula', get: true, post: true, patch: true, put: true, delete: true },
-          { rota: 'modulo', get: true, post: true, patch: true, put: true, delete: true },
-          { rota: 'turma', get: true, post: true, patch: true, put: true, delete: true },
-          { rota: 'usuario', get: true, post: true, patch: true, put: true, delete: true },
-        ],
-      });
-  
-      // Inserindo permissões
-      const permissoes = await prisma.permissoes.createMany({
-        data: [
-          { rota_id: 1, grupo_id: 1 }, // alunos - aula
-          { rota_id: 2, grupo_id: 1 }, // alunos - modulo
-          { rota_id: 3, grupo_id: 1 }, // alunos - turma
-          { rota_id: 4, grupo_id: 1 }, // alunos - usuario
-          { rota_id: 5, grupo_id: 1 }, // alunos - aula/status
-          
-          { rota_id: 5, grupo_id: 2 }, // alunos - aula/status
-          { rota_id: 6, grupo_id: 2 }, // professores - aula
-          { rota_id: 7, grupo_id: 2 }, // professores - modulo
-          { rota_id: 8, grupo_id: 2 }, // professores - turma
-          { rota_id: 9, grupo_id: 2 }, // professores - usuario
-          { rota_id: 10, grupo_id: 2 }, // professores - usuario
-        ],
-      });
+        { rota: 'aula/status', get: false, post: true, patch: false, put: false, delete: false },
+
+        { rota: 'usuario/csv', get: false, post: true, patch: false, put: false, delete: false },
+        { rota: 'aula', get: true, post: true, patch: true, put: true, delete: true },
+        { rota: 'modulo', get: true, post: true, patch: true, put: true, delete: true },
+        { rota: 'turma', get: true, post: true, patch: true, put: true, delete: true },
+        { rota: 'usuario', get: true, post: true, patch: true, put: true, delete: true },
+      ],
+    });
+
+    // Inserindo permissões
+    const permissoes = await prisma.permissoes.createMany({
+      data: [
+        { rota_id: 1, grupo_id: 1 }, // alunos - aula
+        { rota_id: 2, grupo_id: 1 }, // alunos - modulo
+        { rota_id: 3, grupo_id: 1 }, // alunos - turma
+        { rota_id: 4, grupo_id: 1 }, // alunos - usuario
+        { rota_id: 5, grupo_id: 1 }, // alunos - aula/status
+
+        { rota_id: 5, grupo_id: 2 }, // alunos - aula/status
+        { rota_id: 6, grupo_id: 2 }, // professores - aula
+        { rota_id: 7, grupo_id: 2 }, // professores - modulo
+        { rota_id: 8, grupo_id: 2 }, // professores - turma
+        { rota_id: 9, grupo_id: 2 }, // professores - usuario
+        { rota_id: 10, grupo_id: 2 }, // professores - usuario
+      ],
+    });
 
     // Inserindo dados na tabela `usuario`
     const usuarios = await prisma.usuario.createMany({
@@ -113,12 +113,12 @@ async function seedDatabase() {
     // Inserindo dados na tabela `modulo`
     const modulos = await prisma.modulo.createMany({
       data: [
-        { turma_id: 1, titulo: 'Módulo 1', descricao: 'Descrição do Módulo 1 do 1º Ano', image:"http://localhost:3051/imagens/teste.png" },
-        { turma_id: 1, titulo: 'Módulo 2', descricao: 'Descrição do Módulo 2 do 1º Ano', image:"http://localhost:3051/imagens/teste.png" },
-        { turma_id: 2, titulo: 'Módulo 1', descricao: 'Descrição do Módulo 1 do 2º Ano', image:"http://localhost:3051/imagens/teste.png" },
-        { turma_id: 2, titulo: 'Módulo 2', descricao: 'Descrição do Módulo 2 do 2º Ano', image:"http://localhost:3051/imagens/teste.png" },
-        { turma_id: 3, titulo: 'Módulo 1', descricao: 'Descrição do Módulo 1 do 3º Ano', image:"http://localhost:3051/imagens/teste.png" },
-        { turma_id: 3, titulo: 'Módulo 2', descricao: 'Descrição do Módulo 2 do 3º Ano', image:"http://localhost:3051/imagens/teste.png" },
+        { turma_id: 1, titulo: 'Módulo 1', descricao: 'Descrição do Módulo 1 do 1º Ano', image: "http://localhost:3051/imagens/teste.png" },
+        { turma_id: 1, titulo: 'Módulo 2', descricao: 'Descrição do Módulo 2 do 1º Ano', image: "http://localhost:3051/imagens/teste.png" },
+        { turma_id: 2, titulo: 'Módulo 1', descricao: 'Descrição do Módulo 1 do 2º Ano', image: "http://localhost:3051/imagens/teste.png" },
+        { turma_id: 2, titulo: 'Módulo 2', descricao: 'Descrição do Módulo 2 do 2º Ano', image: "http://localhost:3051/imagens/teste.png" },
+        { turma_id: 3, titulo: 'Módulo 1', descricao: 'Descrição do Módulo 1 do 3º Ano', image: "http://localhost:3051/imagens/teste.png" },
+        { turma_id: 3, titulo: 'Módulo 2', descricao: 'Descrição do Módulo 2 do 3º Ano', image: "http://localhost:3051/imagens/teste.png" },
       ],
     });
 
@@ -141,34 +141,64 @@ async function seedDatabase() {
     });
 
     // Inserindo dados na tabela `arquivos`
-const arquivos = await prisma.arquivos.createMany({
-  data: [
-    { aula_id: 1, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 1, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 2, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 2, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 3, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 3, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 4, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 4, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 5, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 5, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 6, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 6, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 7, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 7, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 8, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 8, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 9, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 9, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 10, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 10, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 11, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 11, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-    { aula_id: 12, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
-    { aula_id: 12, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
-  ],
-});
+    const arquivos = await prisma.arquivos.createMany({
+      data: [
+        { aula_id: 1, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 1, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 2, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 2, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 3, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 3, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 4, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 4, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 5, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 5, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 6, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 6, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 7, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 7, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 8, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 8, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 9, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 9, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 10, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 10, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 11, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 11, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+        { aula_id: 12, url: "1/conteudo/teste.pdf", tipo: 'conteúdo' },
+        { aula_id: 12, url: "1/gabarito/teste.pdf", tipo: 'gabarito' },
+      ],
+    });
+
+    const feitos = await prisma.feito.createMany({
+      data: [
+        { feito: true, revisar: false, aula_id: 1, aluno_id: 1 },
+        { feito: false, revisar: true, aula_id: 2, aluno_id: 1 },
+        { feito: true, revisar: true, aula_id: 3, aluno_id: 1 },
+        { feito: false, revisar: false, aula_id: 4, aluno_id: 1 },
+        { feito: true, revisar: true, aula_id: 5, aluno_id: 1 },
+        { feito: false, revisar: true, aula_id: 6, aluno_id: 1 },
+        { feito: true, revisar: false, aula_id: 7, aluno_id: 2 },
+        { feito: false, revisar: false, aula_id: 8, aluno_id: 2 },
+        { feito: true, revisar: true, aula_id: 9, aluno_id: 2 },
+        { feito: false, revisar: true, aula_id: 10, aluno_id: 2 },
+        { feito: true, revisar: true, aula_id: 11, aluno_id: 2 },
+        { feito: false, revisar: false, aula_id: 12, aluno_id: 2 },
+        { feito: true, revisar: false, aula_id: 1, aluno_id: 3 },
+        { feito: false, revisar: true, aula_id: 2, aluno_id: 3 },
+        { feito: true, revisar: true, aula_id: 3, aluno_id: 3 },
+        { feito: false, revisar: false, aula_id: 4, aluno_id: 3 },
+        { feito: true, revisar: true, aula_id: 5, aluno_id: 3 },
+        { feito: false, revisar: true, aula_id: 6, aluno_id: 3 },
+        { feito: true, revisar: true, aula_id: 7, aluno_id: 4 },
+        { feito: false, revisar: false, aula_id: 8, aluno_id: 4 },
+        { feito: true, revisar: false, aula_id: 9, aluno_id: 4 },
+        { feito: false, revisar: true, aula_id: 10, aluno_id: 4 },
+        { feito: true, revisar: true, aula_id: 11, aluno_id: 4 },
+        { feito: false, revisar: false, aula_id: 12, aluno_id: 4 },
+      ],
+    });
+
 
     // Inserindo dados na tabela `professor`
     const professores = await prisma.professor.createMany({

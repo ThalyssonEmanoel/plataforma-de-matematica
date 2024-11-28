@@ -68,7 +68,7 @@ class ArquivosService {
         const arquivoDuplicado = await ArquivosRepository.buscarPorUrl(idValidado.aula_id, arquivoExists.url);
         const arquivoDeletado = await ArquivosRepository.deletarArquivo(arquivoExists.id)
 
-        const filePath = path.join(process.cwd(), './uploads/pdf/', arquivoDeletado.url);
+        const filePath = path.join(process.cwd(), './uploads/arquivos', arquivoDeletado.url);
 
         if(arquivoDuplicado == []){
             fs.unlink(filePath, (err) => {

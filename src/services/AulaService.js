@@ -1,6 +1,8 @@
 import AulaRepository from "../repositories/AulaRepository.js";
 import AulaSchema from "../schemas/AulaSchemas.js";
 import { APIErro } from "../utils/ApiError.js";
+import  fs  from "fs";
+import path from "path";
 
 class AulaService {
 
@@ -61,7 +63,7 @@ class AulaService {
 
         const parametrosValidados = AulaSchema.UpdateSchema.parse(parametros);
 
-        const { id, modulo_id, titulo, video, pdf_questoes, pdf_resolucao, descricao } = parametrosValidados;
+        const { id, modulo_id, titulo, video, descricao } = parametrosValidados;
 
         const aulaExist = await AulaRepository.buscarPorId(id);
 
@@ -75,8 +77,6 @@ class AulaService {
                 modulo_id: modulo_id,
                 titulo: titulo,
                 video: video,
-                pdf_questoes: pdf_questoes,
-                pdf_resolucao: pdf_resolucao,
                 descricao: descricao
             },
             select: {
@@ -84,8 +84,6 @@ class AulaService {
                 modulo_id: true,
                 titulo: true,
                 video: true,
-                pdf_questoes: true,
-                pdf_resolucao: true,
                 descricao: true
             }
         };
@@ -127,8 +125,8 @@ class AulaService {
         return AulaCriada;
     }
 
-    static async deletar(idDoParam) {
-        const IdValidado = AulaSchema.Delet.parse(idDoParam);
+    static async deletar(id) {
+        const IdValidado = AulaSchema.Delet.parse(id);
 
         const filtroDoRepository = AulaRepository.createFilterAula({ id: IdValidado.id });
         const aulaExists = await AulaRepository.filtrarPorId(filtroDoRepository);
@@ -136,6 +134,19 @@ class AulaService {
         if (!aulaExists) {
             throw new APIErro(404, [{ message: "Nenhuma aula encontrada.", }])
         };
+        await AulaRepository.deleteArquivos(aulaExists.id)
+        await AulaRepository.deleteFeito(aulaExists.id)
+
+        const folderPath = path.join(process.cwd(), './uploads/arquivos', String(aulaExists.id));
+
+        fs.rm(folderPath, { recursive: true, force: true }, (err) => {
+            if (err) {
+                console.error(`Erro ao apagar a pasta: ${err.message}`);
+                return;
+            }
+            console.log('Pasta apagada com sucesso.');
+        });
+
         const aulaDeletada = await AulaRepository.delete(aulaExists.id)
 
         return aulaDeletada;

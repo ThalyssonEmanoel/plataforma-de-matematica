@@ -58,8 +58,6 @@ class AulaSchema{
         modulo_id: z.coerce.number().int(),
         titulo: z.string().max(100).nullish(),
         video: z.string().url().max(240),
-        pdf_questoes: z.string().max(200).optional(),
-        pdf_resolucao: z.string().max(200).optional(),
         descricao: z.string()
       })
 
@@ -90,15 +88,6 @@ class AulaSchema{
             }).url({
                 message: "URL inválida",
             }).max(240).optional(),
-            // PDF_QUESTÕES
-            pdf_questoes: z.string({
-                invalid_type_error: "PDF de questões precisa ser uma String",
-            }).max(200).optional(),
-            // PDF_RESOLUCAO
-            pdf_resolucao: z.string({
-                invalid_type_error: "PDF de resolução precisa ser uma String",
-            }).max(200).optional(),
-            // DESCRICAO
             descricao: z.string({
                 invalid_type_error: "Descrição precisa ser uma String",
             }).optional(),
