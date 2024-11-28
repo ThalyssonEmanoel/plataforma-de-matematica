@@ -26,11 +26,10 @@ describe('POST /aula (Erro 400 de validação Zod)', () => {
       .post('/aula')
       .send(dadosInvalidos);
 
-    console.log(response.body); // Verifique a resposta real aqui
 
-    // Verifique se a resposta é 400 e os erros de validação do Zod
     expect(response.status).toBe(400);
-    expect(response.body.errors).toEqual(
+    const formattedErrors = response.body.errors.map(err => `${err.path} - ${err.message}`);
+    expect(formattedErrors).toEqual(
         expect.arrayContaining([
           'modulo_id - modulo_id é obrigatório',
           'titulo - titulo deve ser uma string'

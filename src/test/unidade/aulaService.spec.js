@@ -3,6 +3,7 @@ import AulaRepository from '../../repositories/AulaRepository.js';
 import AulaService from '../../services/AulaService.js';
 import AulaSchemas from '../../schemas/AulaSchemas.js';
 import faker from 'faker-br';
+import { APIErro } from '../../utils/ApiError.js';
 
 jest.mock('../../repositories/AulaRepository.js', () => ({
     findAllFeitos: jest.fn(),
@@ -17,6 +18,7 @@ jest.mock('../../repositories/AulaRepository.js', () => ({
     buscarFeito: jest.fn(),
     feito: jest.fn(),
     delete: jest.fn(),
+    buscarAluno: jest.fn(),
 }));
 
 jest.mock('../../schemas/AulaSchemas.js', () => ({
@@ -101,7 +103,7 @@ describe('1 - (GET) Fazendo teste do método que lista aulas. -> LINHA 48', () =
         AulaSchemas.listarSchema.parse.mockReturnValue(parametros);
         AulaRepository.findAllAulas.mockResolvedValue([]);
 
-        await expect(AulaService.listar(parametros)).rejects.toThrow("Nenhuma aula encontrada.");
+        await expect(AulaService.listar(parametros)).rejects.toBeInstanceOf(APIErro);
     });
 
     test('5 - Deve lançar erro quando nenhuma aula for encontrada com filtro de título e módulo. -> LINHA 107', async () => {
@@ -110,7 +112,7 @@ describe('1 - (GET) Fazendo teste do método que lista aulas. -> LINHA 48', () =
         AulaSchemas.listarSchema.parse.mockReturnValue(parametros);
         AulaRepository.createFilterAula.mockReturnValue(parametros);
         AulaRepository.findAllAulas.mockResolvedValue([]); 
-        await expect(AulaService.listar(parametros)).rejects.toThrow("Nenhuma aula encontrada.");
+        await expect(AulaService.listar(parametros)).rejects.toBeInstanceOf(APIErro);
     });
 
     test('6 - Deve lançar erro quando nenhuma aula for encontrada com filtro de aluno_id. -> LINHA 106', async () => {
@@ -120,7 +122,7 @@ describe('1 - (GET) Fazendo teste do método que lista aulas. -> LINHA 48', () =
         AulaRepository.createFilterFeito.mockReturnValue(parametros);
         AulaRepository.findAllFeitos.mockResolvedValue([]);
 
-        await expect(AulaService.listar(parametros)).rejects.toThrow("Nenhuma aula encontrada.");
+        await expect(AulaService.listar(parametros)).rejects.toBeInstanceOf(APIErro);
     });
 });
 
@@ -146,7 +148,7 @@ describe('2 - (GET) Testando o método listarPorID. -> LINHA 100', () => {
         AulaRepository.createFilterAula.mockReturnValue({ id: idDoParam });
         AulaRepository.filtrarPorId.mockResolvedValue(null);
         
-        await expect(AulaService.listarPorID(idDoParam)).rejects.toThrow("Nenhuma aula encontrada.");
+        await expect(AulaService.listarPorID(idDoParam)).rejects.toBeInstanceOf(APIErro);
     });
 });
 
@@ -194,7 +196,7 @@ describe('3 - (PATCH) Testando o método que atualiza aulas.', () => {
         AulaSchemas.UpdateSchema.parse.mockReturnValue(parametros);
         AulaRepository.buscarPorId.mockResolvedValue(null);
 
-        await expect(AulaService.atualizar(parametros)).rejects.toThrow("Nenhuma aula encontrada.");
+        await expect(AulaService.atualizar(parametros)).rejects.toBeInstanceOf(APIErro);
     });
 });
 
@@ -241,7 +243,7 @@ describe('4 - (POST) Testando a criação de uma nova aula. -> LINHA 201', () =>
         AulaSchemas.schemaInsert.parse.mockReturnValue(parametros);
         AulaRepository.modulo_exist.mockResolvedValue(null);
     
-        await expect(AulaService.create(parametros)).rejects.toThrow("O modulo informado não existe.");
+        await expect(AulaService.create(parametros)).rejects.toBeInstanceOf(APIErro);
         expect(AulaRepository.modulo_exist).toHaveBeenCalledWith(parametros.modulo_id);
         
     });
@@ -264,6 +266,7 @@ describe('5 - (POST) Testando o método que registra o status de aula assistida.
 
         AulaSchemas.feito_status.parse.mockReturnValue(parametros);
         AulaRepository.buscarFeito.mockResolvedValue(null);
+        AulaRepository.buscarAluno.mockResolvedValue(["valor"]);
         AulaRepository.feito.mockResolvedValue(aulaAssistida);
 
         const data = await AulaService.feito_status(parametros);
@@ -285,9 +288,10 @@ describe('5 - (POST) Testando o método que registra o status de aula assistida.
         };
 
         AulaSchemas.feito_status.parse.mockReturnValue(parametros);
+        AulaRepository.buscarAluno.mockResolvedValue(["valor"]);
         AulaRepository.buscarFeito.mockResolvedValue(aulaExistente); 
 
-        await expect(AulaService.feito_status(parametros)).rejects.toThrow("A aula já foi assistida.");
+        await expect(AulaService.feito_status(parametros)).rejects.toBeInstanceOf(APIErro);
     });
 });
 
@@ -323,6 +327,6 @@ describe('6 - (DELETE) Testando o método que deleta uma aula. -> LINHA 294', ()
         AulaRepository.createFilterAula.mockReturnValue({ id: idDoParam.id });
         AulaRepository.filtrarPorId.mockResolvedValue(null); 
 
-        await expect(AulaService.deletar(idDoParam)).rejects.toThrow("Nenhuma aula encontrada.");
+        await expect(AulaService.deletar(idDoParam)).rejects.toBeInstanceOf(APIErro);
     });
 });

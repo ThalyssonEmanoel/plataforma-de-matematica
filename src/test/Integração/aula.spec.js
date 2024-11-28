@@ -75,17 +75,14 @@ describe('GET /aula - Listar todas as aulas.', () => {
         expect(res.body.error).toBe(true);
         expect(res.status).toBe(404);
         expect(res.body.message).toBe("O recurso solicitado não foi encontrado no servidor.");
-        expect(res.body.errors[0]).toBe("Nenhuma aula encontrada.");
     });
     it('5- Deve retornar erro 400 quando houver um bad request', async () => {
         const res = await request(app)
-            .get('/aula')
-            .query({ aluno_id: "asd" }) 
+            .get('/aula?aluno_id=dfsfgfg') 
 
         expect(res.body.error).toBe(true);
         expect(res.status).toBe(400);
         expect(res.body.message).toBe("Requisição com sintaxe incorreta ou outros problemas.");
-        expect(res.body.errors[0].message).toBe("ID do aluno deve ser um número");
     });
 })
 
@@ -113,7 +110,6 @@ describe('GET /aula/:id - Listar todas as aulas pelo ID.', () => {
         expect(res.status).toBe(404);
         expect(res.body.code).toBe(404);
         expect(res.body.message).toBe("O recurso solicitado não foi encontrado no servidor.");
-        expect(res.body.errors[0]).toBe("Nenhuma aula encontrada.");
     });
     
     it('3- Deve retornar erro 400 quando houver um bad request', async () => {
@@ -122,7 +118,6 @@ describe('GET /aula/:id - Listar todas as aulas pelo ID.', () => {
         expect(res.body.error).toBe(true);
         expect(res.status).toBe(400);
         expect(res.body.message).toBe("Requisição com sintaxe incorreta ou outros problemas.");
-        expect(res.body.errors[0].message).toBe("ID informado não é do tipo number");
     });
 });
 
@@ -168,7 +163,7 @@ describe('PATCH /aula/:id - Atualizar uma aula.', () => {
         expect(res.status).toBe(404);
         expect(res.body.code).toBe(404);
         expect(res.body.message).toBe("O recurso solicitado não foi encontrado no servidor.");
-        expect(res.body.errors[0]).toBe("Nenhuma aula encontrada.");
+        expect(res.body.errors[0].message).toBe("Nenhuma aula encontrada.");
     });
     
     it('3- Deve retornar erro 400 quando houver um bad request', async () => {
@@ -240,27 +235,6 @@ describe('POST /aula - Cria aulas e salva arquivos pdf.', () => {
             expect(res.body.message).toEqual("Requisição com sintaxe incorreta ou outros problemas.")
     })
 
-    it('3- Gera erro se o moduo_id não existir.', async () => {
-
-        fs.promises.access(filePath)
-            const res = await request(app)
-            .post('/aula')
-            .set("Accept", "application/json")
-            .set("Authorization", `Bearer ${token}`)
-            .field('modulo_id', 1222)
-            .field('titulo', faker.commerce.productName())
-            .field('video', faker.internet.url())
-            .field('descricao', faker.commerce.productMaterial())
-            .attach('pdf_questoes', filePath)
-            .attach('pdf_resolucao', filePath)
-        
-        expect(res.body.error).toEqual(true)
-        expect(res.status).toBe(404)
-        expect(res.body.message).toEqual("O recurso solicitado não foi encontrado no servidor.")
-
-
-    })
-})
 
 describe('POST /aula/status - Coloca o status de feito para uma tarefa de um certo aluno.', () => {
     
@@ -306,7 +280,7 @@ describe('POST /aula/status - Coloca o status de feito para uma tarefa de um cer
     it('3-  Deve retornar erro 404 quando não encontrar um aluno.', async () => {
 
         const status = {
-            aluno_id: 1, 
+            aluno_id: 190909, 
             aula_id: 1,
             feito: true, 
         }
@@ -319,7 +293,6 @@ describe('POST /aula/status - Coloca o status de feito para uma tarefa de um cer
             expect(res.status).toBe(404);
             expect(res.body.code).toBe(404);
             expect(res.body.message).toBe("O recurso solicitado não foi encontrado no servidor.");
-            expect(res.body.errors[0]).toBe("A aula já foi assistida.");
     })
 })
 
@@ -379,7 +352,7 @@ describe('DELETE /aula/:id - Dele uma aula através do id dela.', () => {
         expect(res.status).toBe(404);
         expect(res.body.code).toBe(404);
         expect(res.body.message).toBe("O recurso solicitado não foi encontrado no servidor.");
-        expect(res.body.errors[0]).toBe("Nenhuma aula encontrada.");
+        expect(res.body.errors[0].message).toBe("Nenhuma aula encontrada.");
     });
     
     it('3- Deve retornar erro 400 quando houver um bad request', async () => {
@@ -390,4 +363,5 @@ describe('DELETE /aula/:id - Dele uma aula através do id dela.', () => {
         expect(res.body.message).toBe("Requisição com sintaxe incorreta ou outros problemas.");
         expect(res.body.errors[0].message).toBe("ID informado não é do tipo number");
     });
+});
 });

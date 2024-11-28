@@ -29,4 +29,3 @@ Um aluno tem acesso aos Módulos que estão vinculados à Turma que ele está vi
 Apenas professores podem cadastrar Questões;<br/>
 Uma Questão pode pertencer a vários Módulos;<br/>
 
-

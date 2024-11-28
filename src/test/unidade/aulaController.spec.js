@@ -104,5 +104,40 @@ describe('aula Controller',  () => {
         });
 
 });
+describe('AulaController.inserir', () => {
+  it('deve retornar erro 400 quando modulo_id não é fornecido', async () => {
+    const dadosInvalidos = {
+      titulo: 'Aula Teste',
+      video: 'http://video.com',
+      descricao: 'Descrição da aula'
+    };
+
+    const response = await request(app)
+      .post('/aula')
+      .send(dadosInvalidos);
+
+    expect(response.status).toBe(400);
+    expect(response.body.errors).toEqual(['modulo_id é obrigatório']);
+  });
+
+  it('deve retornar erro 404 quando o módulo informado não existe', async () => {
+    AulaService.create.mockRejectedValue(new Error('O modulo informado não existe.'));
+
+    const response = await request(app)
+      .post('/aula')
+      .send({
+        titulo: faker.commerce.productName(),
+        modulo_id: 999, 
+        video: faker.internet.url(),
+        descricao: faker.commerce.productMaterial(),
+        pdf_questoes: "questoes1.pdf",
+        pdf_resolucao: "gabarito1.pdf",
+      });
+
+    expect(AulaService.create).toHaveBeenCalled();
+    expect(response.status).toBe(404);
+    expect(response.body.errors).toEqual(['O modulo informado não existe.']);
+  });
+});
 });
 

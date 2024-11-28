@@ -1,10 +1,9 @@
-import bcrypt from "bcryptjs";
 import env from "dotenv";
-import messages, { sendError, sendResponse } from "../utils/messages.js";
+import { sendError, sendResponse } from "../utils/messages.js";
 import UsuarioService from '../services/usuarioService.js';
-
-import { boolean, ZodError } from "zod";
-import UsuarioSchema from "../schemas/usuarioSchema.js";
+import { ZodError } from "zod";
+import { APIErro } from "../utils/ApiError.js";
+import { zodCommon } from "../utils/zodCommonError.js";
 
 
 env.config(); 
@@ -17,7 +16,16 @@ class systemUsuarioController {
         const usuarios = await UsuarioService.listarUsuarios(filtros);
         return sendResponse(res, 200, { data: usuarios });
     } catch (err) {
-        return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
+
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
 };
 
@@ -28,13 +36,16 @@ static buscarPorId = async (req, res) => {
       return sendResponse(res, 200, { data: usuario });
 
   } catch (err) {
-      if (err instanceof ZodError) {
-          return sendError(res, 400, err.errors[0].message);
-      } else if (err.message === "Usuário não encontrado.") {
-          return sendError(res, 404, err.message);
-      } else {
-          return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-      }
+
+    if (err instanceof ZodError) {
+      return sendError(res, 400, await zodCommon(err));
+
+    } else if (err instanceof APIErro) {
+      const { code, errors } = err.toJson();
+      return sendError(res, code, ...errors);
+    }
+
+    return sendError(res, 500, "Ocorreu um erro interno no servidor!");
   };
 };
 
@@ -48,19 +59,19 @@ static criarUsuario = async (req, res) => {
       error: false,
       message: "Requisição bem sucedida",
       data: usuario,
-    });
-  } catch (error) {
+    })
+
+  } catch (err) {
     
-    if (error.message === "A matrícula já está em uso") {
-      return sendError(res, 400, "A matrícula já está em uso");
+    if (err instanceof ZodError) {
+      return sendError(res, 400, await zodCommon(err));
+
+    } else if (err instanceof APIErro) {
+      const { code, errors } = err.toJson();
+      return sendError(res, code, ...errors);
     }
-    if (error.message === "grupo não encontrado.") {
-      return sendError(res, 404, "O grupo informado não foi encontrado.");
-    } else if (error instanceof ZodError) {
-      return sendError(res, 400, error.errors[0].message);
-    } else {
-      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-    }
+
+    return sendError(res, 500, "Ocorreu um erro interno no servidor!");
   }
 };
 
@@ -70,7 +81,7 @@ static atualizar = async (req, res) => {
     let parametros = {
       id: parseInt(id),
       ...req.body,
-    };
+    }
 
     const usuario = await UsuarioService.atualizar(parametros);
 
@@ -78,19 +89,12 @@ static atualizar = async (req, res) => {
   } catch (err) {
 
     if (err instanceof ZodError) {
-      return sendError(res, 400, err.errors[0].message);
+      return sendError(res, 400, await zodCommon(err));
+
+    } else if (err instanceof APIErro) {
+      const { code, errors } = err.toJson();
+      return sendError(res, code, ...errors);
     }
-
-
-    if (err.message === "O recurso solicitado não foi encontrado no servidor.") {
-      return sendError(res, 404, ["O recurso solicitado não foi encontrado no servidor."]);
-    }
-
-
-    if (err.message === "já existe um usuário com essa matrícula") {
-      return sendError(res, 400, ["já existe um usuário com essa matrícula"]);
-    }
-
 
     return sendError(res, 500, "Ocorreu um erro interno no servidor!");
   }
@@ -108,17 +112,16 @@ static atualizarSenha = async (req, res) => {
       return sendResponse(res,201, {data:usuario});
 
     } catch (err) {
-      if(err instanceof ZodError){
-        return sendError(res,400,err.errors[0].message);
 
-      }else if(err.message == "Usuário não existe."){
-        return sendError(res,404,[err.message]);
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
 
-      }else if(err.message == "Senha Antiga informada está incorreta."){
-        return sendError(res,403,[err.message]);
-      }else{
-        return sendError(res,500,"Ocorreu um erro interno no servidor!");
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
       }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
 }
 
@@ -133,16 +136,16 @@ static atualizarSenha = async (req, res) => {
 
       return sendResponse(res, 201, { data: retorno });
     } catch (err) {
+      
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
 
-      if(err.message == "Arquivo do tipo errado." ){
-        return sendError(res,404,[err.message]);
-
-      }else if(err.message == "Estrutura do CSV está incorreta." ){
-        return sendError(res,404,[err.message]);
-
-      }else{
-        return sendError(res,500,"Ocorreu um erro interno no servidor!");
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
       }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
   };
   

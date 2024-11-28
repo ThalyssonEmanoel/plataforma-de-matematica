@@ -3,10 +3,7 @@ import 'dotenv/config';
 import sharp from "sharp";
 import path from "path";
 import moduloSchema from "../schemas/moduloSchema.js";
-// import { fileURLToPath } from 'url';
-// const __filename = fileURLToPath(import.meta.url);
-// const __dirname = path.dirname(__filename);
-
+import { APIErro } from "../utils/ApiError.js";
 
 class ModuloService {
     static async listar(filtro) { 
@@ -16,7 +13,7 @@ class ModuloService {
         const busca = await moduloRepository.listar(consulta)
 
         if (busca.length == 0) {
-            throw new Error("nem um modulo foi encontrado.");
+            throw new APIErro( 404 ,[{message: "nem um modulo foi encontrado.",}])
         }
 
         return busca
@@ -27,7 +24,7 @@ class ModuloService {
             const consulta = moduloRepository.constructFilters(parsedIdSchema)
             const response = await moduloRepository.listarPorId(consulta);
             if (!response) {
-                throw new Error("nem um modulo foi encontrado.");
+                throw new APIErro( 404 ,[{message: "nem um modulo foi encontrado.",}])
             }
             return response
         };
@@ -35,8 +32,8 @@ class ModuloService {
         static async inserir(data, file, imageUrl) {
 
             const tipo = file.mimetype
-            if (!tipo.includes('image')) {  
-                throw new Error("Arquivo não é uma imagem.");
+            if (!tipo.includes('image')) { 
+                throw new APIErro( 400 ,[{message: "Arquivo não é uma imagem.",}]) 
             }
 
             const filtroValidated = moduloSchema.inserirSchema.parse(data);
@@ -49,7 +46,7 @@ class ModuloService {
 
             const turma = await moduloRepository.turma_exist(moduloResponse.turma_id)
             if (!turma) {
-                throw new Error("A turma informada não existe.");
+                throw new APIErro( 404 ,[{message: "A turma informada não existe.",}])
             }
 
             const outputPath = path.join(process.cwd(), `./uploads/imagens/${filtroValidated.image}`);
@@ -69,7 +66,7 @@ class ModuloService {
 
         const tipo = file.mimetype
             if (!tipo.includes('image')) {  
-                throw new Error("Arquivo não é uma imagem.");
+                throw new APIErro( 400 ,[{message: "Arquivo não é uma imagem.",}])
             }
         
         const parametro = moduloSchema.atualizarSchema.parse(data);
@@ -79,13 +76,13 @@ class ModuloService {
         const turma = await moduloRepository.turma_exist(turma_id)
 
         if (!turma) {
-            throw new Error("A turma informada não existe.");
+            throw new APIErro( 404 ,[{message: "A turma informada não existe.",}])
         }
         const consulta = moduloRepository.constructFilters({id:id})
         const moduloExist = await moduloRepository.listarPorId(consulta);
     
         if (!moduloExist) {
-            throw new Error("O modulo não existe.");
+            throw new APIErro( 404 ,[{message: "O modulo não existe.",}])
         }
 
         const outputPath = path.join(process.cwd(), `./uploads/imagens/${parametro.image}`);
@@ -122,7 +119,7 @@ class ModuloService {
         const consulta = moduloRepository.constructFilters(deleteSchema)
         const modulo = await moduloRepository.listarPorId(consulta);
         if (!modulo) {
-            throw new Error("Modulo não existe.");
+            throw new APIErro( 404 ,[{message: "Modulo não existe.",}])
         }
         const response = await moduloRepository.deletar(deleteSchema.id);
         return response

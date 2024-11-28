@@ -78,7 +78,7 @@ describe('GET /turma - Listar todas as turmas.', () => {
             expect(res.status).toBe(404);
             expect(res.body.code).toBe(404);
             expect(res.body.message).toBe("O recurso solicitado não foi encontrado no servidor.");
-            expect(res.body.errors[0]).toBe("Nenhuma turma foi encontrada.");
+            expect(res.body.errors[0].message).toBe("Nenhuma turma foi encontrada.");
         });
         
         it('3- Deve retornar erro 400 quando houver um bad request', async () => {

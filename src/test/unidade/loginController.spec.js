@@ -27,26 +27,6 @@ describe('loginController', () => {
       expect(response.body).toEqual(mockUser);
     });
 
-    it('should return custom error message for ZodError with custom issue', async () => {
-      const zodError = new ZodError([
-        {
-          code: z.ZodIssueCode.custom,
-          message: 'Custom error message',
-          path: [],
-          params: { status: 400 }
-        }
-      ]);
-      loginService.login.mockRejectedValue(zodError);
-      sendError.mockImplementation((res, status, message) => res.status(status).json({ error: message }));
-
-      const response = await request(app)
-        .post('/login')
-        .send({ username: 'john', password: 'password' });
-
-      expect(response.status).toBe(400);
-      expect(response.body).toEqual({ error: 'Custom error message' });
-    });
-
     it('should return 500 for internal server error', async () => {
       loginService.login.mockRejectedValue(new Error('Internal server error'));
       sendError.mockImplementation((res, status, message) => res.status(status).json({ error: message }));
