@@ -2,7 +2,7 @@ const usuarioCsvRoutes = {
     "/usuario/csv": {
         post: {
             tags: ["Usuários/csv"],
-            summary: "Cria varias contas de usuarios ao mesmo tempo utilizando um arquivo csv.",
+            summary: "Cria várias contas de usuários diferentes ao mesmo tempo utilizando um arquivo csv.",
             security: [{ bearerAuth: [] }],
             requestBody: {
                 content: {
