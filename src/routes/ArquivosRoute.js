@@ -1,5 +1,5 @@
 import { sendError } from "../utils/messages.js";
-import ArquivosController from "../controllers/arquivosController.js";
+import ArquivosController from "../controllers/ArquivosController.js";
 import express from "express"
 const router = express.Router();
 
@@ -33,23 +33,22 @@ const upload = multer({
 
 
 router
-    router.get("/arquivos", ArquivosController.listar)
-    router.get('/arquivos/*', ArquivosController.buscar_arquivo);
+    router.get("/arquivos", AuthMiddleware, PermissaoMiddleware, ArquivosController.listar)
+    router.get('/arquivos/*', AuthMiddleware, PermissaoMiddleware, ArquivosController.buscar_arquivo);
     router.post(
-        '/arquivos',
+        '/arquivos', AuthMiddleware, PermissaoMiddleware,
         upload,
         (err, req, res, next) => {
             if (err.message == "Tipo de arquivo enviado não é suportado. Envie no formato: .PDF, .DOC, .DOCX") {
                 return sendError(res,400,[err.message]);
             }
-            next();
         },
         ArquivosController.inserir
             
         
     );
     
-    router.delete('/arquivos/:id', ArquivosController.deletar)
+    router.delete('/arquivos/:id', AuthMiddleware, PermissaoMiddleware, ArquivosController.deletar)
     
 
 export default router;

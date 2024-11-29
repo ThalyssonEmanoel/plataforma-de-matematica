@@ -72,7 +72,6 @@ class ArquivosController {
         try {
             const fileName = req.params[0]
             const filePath = path.join(process.cwd(), './uploads/arquivos', fileName);
-            console.log(filePath)
 
             res.sendFile(filePath, (err) => {
                 if (err) {

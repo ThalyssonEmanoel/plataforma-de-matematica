@@ -202,7 +202,7 @@ it("1-deve retornar um usuario.", async () => {
 describe('PATCH /usuario - Atualizar usuário', () => {
     it("1-deve atualizar os dados de um usuário.", async () => {
       const req = await request(app)
-        .patch(`/usuario/10`)
+        .patch(`/usuario/4`)
         .set("Authorization", `Bearer ${token}`)
         .set("Accept", "application/json")
         .send({
