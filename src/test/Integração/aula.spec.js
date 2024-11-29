@@ -349,7 +349,7 @@ describe('GET /aula/arquivo/ - busca arquivos.', () => {
     })
 })
 
-describe('DELETE /aula/:id - Dele uma aula através do id dela.', () => {
+describe('DELETE /aula/:id - Deleta uma aula através do id dela.', () => {
     it('1- Deve deletar uma aula utilizando o ID.', async () => {
 
         const res = await request(app)

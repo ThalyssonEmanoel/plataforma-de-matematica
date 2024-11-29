@@ -207,7 +207,7 @@ describe('PATCH /usuario - Atualizar usuário', () => {
         .set("Accept", "application/json")
         .send({
           nome: "professor",           
-          matricula: "1731351564085",  
+          matricula: "1731351564081",  
           active: false,               
           grupo_id: 2                  
         });
