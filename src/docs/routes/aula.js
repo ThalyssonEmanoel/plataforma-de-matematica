@@ -1,12 +1,8 @@
-import { query } from "express";
-import { get } from "http";
-import { request } from "https";
-
 const aulaRoutes = {
     "/aula": {
         get: {
-            tags: ["Aula"],
-            summary: "Lista aulas de acordo com o filtro ou mostra todas as aulas paginadas.",
+            tags: ["Aulas"],
+            summary: "Lista as aulas de acordo com o filtro.",
             security: [{ bearerAuth: [] }],
             parameters: [
                 {
@@ -89,45 +85,17 @@ const aulaRoutes = {
             }
         },
         post: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Cria uma aula e salva seus arquivos pdf na api.",
             security: [{ bearerAuth: [] }],
             requestBody: {
                 content: {
-                    "multipart/form-data": {
+                    "application/json": {
                         schema: {
-                            type: "object",
-                            properties: {
-                                pdf_questoes: {
-                                    type: "string",
-                                    format: "binary",
-                                    description: "Arquivo pdf com as questões."
-                                },
-                                pdf_resolucao: {
-                                    type: "string",
-                                    format: "binary",
-                                    description: "Arquivo pdf com as respostas."
-                                },
-                                modulo_id: {
-                                    type: "integer",
-                                    description: "ID do módulo associado à aula."
-                                },
-                                titulo: {
-                                    type: "string",
-                                    description: "título da aula a ser criada."
-                                },
-                                video: {
-                                    type: "string",
-                                    description: "link do vídeo da aula."
-                                },
-                                descricao: {
-                                    type: "string",
-                                    description: "descrição da aula a ser criada."
-                                }
-                            },
-                            required: ["modulo_id", "titulo", "video", "descricao"]
+                            $ref: "#/components/schemas/criarAula"
                         }
                     }
+
                 },
                 required: true
             },
@@ -165,7 +133,7 @@ const aulaRoutes = {
     },
     "/aula/{id}": {  
         get: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Busca uma aula pelo ID.",
             security: [{ bearerAuth: [] }],
             parameters: [
@@ -211,7 +179,7 @@ const aulaRoutes = {
             }
         },
         patch: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Atualiza uma aula pelo ID.",
             security: [{ bearerAuth: [] }],
             parameters: [
@@ -231,16 +199,6 @@ const aulaRoutes = {
                         schema: {
                             type: "object",
                             properties: {
-                                pdf_questoes: {
-                                    type: "string",
-                                    format: "binary",
-                                    description: "Arquivo pdf com as questões."
-                                },
-                                pdf_resolucao: {
-                                    type: "string",
-                                    format: "binary",
-                                    description: "Arquivo pdf com as respostas."
-                                },
                                 modulo_id: {
                                     type: "integer",
                                     description: "ID do módulo associado à aula."
@@ -295,7 +253,7 @@ const aulaRoutes = {
             }
         },
         delete: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Deleta uma aula pelo ID.",
             security: [{ bearerAuth: [] }],
             parameters: [
@@ -341,75 +299,13 @@ const aulaRoutes = {
             }
         }
     },
-    "/aula/arquivo/{fileName}": {
-        get: {
-            tags: ["Aula"],
-            summary: "busca arquivos pdf na api.",
-            security: [{ bearerAuth: [] }],
-            parameters: [
-                {
-                    required: true,
-                    name: "fileName",
-                    in: "path",
-                    description: "Nome do arquivo que deseja baixar.",
-                    schema: {
-                        type: "string"
-                    }
-                }
-            ],
-            responses: {
-                "200": {
-                    description: "Arquivo enviado com sucesso.",
-                    content: {
-                        "application/json": {
-                            schema: {
-                                $ref: "#/components/schemas/getPDF"
-                            }
-                        }
-                    }
-                },
-                "404": {
-                    description: "Arquivo não foi encontrado.",
-                    content: {
-                        $ref: "#/components/schemas/erro404aula"
-                    }                
-                },
-                "500": {
-                    description: "Servidor encontrou um erro interno.",
-                    content: {
-                        $ref: "#/components/schemas/erro500"
-                    }                
-                },
-            }
-        }
-    },
     "/aula/status": {
         post: {
-            tags: ["Aula"],
-            summary: "Coloca uma aula com o status de feita para um certo aluno.",
+            tags: ["Aulas"],
+            summary: "Coloca uma aula com o status \"feito\" para um aluno específico.",
             security: [{ bearerAuth: [] }],
             requestBody: {
                 content: {
-                    "multipart/form-data": {
-                        schema: {
-                            type: "object",
-                            properties: {
-                                aluno_id: {
-                                    type: "integer",
-                                    description: "Id do aluno."
-                                },
-                                aula_id: {
-                                    type: "integer",
-                                    description: "id da aula."
-                                },
-                                feito: {
-                                    type: "boolean",
-                                    description: "status da aula."
-                                }
-                            },
-                            required: ["aluno_id", "aula_id", "feito"]
-                        }
-                    },
                     "application/json": {
                         schema: {
                             type: "object",

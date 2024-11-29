@@ -11,8 +11,6 @@ const aulaSchema = {
               "modulo_id": 1,
               "titulo": "string",
               "video": "https://www.youtube.com/watch?v=glcIXLQ7SAI",
-              "pdf_questoes": "597_E-book.pdf",
-              "pdf_resolucao": "45_dados.pdf",
               "descricao": "string"
             }
           }
@@ -29,12 +27,21 @@ const aulaSchema = {
               "modulo_id": 1,
               "titulo": "string",
               "video": "https://www.youtube.com/watch?v=glcIXLQ7SAI",
-              "pdf_questoes": "597_E-book.pdf",
-              "pdf_resolucao": "45_dados.pdf",
               "descricao": "string"
             }
           }
     },
+    criarAula: {
+        type: "object",
+        example: {
+            "modulo_id": 1,
+            "titulo": "Titulo da aula",
+            "video": "https://www.youtube.com/watch?v=glcIXLQ7SAI",
+            "descricao": "Descrição da aula."
+        }
+        
+    },
+
     deleteAulaRes: {
         type: "object",
         example: {
@@ -47,8 +54,6 @@ const aulaSchema = {
               "modulo_id": 1,
               "titulo": "string",
               "video": "https://www.youtube.com/watch?v=glcIXLQ7SAI",
-              "pdf_questoes": "597_E-book.pdf",
-              "pdf_resolucao": "45_dados.pdf",
               "descricao": "string"
             }
           }
@@ -80,8 +85,6 @@ const aulaSchema = {
               "modulo_id": 1,
               "titulo": "string",
               "video": "https://www.youtube.com/watch?v=glcIXLQ7SAI",
-              "pdf_questoes": "597_E-book.pdf",
-              "pdf_resolucao": "45_dados.pdf",
               "descricao": "string"
             }
           }
