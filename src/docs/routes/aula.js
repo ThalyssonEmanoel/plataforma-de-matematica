@@ -1,8 +1,8 @@
 const aulaRoutes = {
     "/aula": {
         get: {
-            tags: ["Aula"],
-            summary: "Lista aulas de acordo com o filtro ou mostra todas as aulas paginadas.",
+            tags: ["Aulas"],
+            summary: "Lista as aulas de acordo com o filtro.",
             security: [{ bearerAuth: [] }],
             parameters: [
                 {
@@ -85,7 +85,7 @@ const aulaRoutes = {
             }
         },
         post: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Cria uma aula e salva seus arquivos pdf na api.",
             security: [{ bearerAuth: [] }],
             requestBody: {
@@ -133,7 +133,7 @@ const aulaRoutes = {
     },
     "/aula/{id}": {  
         get: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Busca uma aula pelo ID.",
             security: [{ bearerAuth: [] }],
             parameters: [
@@ -179,7 +179,7 @@ const aulaRoutes = {
             }
         },
         patch: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Atualiza uma aula pelo ID.",
             security: [{ bearerAuth: [] }],
             parameters: [
@@ -253,7 +253,7 @@ const aulaRoutes = {
             }
         },
         delete: {
-            tags: ["Aula"],
+            tags: ["Aulas"],
             summary: "Deleta uma aula pelo ID.",
             security: [{ bearerAuth: [] }],
             parameters: [
@@ -301,31 +301,11 @@ const aulaRoutes = {
     },
     "/aula/status": {
         post: {
-            tags: ["Aula"],
-            summary: "Coloca uma aula com o status de feita para um certo aluno.",
+            tags: ["Aulas"],
+            summary: "Coloca uma aula com o status \"feito\" para um aluno específico.",
             security: [{ bearerAuth: [] }],
             requestBody: {
                 content: {
-                    "multipart/form-data": {
-                        schema: {
-                            type: "object",
-                            properties: {
-                                aluno_id: {
-                                    type: "integer",
-                                    description: "Id do aluno."
-                                },
-                                aula_id: {
-                                    type: "integer",
-                                    description: "id da aula."
-                                },
-                                feito: {
-                                    type: "boolean",
-                                    description: "status da aula."
-                                }
-                            },
-                            required: ["aluno_id", "aula_id", "feito"]
-                        }
-                    },
                     "application/json": {
                         schema: {
                             type: "object",

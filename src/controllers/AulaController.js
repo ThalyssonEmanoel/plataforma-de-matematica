@@ -130,12 +130,13 @@ class AulaController {
         aula_id: parseInt(aula_id),
         feito: Boolean(feito),
       };
-      
+
       const feitoDone = await AulaService.feito_status(parametros)
 
       return sendResponse(res, 201, { data: feitoDone });
 
     } catch (err) {
+
       if (err instanceof ZodError) {
         return sendError(res, 400, await zodCommon(err));
 
@@ -158,7 +159,7 @@ class AulaController {
       return sendResponse(res, 200, { data: aulaDeletada } );
 
     } catch (err) {
-      console.error(err)
+      
       if (err instanceof ZodError) {
         return sendError(res, 400, await zodCommon(err));
 
