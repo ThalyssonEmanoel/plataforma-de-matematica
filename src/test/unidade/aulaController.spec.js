@@ -198,21 +198,7 @@ describe('5 - (POST)AulaController feito_status', () => {
       expect(sendError).toHaveBeenCalledWith(res, 500, 'Ocorreu um erro interno no servidor!');
   });
 });
-describe('6 - (GET)AulaController buscar_arquivo', () => {
-  let req, res;
 
-  beforeEach(() => {
-      jest.clearAllMocks();
-  });
-
-  test('Deve retornar erro 500 se ocorrer um erro desconhecido', async () => {
-      const mockError = new Error('Erro desconhecido');
-
-      await AulaController.buscar_arquivo(req, res);
-
-      expect(sendError).toHaveBeenCalledWith(res, 500, 'Ocorreu um erro interno no servidor!');
-  }); 
-});
 describe('7 - (DELETE)AulaController deletar', () => {
   let req, res;
 

@@ -37,6 +37,18 @@ class AulaRepository {
     await prisma.feito.deleteMany({ where: { aula_id: id } });
     return await prisma.aula.delete({ where: { id: id } });
   }; 
+
+  static async deleteArquivos(id){
+    await prisma.arquivos.deleteMany({
+      where: {aula_id: id}
+    })
+  }
+
+  static async deleteFeito(id){
+    await prisma.feito.deleteMany({
+      where: {aula_id: id}
+    })
+  }
   
  static createFilterAula(parametros) {
     let filtro = {

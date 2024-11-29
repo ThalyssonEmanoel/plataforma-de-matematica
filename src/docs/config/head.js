@@ -1,4 +1,5 @@
 //routes
+import arquivosRoutes from "../routes/arquivos.js";
 import authPaths from "../routes/auth.js";
 import turmaPaths from "../routes/turma.js"
 import moduloRoutes from "../routes/modulo.js";
@@ -6,6 +7,7 @@ import usuarioCsvRoutes from "../routes/usuario-csv.js";
 import aulaRoutes from "../routes/aula.js";
 import usuarioRoutes from "../routes/usuario.js"; 
 //schemas
+import arquivosSchema from "../schemas/arquivosSchemaDoc.js";
 import usuarioCsvSchema from "../schemas/usuario-csvSchemaDoc.js";
 import authSchemas from "../schemas/authSchema.js";
 import loginSchema from "../schemas/loginSchemaDoc.js"
@@ -59,6 +61,11 @@ const getSwaggerOptions = () => {
                     name: "Usuários/csv", 
                     description: "Rota para inserir usuários utilizando um arquivo no formato CSV"
                 },
+                {
+                    name: "Arquivos", 
+                    description: "Rotas para gestão de Arquivos das aulas."
+                },
+                
             ],
             paths: {
                 ...authPaths,
@@ -67,6 +74,7 @@ const getSwaggerOptions = () => {
                 ...usuarioCsvRoutes,
                 ...aulaRoutes,
                 ...usuarioRoutes,
+                ...arquivosRoutes,
             },
             components: {
                 securitySchemes: {
@@ -84,6 +92,7 @@ const getSwaggerOptions = () => {
                     ...usuarioCsvSchema,
                     ...aulaSchema,
                     ...usuarioSchema,
+                    ...arquivosSchema,
                 }
             },
             security: [{

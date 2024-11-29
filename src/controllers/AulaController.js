@@ -1,6 +1,5 @@
-import env from "dotenv";
-import AulaService from "../services/AulaService.js";
-import path from "path";
+import env from "dotenv";import AulaService from "../services/AulaService.js";
+
 import { sendError, sendResponse } from "../utils/messages.js";
 import { ZodError } from 'zod';
 import { APIErro } from "../utils/ApiError.js";
@@ -97,15 +96,11 @@ class AulaController {
 
   static inserir = async (req, res) => {
     try {
-      const files = req.files;
-
       const parametros = {
         modulo_id: req.body.modulo_id,
         titulo: req.body.titulo == '' ? undefined : req.body.titulo,
         video: req.body.video,
         descricao: req.body.descricao == '' ? undefined : req.body.descricao,
-        pdf_questoes: files.pdf_questoes ? files.pdf_questoes[0].filename : undefined,
-        pdf_resolucao: files.pdf_resolucao ? files.pdf_resolucao[0].filename : undefined
       };
 
       const questaoCreate = await AulaService.create(parametros)
@@ -135,12 +130,13 @@ class AulaController {
         aula_id: parseInt(aula_id),
         feito: Boolean(feito),
       };
-      
+
       const feitoDone = await AulaService.feito_status(parametros)
 
       return sendResponse(res, 201, { data: feitoDone });
 
     } catch (err) {
+
       if (err instanceof ZodError) {
         return sendError(res, 400, await zodCommon(err));
 
@@ -153,23 +149,6 @@ class AulaController {
     }
   };
 
-
-  static buscar_arquivo = async (req, res) => {
-    try {
-      const fileName = req.params.fileName;
-      const filePath = path.join(process.cwd(), './uploads/pdf', fileName);
-
-      res.sendFile(filePath, (err) => {
-        if (err) {
-          return sendError(res, 404, ['Arquivo não foi encontrado']);
-        }
-      });
-
-    } catch (err) {
-      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-
-    }
-  };
   static deletar = async (req, res) => {
     try {
 
