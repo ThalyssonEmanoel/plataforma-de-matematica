@@ -67,8 +67,8 @@ const upload = multer({
 */
 
 router
-    router.get("/aula", AulaController.listarAll)
-    router.get("/aula/:id",AulaController.listarPorID)
+    router.get("/aula",AuthMiddleware ,AulaController.listarAll)
+    router.get("/aula/:id",AuthMiddleware,AulaController.listarPorID)
     router.patch('/aula/:id',AulaController.atualizar);
     router.post(
         '/aula',
@@ -78,11 +78,11 @@ router
                 return sendError(res,400,[err.message]);
             }
             next();
-        },
+        },AuthMiddleware ,
         AulaController.inserir
     );
-    router.post('/aula/status', AulaController.feito_status)//Falta documentar esse
-    router.delete('/aula/:id', AulaController.deletar)
-    router.get('/aula/arquivo/:fileName', AulaController.buscar_arquivo);
+    router.post('/aula/status',AuthMiddleware ,AulaController.feito_status)
+    router.delete('/aula/:id',AuthMiddleware ,AulaController.deletar)
+    router.get('/aula/arquivo/:fileName',AuthMiddleware ,AulaController.buscar_arquivo);
 
     export default router;

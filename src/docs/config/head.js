@@ -29,35 +29,35 @@ const getSwaggerOptions = () => {
         swaggerDefinition: {
             openapi: "3.0.0",
             info: {
-                title: "API AUTH SGBD",
+                title: "Plataforma de matemática",
                 version: "1.0-alpha",
-                description: "API AUTH SGBD\n\nÉ necessário autenticar com token JWT antes de utilizar a maioria das rotas, faça isso na rota /login com uma matricula e senha válidas.",
+                description: "Plataforma de matemática\n\nÉ necessário autenticar com token JWT antes de utilizar as rotas, a rota /login deverá ser feita utilizando uma matricula e senha válidas.",
             },
             servers: getServersInCorrectOrder(),
             tags: [
                 {
                     name: "Login",
-                    description: "Rotas para autenticação"
+                    description: "Rota para autenticação"
                 },
                 {
-                    name: "Aula",
-                    description: "Rotas para gestão de aulas"
+                    name: "Aulas",
+                    description: "Rota para gestão de aulas"
                 },
                 {
-                    name: "Modulo",
-                    description: "Rotas para gestão de modulos"
+                    name: "Módulos",
+                    description: "Rota para gestão de módulos"
                 },
                 {
                     name: "Turmas",
-                    description: "Rotas para gestão de turmas"
+                    description: "Rota para gestão de turmas"
                 },
                 {
                     name: "Usuários", 
-                    description: "Rotas para gestão de usuários"
+                    description: "Rota para gestão de usuários"
                 },
                 {
                     name: "Usuários/csv", 
-                    description: "Rotas para gestão de usuários"
+                    description: "Rota para inserir usuários utilizando um arquivo no formato CSV"
                 },
             ],
             paths: {
