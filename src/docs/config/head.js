@@ -7,6 +7,7 @@ import usuarioCsvRoutes from "../routes/usuario-csv.js";
 import aulaRoutes from "../routes/aula.js";
 import usuarioRoutes from "../routes/usuario.js"; 
 //schemas
+import arquivosSchema from "../schemas/arquivosSchemaDoc.js";
 import usuarioCsvSchema from "../schemas/usuario-csvSchemaDoc.js";
 import authSchemas from "../schemas/authSchema.js";
 import loginSchema from "../schemas/loginSchemaDoc.js"
@@ -91,6 +92,7 @@ const getSwaggerOptions = () => {
                     ...usuarioCsvSchema,
                     ...aulaSchema,
                     ...usuarioSchema,
+                    ...arquivosSchema,
                 }
             },
             security: [{

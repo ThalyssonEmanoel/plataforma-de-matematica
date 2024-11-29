@@ -17,11 +17,11 @@ const arquivosRoutes = {
             ],
             responses: {
                 "200": {
-                    description: "Aula(s) encontrada(s) com sucesso.",
+                    description: "Arquivos das aulas encontrados.",
                     content: {
                         "application/json": {
                             schema: {
-                                $ref: "#/components/schemas/getAllAulaRes"
+                                $ref: "#/components/schemas/getArquivos"
                             }
                         }
                     }
@@ -29,13 +29,13 @@ const arquivosRoutes = {
                 "400": {
                     description: "Requisição com sintaxe incorreta ou outros problemas.",
                     content: {
-                        $ref: "#/components/schemas/erro400aula"
+                        $ref: "#/components/schemas/erro400arquivo"
                     }                
                 },
                 "404": {
-                    description: "Nenhuma aula encontrada.",
+                    description: "Nenhum arquivo encontrado.",
                     content: {
-                        $ref: "#/components/schemas/erro404aula"
+                        $ref: "#/components/schemas/erro404arquivos"
                     }                
                 },
                 "500": {
@@ -79,11 +79,11 @@ const arquivosRoutes = {
             },
             responses: {
                 "201": {
-                    description: "Aula criada com sucesso.",
+                    description: "Arquivo salvo com sucesso.",
                     content: {
                         "application/json": {
                             schema: {
-                                $ref: "#/components/schemas/createAulaRes"
+                                $ref: "#/components/schemas/postArquivos"
                             }
                         }
                     }
@@ -91,13 +91,13 @@ const arquivosRoutes = {
                 "400": {
                     description: "Houve um erro em algum parâmetro do corpo da requisição.",
                     content: {
-                        $ref: "#/components/schemas/erro400aula"
+                        $ref: "#/components/schemas/erro400arquivo"
                     }                
                 },
                 "404": {
-                    description: "módulo não existe.",
+                    description: "Aula não existe.",
                     content: {
-                        $ref: "#/components/schemas/erro404aula"
+                        $ref: "#/components/schemas/erro404aulanaoExiste"
                     }                
                 },
                 "500": {
@@ -127,25 +127,19 @@ const arquivosRoutes = {
             ],
             responses: {
                 "200": {
-                    description: "Aula encontrada com sucesso.",
+                    description: "Retorna o PDF encontrado.",
                     content: {
                         "application/json": {
                             schema: {
-                                $ref: "#/components/schemas/getAllAulaRes"
+                                $ref: "#/components/schemas/getPDF"
                             }
                         }
                     }
                 },
-                "400": {
-                    description: "Requisição com sintaxe incorreta ou outros problemas.",
-                    content: {
-                        $ref: "#/components/schemas/erro400aula"
-                    }
-                },
                 "404": {
-                    description: "Nenhuma aula encontrada.",
+                    description: "Arquivo não foi encontrado.",
                     content: {
-                        $ref: "#/components/schemas/erro404aula"
+                        $ref: "#/components/schemas/erro404arquivos"
                     }
                 },
                 "500": {
@@ -175,11 +169,11 @@ const arquivosRoutes = {
             ],
             responses: {
                 "200": {
-                    description: "Aula deletada com sucesso.",
+                    description: "Arquivo deletado com sucesso.",
                     content: {
                         "application/json": {
                             schema: {
-                                $ref: "#/components/schemas/deleteAulaRes"
+                                $ref: "#/components/schemas/deleteArquivoRes"
                             }
                         }
                     }
@@ -187,13 +181,13 @@ const arquivosRoutes = {
                 "400": {
                     description: "Requisição com sintaxe incorreta ou outros problemas.",
                     content: {
-                        $ref: "#/components/schemas/erro400aula"
+                        $ref: "#/components/schemas/erro400arquivo"
                     }
                 },
                 "404": {
-                    description: "Nenhuma aula encontrada.",
+                    description: "Nenhum arquivo encontrado.",
                     content: {
-                        $ref: "#/components/schemas/erro404aula"
+                        $ref: "#/components/schemas/erro404arquivos"
                     }
                 },
                 "500": {
