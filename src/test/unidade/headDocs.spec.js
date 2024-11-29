@@ -1,11 +1,12 @@
 import { describe, expect, jest, test, beforeEach, afterEach } from '@jest/globals';
-import getSwaggerOptions from '../../docs/config/head.js';  
+import getSwaggerOptions from '../../docs/config/head.js';
 import authPaths from "../../docs/routes/auth";
 import turmaPaths from "../../docs/routes/turma.js";
 import moduloRoutes from "../../docs/routes/modulo.js";
 import usuarioCsvRoutes from "../../docs/routes/usuario-csv.js";
 import aulaRoutes from "../../docs/routes/aula.js";
-import usuarioRoutes from "../../docs/routes/usuario.js"; 
+import usuarioRoutes from "../../docs/routes/usuario.js";
+import arquivosRoutes from '../../docs/routes/arquivos.js';
 
 // Mockando rotas de forma mais realista para o teste
 jest.mock('../../docs/routes/auth', () => ({
@@ -30,11 +31,11 @@ jest.mock('../../docs/routes/usuario.js', () => ({
 describe('Testando a função getSwaggerOptions', () => {
 
   beforeEach(() => {
-    process.env.NODE_ENV = 'production';  
+    process.env.NODE_ENV = 'production';
   });
 
   afterEach(() => {
-    jest.resetModules();  
+    jest.resetModules();
     delete process.env.NODE_ENV;
   });
 
@@ -53,12 +54,34 @@ describe('Testando a função getSwaggerOptions', () => {
     );
 
     expect(swaggerOptions.swaggerDefinition.tags).toEqual([
-      { name: "Login", description: "Rota para autenticação" },
-      { name: "Aulas", description: "Rota para gestão de aulas" },
-      { name: "Módulos", description: "Rota para gestão de módulos" },
-      { name: "Turmas", description: "Rota para gestão de turmas" },
-      { name: "Usuários", description: "Rota para gestão de usuários" },
-      { name: "Usuários/csv", description: "Rota para inserir usuários utilizando um arquivo no formato CSV" },
+      {
+        name: "Login",
+        description: "Rota para autenticação"
+      },
+      {
+        name: "Aulas",
+        description: "Rota para gestão de aulas"
+      },
+      {
+        name: "Módulos",
+        description: "Rota para gestão de módulos"
+      },
+      {
+        name: "Turmas",
+        description: "Rota para gestão de turmas"
+      },
+      {
+        name: "Usuários",
+        description: "Rota para gestão de usuários"
+      },
+      {
+        name: "Usuários/csv",
+        description: "Rota para inserir usuários utilizando um arquivo no formato CSV"
+      },
+      {
+        name: "Arquivos",
+        description: "Rotas para gestão de Arquivos das aulas."
+      },
     ]);
 
     expect(swaggerOptions.swaggerDefinition.paths).toEqual({
@@ -68,6 +91,7 @@ describe('Testando a função getSwaggerOptions', () => {
       ...usuarioCsvRoutes,
       ...aulaRoutes,
       ...usuarioRoutes,
+      ...arquivosRoutes,
     });
 
     expect(swaggerOptions.swaggerDefinition.components.securitySchemes.bearerAuth).toEqual({

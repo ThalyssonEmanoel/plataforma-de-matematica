@@ -5,6 +5,7 @@ import login from "./loginRoute.js";
 import turma from "./TurmaRoutes.js";
 import aula from "./AulaRoute.js";
 import modulo from "./ModuloRoutes.js"
+import arquivos from "./ArquivosRoute.js"
 import swaggerJsDoc from "swagger-jsdoc";
 import swaggerUI from "swagger-ui-express";
 import getSwaggerOptions from "../docs/config/head.js";
@@ -27,7 +28,8 @@ const routes = (app) => {
         turma,
         aula,
         users,
-        modulo
+        modulo,
+        arquivos
 
     );
 

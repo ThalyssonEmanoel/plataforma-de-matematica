@@ -1,4 +1,3 @@
-
 const usuarioRoutes = {
     "/usuario": {
         get:{
@@ -61,10 +60,33 @@ const usuarioRoutes = {
            summary:"Cria um novo usuário",
            security:[{ bearerAuth: [] }],
            requestBody:{
-            content:{
-                "aplication/json":{
-                    schema:{
-                        $ref: "#/components/schemas/createUsuarioBody"
+            content: {
+                "application/json": {
+                    schema: {
+                        type: "object",
+                        properties: {
+                            nome: {
+                                type: "string",
+                                description: "Nome do usuário."
+                            },
+                            matricula: {
+                                type: "string",
+                                description: "Matrícula do usuário."
+                            },
+                            active: {
+                                type: "boolean",
+                                description: "status do usuário."
+                            },
+                            senha: {
+                                type: "string",
+                                description: "Senha do usuário."
+                            },
+                            grupo_id: {
+                                type: "integer",
+                                description: "Grupo de permissões do usuário."
+                            },
+                        },
+                        required: ["nome", "matricula", "active", "senha", "grupo_id"]
                     }
                 }
             },
