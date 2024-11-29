@@ -1,4 +1,5 @@
 //routes
+import arquivosRoutes from "../routes/arquivos.js";
 import authPaths from "../routes/auth.js";
 import turmaPaths from "../routes/turma.js"
 import moduloRoutes from "../routes/modulo.js";
@@ -59,6 +60,11 @@ const getSwaggerOptions = () => {
                     name: "Usuários/csv", 
                     description: "Rotas para gestão de usuários"
                 },
+                {
+                    name: "Arquivos", 
+                    description: "Rotas para gestão de Arquivos das aulas."
+                },
+                
             ],
             paths: {
                 ...authPaths,
@@ -67,6 +73,7 @@ const getSwaggerOptions = () => {
                 ...usuarioCsvRoutes,
                 ...aulaRoutes,
                 ...usuarioRoutes,
+                ...arquivosRoutes,
             },
             components: {
                 securitySchemes: {

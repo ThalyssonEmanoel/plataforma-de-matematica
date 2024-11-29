@@ -1,4 +1,3 @@
-
 const usuarioRoutes = {
     "/usuario": {
         get:{
