@@ -89,7 +89,6 @@ class AulaController {
         const { code, errors } = err.toJson();
         return sendError(res, code, ...errors);
       }
-
       return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     
     }
