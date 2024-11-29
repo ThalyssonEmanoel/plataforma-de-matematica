@@ -2,6 +2,7 @@ import { describe, expect, test } from '@jest/globals';
 import AulaRepository from '../../repositories/AulaRepository.js';
 import AulaService from '../../services/AulaService.js';
 import faker from 'faker-br';
+import { APIErro } from '../../utils/ApiError.js';
 
 jest.mock('../../repositories/AulaRepository.js', () => ({
     modulo_exist: jest.fn(),
@@ -63,7 +64,7 @@ describe('Testando a rota de post aula.!', () => {
         AulaRepository.modulo_exist.mockResolvedValue(null);
         AulaRepository.create.mockResolvedValue(mockDeInventarios);
 
-        await expect(AulaService.create(paramentros)).rejects.toThrow("O modulo informado não existe.");
+        await expect(AulaService.create(paramentros)).rejects.toBeInstanceOf(APIErro);
 
         expect(AulaRepository.modulo_exist).toHaveBeenCalledWith(paramentros.modulo_id);
 

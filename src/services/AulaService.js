@@ -1,5 +1,6 @@
 import AulaRepository from "../repositories/AulaRepository.js";
 import AulaSchema from "../schemas/AulaSchemas.js";
+import { APIErro } from "../utils/ApiError.js";
 
 class AulaService {
 
@@ -16,7 +17,7 @@ class AulaService {
       take: perPage
       });
         if (aulas.length === 0) {
-            throw new Error("Nenhuma aula encontrada.");
+          throw new APIErro( 404 ,[{message: "Nenhuma aula encontrada.",}])
         }
         return aulas;
     }
@@ -29,7 +30,7 @@ class AulaService {
         take: perPage
         });
         if (aulasFeitasRevisadas.length === 0) {
-            throw new Error("Nenhuma aula encontrada.");
+          throw new APIErro( 404 ,[{message: "Nenhuma aula encontrada.",}])
         }
         return aulasFeitasRevisadas;
     }
@@ -39,7 +40,7 @@ class AulaService {
     take: perPage
     });
     if (todasAsAulas.length === 0) {
-        throw new Error("Nenhuma aula encontrada.");
+      throw new APIErro( 404 ,[{message: "Nenhuma aula encontrada.",}])
     }
     return todasAsAulas;
 }
@@ -51,7 +52,7 @@ class AulaService {
     const aula = await AulaRepository.filtrarPorId(filtroDoRepository);
     
     if (!aula) {
-      throw new Error("Nenhuma aula encontrada.");
+      throw new APIErro( 404 ,[{message: "Nenhuma aula encontrada.",}])
     }
     return aula;
   }
@@ -65,7 +66,7 @@ class AulaService {
     const aulaExist = await AulaRepository.buscarPorId(id);
 
     if (!aulaExist) {
-      throw new Error("Nenhuma aula encontrada.");
+      throw new APIErro( 404 ,[{message: "Nenhuma aula encontrada.",}])
     }
 
     const filtro = {
@@ -97,7 +98,7 @@ class AulaService {
 
     const modulo = await AulaRepository.modulo_exist(insert.modulo_id);
     if (!modulo) {
-      throw new Error("O modulo informado não existe.");
+      throw new APIErro( 404 ,[{message: "O modulo informado não existe.",}])
     }
 
     const AulaCriada = await AulaRepository.create(insert);
@@ -107,11 +108,18 @@ class AulaService {
   static async feito_status(parametros) {
 
     const parametrosValidados = AulaSchema.feito_status.parse(parametros);
+
+
+    const aluno = await AulaRepository.buscarAluno(parametrosValidados.aluno_id);
+    
+    if (aluno == null) {
+      throw new APIErro( 404 ,[{message: "Usuário não encontrado.",}])
+    }
     
     const feito = await AulaRepository.buscarFeito(parametrosValidados);
     
     if (feito) {
-      throw new Error("A aula já foi assistida.");
+      throw new APIErro( 404 ,[{message: "A aula já foi assistida.",}])
     }
 
     const AulaCriada = await AulaRepository.feito(parametrosValidados);
@@ -126,7 +134,7 @@ class AulaService {
     const aulaExists = await AulaRepository.filtrarPorId(filtroDoRepository);
     
     if (!aulaExists) {
-      throw new Error("Nenhuma aula encontrada.");
+      throw new APIErro( 404 ,[{message: "Nenhuma aula encontrada.",}])
     };
     const aulaDeletada = await AulaRepository.delete(aulaExists.id)
     
