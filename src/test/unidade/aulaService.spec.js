@@ -19,6 +19,8 @@ jest.mock('../../repositories/AulaRepository.js', () => ({
     feito: jest.fn(),
     delete: jest.fn(),
     buscarAluno: jest.fn(),
+    deleteArquivos: jest.fn(),
+    deleteFeito: jest.fn(),
 }));
 
 jest.mock('../../schemas/AulaSchemas.js', () => ({
@@ -296,29 +298,6 @@ describe('5 - (POST) Testando o método que registra o status de aula assistida.
 });
 
 describe('6 - (DELETE) Testando o método que deleta uma aula. -> LINHA 294', () => {
-    
-    test('1 - Deve deletar uma aula existente e retornar os dados da aula deletada. -> LINHA 296', async () => {
-        const idDoParam = { id: 1 };
-
-        const aulaExistente = {
-            id: idDoParam.id,
-            titulo: "Aula de Teste",
-        };
-
-        const aulaDeletada = { 
-            id: aulaExistente.id,
-        };
-
-        AulaSchemas.Delet.parse.mockReturnValue(idDoParam);
-        AulaRepository.createFilterAula.mockReturnValue({ id: idDoParam.id });
-        AulaRepository.filtrarPorId.mockResolvedValue(aulaExistente);
-        AulaRepository.delete.mockResolvedValue(aulaDeletada);
-
-        const data = await AulaService.deletar(idDoParam);
-
-        expect(data).toEqual(aulaDeletada);
-        expect(AulaRepository.delete).toHaveBeenCalledWith(aulaExistente.id);
-    });
 
     test('2 - Deve lançar um erro se a aula não existir. -> LINHA 319', async () => {
         const idDoParam = { id: 1 };
@@ -328,5 +307,20 @@ describe('6 - (DELETE) Testando o método que deleta uma aula. -> LINHA 294', ()
         AulaRepository.filtrarPorId.mockResolvedValue(null); 
 
         await expect(AulaService.deletar(idDoParam)).rejects.toBeInstanceOf(APIErro);
+    });
+
+    test('2 - Deve lançar um erro se a pasta não existir. -> LINHA 319', async () => {
+        const idDoParam = { id: 1 };
+
+        AulaSchemas.Delet.parse.mockReturnValue(idDoParam);
+        AulaRepository.createFilterAula.mockReturnValue({ id: idDoParam.id });
+        AulaRepository.filtrarPorId.mockResolvedValue({id:12344});
+        AulaRepository.delete.mockResolvedValue({aula:1}); 
+        AulaRepository.deleteArquivos.mockResolvedValue({}); 
+        AulaRepository.deleteFeito.mockResolvedValue({}); 
+
+        const data = await AulaService.deletar(idDoParam)
+
+        expect(data).toEqual({aula:1});
     });
 });

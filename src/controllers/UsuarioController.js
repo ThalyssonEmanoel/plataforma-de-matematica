@@ -5,7 +5,6 @@ import { ZodError } from "zod";
 import { APIErro } from "../utils/ApiError.js";
 import { zodCommon } from "../utils/zodCommonError.js";
 
-
 env.config(); 
 
 class systemUsuarioController {
@@ -16,7 +15,6 @@ class systemUsuarioController {
         const usuarios = await UsuarioService.listarUsuarios(filtros);
         return sendResponse(res, 200, { data: usuarios });
     } catch (err) {
-
       if (err instanceof ZodError) {
         return sendError(res, 400, await zodCommon(err));
 
@@ -87,7 +85,6 @@ static atualizar = async (req, res) => {
 
     return sendResponse(res, 200, { data: usuario });
   } catch (err) {
-
     if (err instanceof ZodError) {
       return sendError(res, 400, await zodCommon(err));
 

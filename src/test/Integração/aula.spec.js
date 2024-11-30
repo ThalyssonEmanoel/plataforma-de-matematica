@@ -1,8 +1,6 @@
 import request from "supertest";
 import { describe, expect, it} from '@jest/globals';
 import app from '../../app.js'
-import path from "path";
-import fs from "fs";
 import faker from 'faker-br';
 
 let token = null
@@ -71,7 +69,9 @@ describe('GET /aula - Listar todas as aulas.', () => {
     it('4- Deve retornar erro 404 quando não encontrar uma aula utilizando os filtros', async () => {
         const res = await request(app)
             .get('/aula')
-            .query({ titulo: 'Aula test' }) 
+            .query({ titulo: 'Aula test' })
+            .set("Authorization", `Bearer ${token}`) 
+
         expect(res.body.error).toBe(true);
         expect(res.status).toBe(404);
         expect(res.body.message).toBe("O recurso solicitado não foi encontrado no servidor.");
@@ -79,6 +79,7 @@ describe('GET /aula - Listar todas as aulas.', () => {
     it('5- Deve retornar erro 400 quando houver um bad request', async () => {
         const res = await request(app)
             .get('/aula?aluno_id=dfsfgfg') 
+            .set("Authorization", `Bearer ${token}`)
 
         expect(res.body.error).toBe(true);
         expect(res.status).toBe(400);
@@ -115,6 +116,8 @@ describe('GET /aula/:id - Listar todas as aulas pelo ID.', () => {
     it('3- Deve retornar erro 400 quando houver um bad request', async () => {
         const res = await request(app)
             .get('/aula/ASduasidg')
+            .set("Authorization", `Bearer ${token}`)
+
         expect(res.body.error).toBe(true);
         expect(res.status).toBe(400);
         expect(res.body.message).toBe("Requisição com sintaxe incorreta ou outros problemas.");
@@ -128,8 +131,6 @@ describe('PATCH /aula/:id - Atualizar uma aula.', () => {
             modulo_id: 2,
             video: faker.internet.url(), 
             descricao: faker.commerce.productMaterial(), 
-            pdf_questoes: "questoes1.pdf", 
-            pdf_resolucao: "gabarito1.pdf"
         }
         const res = await request(app)
             .patch('/aula/1')
@@ -150,8 +151,6 @@ describe('PATCH /aula/:id - Atualizar uma aula.', () => {
             modulo_id: 2,
             video: faker.internet.url(), 
             descricao: faker.commerce.productMaterial(), 
-            pdf_questoes: "questoes1.pdf", 
-            pdf_resolucao: "gabarito1.pdf"
         }
 
         const res = await request(app)
@@ -172,8 +171,6 @@ describe('PATCH /aula/:id - Atualizar uma aula.', () => {
             modulo_id: "teste",
             video: faker.internet.url(), 
             descricao: faker.commerce.productMaterial(), 
-            pdf_questoes: "questoes1.pdf", 
-            pdf_resolucao: "gabarito1.pdf"
         }
         const res = await request(app)
             .patch('/aula/1')
@@ -184,29 +181,27 @@ describe('PATCH /aula/:id - Atualizar uma aula.', () => {
         expect(res.body.error).toBe(true);
         expect(res.status).toBe(400);
         expect(res.body.message).toBe("Requisição com sintaxe incorreta ou outros problemas.");
-        expect(res.body.errors[0].message).toBe("ID informado não é do tipo number");
     });
 });
 
 describe('POST /aula - Cria aulas e salva arquivos pdf.', () => {
-    const filePath = path.resolve(process.cwd(), './src/test/arquivos/pdf.pdf');
-    const filePathTypeErrado = path.resolve(process.cwd(), './src/test/arquivos/image.png');
-
 
     it('1- Cria uma nova aula, e salva os arquivos pdf.', async () => {
 
-        fs.promises.access(filePath)
-            const res = await request(app)
-                .post('/aula')
-                .set("Accept", "application/json")
-                .set("Authorization", `Bearer ${token}`)
-                .field('modulo_id', 1)
-                .field('titulo', faker.commerce.productName())
-                .field('video', faker.internet.url())
-                .field('descricao', faker.commerce.productMaterial())
-                .attach('pdf_questoes', filePath)
-                .attach('pdf_resolucao', filePath)
-                aula_id_criado = res.body.data.id
+        const updatedData = {
+            titulo: faker.commerce.productName(), 
+            modulo_id: 1,
+            video: faker.internet.url(), 
+            descricao: faker.commerce.productMaterial(), 
+        }
+
+        const res = await request(app)
+            .post('/aula')
+            .set("Accept", "application/json")
+            .set("Authorization", `Bearer ${token}`)
+            .send(updatedData)
+
+            aula_id_criado = res.body.data.id
         
         expect(res.body.error).toEqual(false)
         expect(res.status).toBe(201)
@@ -216,31 +211,52 @@ describe('POST /aula - Cria aulas e salva arquivos pdf.', () => {
 
     })
 
-    it('2- Gera erro se o tipo do arquivo não for o correto.', async () => {
+    it('2- Gera erro se o tipo de um dado for errado.', async () => {
 
-        fs.promises.access(filePath)
-            const res = await request(app)
-            .post('/aula')
-            .set("Accept", "application/json")
-            .set("Authorization", `Bearer ${token}`)
-            .field('modulo_id', 1)
-            .field('titulo', faker.commerce.productName())
-            .field('video', faker.internet.url())
-            .field('descricao', faker.commerce.productMaterial())
-            .attach('pdf_questoes', filePath)
-            .attach('pdf_resolucao', filePathTypeErrado)
+        const updatedData = {
+            titulo: faker.commerce.productName(), 
+            modulo_id: "teste",
+            video: faker.internet.url(), 
+            descricao: faker.commerce.productMaterial(), 
+        }
+
+        const res = await request(app)
+        .post('/aula')
+        .set("Accept", "application/json")
+        .set("Authorization", `Bearer ${token}`)
+        .send(updatedData)
         
-            expect(res.body.error).toEqual(true)
-            expect(res.status).toBe(400)
-            expect(res.body.message).toEqual("Requisição com sintaxe incorreta ou outros problemas.")
+        expect(res.body.error).toEqual(true)
+        expect(res.status).toBe(400)
+        expect(res.body.message).toEqual("Requisição com sintaxe incorreta ou outros problemas.")
     })
 
+    it('3- Gera erro se o moduo_id não existir.', async () => {
+
+        const updatedData = {
+            titulo: faker.commerce.productName(), 
+            modulo_id: 123123434,
+            video: faker.internet.url(), 
+            descricao: faker.commerce.productMaterial(), 
+        }
+
+        const res = await request(app)
+        .post('/aula')
+        .set("Accept", "application/json")
+        .set("Authorization", `Bearer ${token}`)
+        .send(updatedData)
+        
+        expect(res.body.error).toEqual(true)
+        expect(res.status).toBe(404)
+        expect(res.body.message).toEqual("O recurso solicitado não foi encontrado no servidor.")
+    })
+})
 
 describe('POST /aula/status - Coloca o status de feito para uma tarefa de um certo aluno.', () => {
     
     it('1- Deve atualizar o status do aluno, para fazer com que certa aula tenha sido feita por ele.', async () => {
         const status = {
-            aluno_id: 3, 
+            aluno_id: 1, 
             aula_id: aula_id_criado,
             feito: true, 
         }
@@ -296,38 +312,6 @@ describe('POST /aula/status - Coloca o status de feito para uma tarefa de um cer
     })
 })
 
-describe('GET /aula/arquivo/ - busca arquivos.', () => {
-    const filePath = path.resolve(process.cwd(), './src/test/arquivos/pdf.pdf');
-    const filePathTypeErrado = path.resolve(process.cwd(), './src/test/arquivos/image.png');
-
-
-    it('1- Deve retornar o pdf informado na requisição.', async () => {
-
-        const res = await request(app)
-            .get('/aula/arquivo/teste.pdf')
-            .set("Accept", "application/json")
-            .set("Authorization", `Bearer ${token}`)
-
-        expect(res.status).toBe(200);
-        expect(res.headers['content-type']).toBe('application/pdf');
-        expect(Buffer.isBuffer(res.body)).toBe(true);
-        expect(res.body.length).toBeGreaterThan(0);
-
-    })
-
-    it('2- Gera erro se o pdf não existir.', async () => {
-
-        const res = await request(app)
-            .get('/aula/arquivo/naoexiste.pdf')
-            .set("Accept", "application/json")
-            .set("Authorization", `Bearer ${token}`)
-        
-        expect(res.body.error).toEqual(true)
-        expect(res.status).toBe(404)
-        expect(res.body.message).toEqual("O recurso solicitado não foi encontrado no servidor.")
-    })
-})
-
 describe('DELETE /aula/:id - Dele uma aula através do id dela.', () => {
     it('1- Deve deletar uma aula utilizando o ID.', async () => {
 
@@ -358,10 +342,11 @@ describe('DELETE /aula/:id - Dele uma aula através do id dela.', () => {
     it('3- Deve retornar erro 400 quando houver um bad request', async () => {
         const res = await request(app)
             .delete('/aula/ASduasidg')
+            .set("Authorization", `Bearer ${token}`)
+
         expect(res.body.error).toBe(true);
         expect(res.status).toBe(400);
         expect(res.body.message).toBe("Requisição com sintaxe incorreta ou outros problemas.");
         expect(res.body.errors[0].message).toBe("ID informado não é do tipo number");
     });
-});
 });

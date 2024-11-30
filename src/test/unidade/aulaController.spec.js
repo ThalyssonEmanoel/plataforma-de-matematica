@@ -1,143 +1,219 @@
-import path from "path";
-import request from 'supertest';
-import app from '../../app'; // Certifique-se de ajustar o caminho para o seu arquivo de aplicação
-import AulaService from "../../services/AulaService";
+import { APIErro } from '../../utils/ApiError.js';
+import AulaController from '../../controllers/AulaController.js';
+import { sendError, sendResponse } from '../../utils/messages.js';
 import { ZodError } from 'zod';
-import faker from 'faker-br';
-jest.mock('../../services/AulaService');
+import AulaService from '../../services/AulaService.js';
+import { zodCommon } from '../../utils/zodCommonError.js';
 
+jest.mock('../../services/AulaService.js');
+jest.mock('../../utils/messages.js');
+jest.mock('../../utils/zodCommonError.js');
 
-describe('aula Controller',  () => {
-    describe('GET /aula',  () => {
-        describe("500",()=>{
-            it("Dever retornar o erro 500 ao listar aulas",async ()=> {
-                AulaService.listar.mockRejectedValue(new Error('Erro desconhecido'));
+describe('1 - (GET)AulaController listarAll', () => {
+        let req, res;
 
-                const response = await request(app).get('/aula')
-
-                expect(AulaService.listar).toHaveBeenCalled();
-                expect(response.status).toBe(500);
-                expect(response.body.data).toBeDefined();
-                expect(response.body.message).toBeDefined();
-                expect(response.body.error).toEqual(true);
-
-            });
-        });
-    });
-
-    describe('GET ID /aula',  () => {
-        describe("500",()=>{
-            it("Dever retornar o erro 500 ao listar aula por id",async ()=> {
-                AulaService.listarPorID.mockRejectedValue(new Error('Erro desconhecido'));
-    
-                const response = await request(app).get('/aula/1')
-    
-                expect(AulaService.listarPorID).toHaveBeenCalled();
-                expect(response.status).toBe(500);
-                expect(response.body.data).toBeDefined();
-                expect(response.body.message).toBeDefined();
-                expect(response.body.error).toEqual(true);
-    
-            });
-        });
-    });
-
-    describe('patch /aula',  () => {
-        describe("500",()=>{
-            it("Dever retornar o erro 500 ao tentar atualiza uma aula",async ()=> {
-                AulaService.atualizar.mockRejectedValue(new Error('Erro desconhecido'));
-    
-                const response = await request(app).patch('/aula/4')
-    
-    
-                expect(AulaService.atualizar).toHaveBeenCalled();
-                expect(response.status).toBe(500);
-                expect(response.body.data).toBeDefined();
-                expect(response.body.message).toBeDefined();
-                expect(response.body.error).toEqual(true);
-    
-            });
-        });
-    });    
-
-        describe('PATCH /usuarios', () => {
-        it('Deve retornar erro 500 para erros desconhecidos', async () => {
-            AulaService.create.mockRejectedValue(new Error('Ocorreu um erro interno no servidor!'));
-    
-            const response = await request(app)
-                .post('/aula')
-                .send({
-                    titulo: faker.commerce.productName(), 
-                    modulo_id: 2,
-                    video: faker.internet.url(), 
-                    descricao: faker.commerce.productMaterial(), 
-                    pdf_questoes: "questoes1.pdf", 
-                    pdf_resolucao: "gabarito1.pdf",
-                })
-    
-            expect(AulaService.create).toHaveBeenCalled();
-            expect(response.body.data).toBeDefined();
-            expect(response.body.error).toBeDefined();
-            expect(response.body.code).toBeDefined();
-            expect(response.body.message).toBeDefined();
-            expect(response.body.errors).toBeDefined();
-            expect(response.body.errors[0].message).toBeDefined();
-        });
-    });
-
-    
-    describe('deletar /aula',  () => {
-        describe("500",()=>{
-            it("Dever retornar o erro 500 ao tentar deletar uma aula",async ()=> {
-                AulaService.deletar.mockRejectedValue(new Error('Erro desconhecido'));
-    
-                const response = await request(app).delete('/aula/4')
-    
-    
-                expect(AulaService.deletar).toHaveBeenCalled();
-                expect(response.status).toBe(500);
-                expect(response.body.data).toBeDefined();
-                expect(response.body.message).toBeDefined();
-                expect(response.body.error).toEqual(true);
-    
-            });
+        beforeEach(() => {
+          jest.clearAllMocks();
+          req = {
+            query: {}
+          };
+          res = {
+            status: jest.fn().mockReturnThis(),
+            json: jest.fn()
+          };
         });
 
-});
-describe('AulaController.inserir', () => {
-  it('deve retornar erro 400 quando modulo_id não é fornecido', async () => {
-    const dadosInvalidos = {
-      titulo: 'Aula Teste',
-      video: 'http://video.com',
-      descricao: 'Descrição da aula'
-    };
+        test('Deve definir modulo_id como undefined se não for fornecido', async () => {
+          req.query = {
+            titulo: 'Aula Teste',
+            page: '1',
+            perPage: '5'
+          };
 
-    const response = await request(app)
-      .post('/aula')
-      .send(dadosInvalidos);
+          AulaService.listar.mockResolvedValue([]);
 
-    expect(response.status).toBe(400);
-    expect(response.body.errors).toEqual(['modulo_id é obrigatório']);
-  });
+          await AulaController.listarAll(req, res);
 
-  it('deve retornar erro 404 quando o módulo informado não existe', async () => {
-    AulaService.create.mockRejectedValue(new Error('O modulo informado não existe.'));
+          expect(AulaService.listar).toHaveBeenCalledWith({
+            titulo: 'Aula Teste',
+            modulo_id: undefined,
+            aluno_id: undefined,
+            page: 1,
+            perPage: 5
+          });
+          expect(sendResponse).toHaveBeenCalledWith(res, 200, { data: [] });
+        });
 
-    const response = await request(app)
-      .post('/aula')
-      .send({
-        titulo: faker.commerce.productName(),
-        modulo_id: 999, 
-        video: faker.internet.url(),
-        descricao: faker.commerce.productMaterial(),
-        pdf_questoes: "questoes1.pdf",
-        pdf_resolucao: "gabarito1.pdf",
+        test('Deve definir modulo_id como inteiro se for fornecido', async () => {
+          req.query = {
+            titulo: 'Aula Teste',
+            modulo_id: '2',
+            page: '1',
+            perPage: '5'
+          };
+
+          AulaService.listar.mockResolvedValue([]);
+
+          await AulaController.listarAll(req, res);
+
+          expect(AulaService.listar).toHaveBeenCalledWith({
+            titulo: 'Aula Teste',
+            modulo_id: 2,
+            aluno_id: undefined,
+            page: 1,
+            perPage: 5
+          });
+          expect(sendResponse).toHaveBeenCalledWith(res, 200, { data: [] });
+        });
+
+        test('Deve definir aluno_id como inteiro se for fornecido', async () => {
+          req.query = {
+            titulo: 'Aula Teste',
+            aluno_id: '3',
+            page: '1',
+            perPage: '5'
+          };
+
+          AulaService.listar.mockResolvedValue([]);
+
+          await AulaController.listarAll(req, res);
+
+          expect(AulaService.listar).toHaveBeenCalledWith({
+            titulo: 'Aula Teste',
+            modulo_id: undefined,
+            aluno_id: 3,
+            page: 1,
+            perPage: 5
+          });
+          expect(sendResponse).toHaveBeenCalledWith(res, 200, { data: [] });
+        });
+
+        test('Deve retornar erro 400 se ocorrer um erro de validação Zod', async () => {
+          const mockError = new ZodError([]);
+          zodCommon.mockResolvedValue('Erro de validação');
+          AulaService.listar.mockRejectedValue(mockError);
+
+          await AulaController.listarAll(req, res);
+
+          expect(sendError).toHaveBeenCalledWith(res, 400, 'Erro de validação');
+        });
+
+        test('Deve retornar erro 500 se ocorrer um erro desconhecido', async () => {
+          const mockError = new Error('Erro desconhecido');
+          AulaService.listar.mockRejectedValue(mockError);
+
+          await AulaController.listarAll(req, res);
+
+          expect(sendError).toHaveBeenCalledWith(res, 500, 'Ocorreu um erro interno no servidor!');
+        });
       });
+describe('2 - (GET)AulaController listarPorID', () => {
+  let req, res;
 
-    expect(AulaService.create).toHaveBeenCalled();
-    expect(response.status).toBe(404);
-    expect(response.body.errors).toEqual(['O modulo informado não existe.']);
+  beforeEach(() => {
+      jest.clearAllMocks();
+  });
+
+  test('Deve retornar erro 500 se ocorrer um erro desconhecido', async () => {
+      const mockError = new Error('Erro desconhecido');
+      AulaService.listarPorID.mockRejectedValue(mockError);
+
+      await AulaController.listarPorID(req, res);
+
+      expect(sendError).toHaveBeenCalledWith(res, 500, 'Ocorreu um erro interno no servidor!');
   });
 });
+describe('3 - (UPDATE)AulaController atualizar', () => {
+  let req, res;
+
+  beforeEach(() => {
+      jest.clearAllMocks();
+  });
+
+  test('Deve retornar erro 500 se ocorrer um erro desconhecido', async () => {
+      const mockError = new Error('Erro desconhecido');
+      AulaService.atualizar.mockRejectedValue(mockError);
+
+      await AulaController.atualizar(req, res);
+
+      expect(sendError).toHaveBeenCalledWith(res, 500, 'Ocorreu um erro interno no servidor!');
+  });
+});
+describe('4 - (POST)AulaController inserir', () => {
+  let req, res;
+
+  beforeEach(() => {
+      jest.clearAllMocks();
+      req = {
+          body: {
+              modulo_id: 1,
+              titulo: 'Aula Teste',
+              video: 'video.mp4',
+              descricao: 'Descrição da aula'
+          },
+          files: {
+              pdf_questoes: [{ filename: 'questoes.pdf' }],
+              pdf_resolucao: [{ filename: 'resolucao.pdf' }]
+          }
+      };
+      res = {
+          status: jest.fn().mockReturnThis(),
+          json: jest.fn()
+      };
+  });
+
+  test('Deve retornar erro 400 se ocorrer um erro de validação Zod', async () => {
+      const mockError = new ZodError([]);
+      zodCommon.mockResolvedValue('Erro de validação');
+      AulaService.create.mockRejectedValue(mockError);
+
+      await AulaController.inserir(req, res);
+
+      expect(sendError).toHaveBeenCalledWith(res, 400, 'Erro de validação');
+  });
+
+  test('Deve retornar erro 500 se ocorrer um erro desconhecido', async () => {
+      const mockError = new Error('Erro desconhecido');
+      AulaService.create.mockRejectedValue(mockError);
+
+      await AulaController.inserir(req, res);
+
+      expect(sendError).toHaveBeenCalledWith(res, 500, 'Ocorreu um erro interno no servidor!');
+  });
 });
 
+describe('5 - (POST)AulaController feito_status', () => {
+  let req, res;
+
+  beforeEach(() => {
+      jest.clearAllMocks();
+  });
+
+  test('Deve retornar erro 500 se ocorrer um erro desconhecido', async () => {
+      const mockError = new Error('Erro desconhecido');
+      AulaService.feito_status.mockRejectedValue(mockError);
+
+      await AulaController.feito_status(req, res);
+
+      expect(sendError).toHaveBeenCalledWith(res, 500, 'Ocorreu um erro interno no servidor!');
+  });
+});
+
+describe('7 - (DELETE)AulaController deletar', () => {
+  let req, res;
+
+  beforeEach(() => {
+      jest.clearAllMocks();
+  });
+
+  test('Deve retornar erro 500 se ocorrer um erro desconhecido', async () => {
+      const mockError = new Error('Erro desconhecido');
+      AulaService.deletar.mockRejectedValue(mockError);
+
+      await AulaController.deletar(req, res);
+
+      expect(sendError).toHaveBeenCalledWith(res, 500, 'Ocorreu um erro interno no servidor!');
+  }); 
+});
+
+// AulaController.js       |   91.13 |       75 |     100 |   91.13 | 67,93,118,125,152,169,192

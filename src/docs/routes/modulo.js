@@ -1,8 +1,8 @@
 const moduloRoutes = {
     "/modulo": {
         get: {
-            tags: ["Modulo"],
-            summary: "listar os modulos da api",
+            tags: ["Módulos"],
+            summary: "Lista os módulos da api",
             security: [{ bearerAuth: [] }],
             parameters: [
                 {
@@ -16,7 +16,7 @@ const moduloRoutes = {
                 {
                     name: "titulo",
                     in: "query",
-                    description: "titulo do modulo.",
+                    description: "título do módulo.",
                     schema: {
                         type: "string"
                     }
@@ -24,7 +24,7 @@ const moduloRoutes = {
                 {
                     name: "descricao",
                     in: "query",
-                    description: "descricao do modulo.",
+                    description: "descricao do módulo.",
                     schema: {
                         type: "string"
                     }
@@ -63,8 +63,8 @@ const moduloRoutes = {
         },
     
         post: {
-            tags: ["Modulo"],
-            summary: "Criar um modulo e salva sua imagem na api",
+            tags: ["Módulos"],
+            summary: "Cria um módulo e salva sua imagem na api",
             security: [{ bearerAuth: [] }],
             requestBody: {
                 content: {
@@ -132,8 +132,8 @@ const moduloRoutes = {
 
         "/modulo/{id}": {
                 get: {
-                    tags: ["Modulo"],
-                    summary: "Obter módulo por ID",
+                    tags: ["Módulos"],
+                    summary: "Obtém um módulo pelo id",
                     security: [{ bearerAuth: [] }],
                     parameters: [
                         {
@@ -174,8 +174,8 @@ const moduloRoutes = {
             
         
                 patch: {
-                    tags: ["Modulo"],
-                    summary: "Atualizar informações do módulo por ID",
+                    tags: ["Módulos"],
+                    summary: "Atualiza as informações do módulo através do id",
                     security: [{ bearerAuth: [] }],
                     parameters: [
                         {
@@ -249,8 +249,8 @@ const moduloRoutes = {
                 },
         
                 delete: {
-                    tags: ["Modulo"],
-                    summary: "Excluir módulo por ID",
+                    tags: ["Módulos"],
+                    summary: "Exclui um módulo através do id",
                     security: [{ bearerAuth: [] }],
                     parameters: [
                         {
