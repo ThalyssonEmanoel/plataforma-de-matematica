@@ -8,6 +8,7 @@ async function clearDatabase() {
     await prisma.$executeRaw`TRUNCATE TABLE arquivos;`;
     await prisma.$executeRaw`TRUNCATE TABLE feito;`;
     await prisma.$executeRaw`TRUNCATE TABLE permissoes;`;
+    await prisma.$executeRaw`TRUNCATE TABLE feito;`;
     await prisma.$executeRaw`TRUNCATE TABLE rota;`;
     await prisma.$executeRaw`TRUNCATE TABLE grupo;`;
     await prisma.$executeRaw`TRUNCATE TABLE usuario;`;

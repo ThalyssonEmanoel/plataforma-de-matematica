@@ -98,9 +98,9 @@ class AulaController {
     try {
       const parametros = {
         modulo_id: req.body.modulo_id,
-        titulo: req.body.titulo == '' ? undefined : req.body.titulo,
+        titulo: req.body.titulo,
         video: req.body.video,
-        descricao: req.body.descricao == '' ? undefined : req.body.descricao,
+        descricao: req.body.descricao,
       };
 
       const questaoCreate = await AulaService.create(parametros)
