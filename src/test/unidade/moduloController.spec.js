@@ -138,8 +138,6 @@ it('Deve retornar erro 500 para erros desconhecidos', async () => {
   expect(response.body.message).toBe('Servidor encontrou um erro interno.');
 });
 
-    
-  
   });
   
 
