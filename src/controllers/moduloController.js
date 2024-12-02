@@ -38,7 +38,6 @@ class ModuloController{
     static listarPorId = async (req, res) => {
       try {
         const id = { id: req.params.id };
-        console.log(id)
         const response = await moduloService.listarPorId(parseInt(id.id));
        
         return sendResponse(res,200, {data:response});
@@ -59,6 +58,11 @@ class ModuloController{
 
   //POST
   static inserir = async (req, res) => {
+    console.log(res.body)
+console.log('Iniciando inserção de módulo...');
+console.log('Arquivo recebido:', req.file);
+
+
     try {
       const generateRandomNumber = () => Math.floor(Math.random() * 1000) + 1;
       const file = req.file
@@ -81,7 +85,6 @@ class ModuloController{
       return sendResponse(res,201, {data: response});
 
     } catch (err) {
-      
       if (err instanceof ZodError) {
         return sendError(res, 400, await zodCommon(err));
 
@@ -91,7 +94,7 @@ class ModuloController{
       }
 
       return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-    
+      
     }
   };    
 
@@ -114,7 +117,7 @@ class ModuloController{
     }
   }
 
-    // PUT
+  
   static atualizar = async (req, res) => {
     try {
       const generateRandomNumber = () => Math.floor(Math.random() * 1000) + 1;

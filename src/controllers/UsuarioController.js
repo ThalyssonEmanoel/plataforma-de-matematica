@@ -76,7 +76,6 @@ static criarUsuario = async (req, res) => {
 static atualizar = async (req, res) => {
   try {
     let id = req.params.id;
-    console.log(id)
     let parametros = {
       id: parseInt(id),
       ...req.body,
@@ -86,7 +85,6 @@ static atualizar = async (req, res) => {
 
     return sendResponse(res, 200, { data: usuario });
   } catch (err) {
-    console.error(err)
     if (err instanceof ZodError) {
       return sendError(res, 400, await zodCommon(err));
 

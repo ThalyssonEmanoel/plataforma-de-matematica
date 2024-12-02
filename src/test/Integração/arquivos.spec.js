@@ -136,7 +136,6 @@ describe('GET /arquivos/* - busca arquivos.', () => {
             .set("Accept", "application/json")
             .set("Authorization", `Bearer ${token}`)
 
-        console.log(res.body)
         
         expect(res.body.error).toEqual(true)
         expect(res.status).toBe(404)

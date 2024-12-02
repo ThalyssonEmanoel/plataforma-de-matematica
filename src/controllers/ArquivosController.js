@@ -54,7 +54,6 @@ class ArquivosController {
             return sendResponse(res, 201, { data: questaoCreate });
 
         } catch (err) {
-            console.log(err)
             if (err instanceof ZodError) {
                 return sendError(res, 400, await zodCommon(err));
 

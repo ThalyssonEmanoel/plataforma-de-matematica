@@ -153,7 +153,6 @@ describe('PATCH /modulo/:id - Atualizar uma modulo.', () => {
             .field('titulo', faker.commerce.productName())
             .field('descricao', faker.commerce.productMaterial())
             .attach('imagem', filePath)
-        console.log(res.body)
 
         expect(res.status).toBe(404);
         expect(res.body.code).toBe(404);

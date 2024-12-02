@@ -65,7 +65,6 @@ static async criarUsuario(data) {
 
 
 static async atualizar (parametros){
-  console.log(parametros)
   const parametrosValidos = UsuarioSchema.atualizarUsuario.parse(parametros)
   const { id, nome, matricula, active, senha, grupo_id } = parametrosValidos
 
