@@ -19,7 +19,7 @@ class ModuloService {
         return busca
     };
 
-        static  async listarPorId(id) {
+    static  async listarPorId(id) {
             const parsedIdSchema = moduloSchema.listarPoIdSchema.parse({id:id});
             const consulta = moduloRepository.constructFilters(parsedIdSchema)
             const response = await moduloRepository.listarPorId(consulta);
@@ -27,9 +27,9 @@ class ModuloService {
                 throw new APIErro( 404 ,[{message: "nem um modulo foi encontrado.",}])
             }
             return response
-        };
+    };
 
-        static async inserir(data, file, imageUrl) {
+    static async inserir(data, file, imageUrl) {
 
             const tipo = file.mimetype
             if (!tipo.includes('image')) { 
@@ -60,7 +60,7 @@ class ModuloService {
             const response = moduloRepository.inserir(moduloResponse)
 
             return response
-        }
+    }
 
     static async atualizar(data, file, imageUrl) {
 

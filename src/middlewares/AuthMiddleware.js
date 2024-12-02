@@ -22,7 +22,7 @@ const AuthMiddleware = (req,res,next) => {
     return sendError(res,401,{mensage: "Impossível continuar, usuário sem credenciais"}); 
 
   } catch(error) {
-    return sendError(res,500,{mensage: "Erro interno do servidor, tente novamente mais tarde!"}); 
+    return sendError(res,500,[{mensage: "Erro interno do servidor, tente novamente mais tarde!"}]); 
  
   }
 }

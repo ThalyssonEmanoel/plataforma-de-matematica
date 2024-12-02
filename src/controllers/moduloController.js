@@ -58,6 +58,11 @@ class ModuloController{
 
   //POST
   static inserir = async (req, res) => {
+    console.log(res.body)
+console.log('Iniciando inserção de módulo...');
+console.log('Arquivo recebido:', req.file);
+
+
     try {
       const generateRandomNumber = () => Math.floor(Math.random() * 1000) + 1;
       const file = req.file
@@ -80,7 +85,6 @@ class ModuloController{
       return sendResponse(res,201, {data: response});
 
     } catch (err) {
-      console.error(err)
       if (err instanceof ZodError) {
         return sendError(res, 400, await zodCommon(err));
 
@@ -90,7 +94,7 @@ class ModuloController{
       }
 
       return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-    
+      
     }
   };    
 
