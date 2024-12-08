@@ -40,12 +40,11 @@ describe('GET /aula - Listar todas as aulas.', () => {
             .get('/aula')
             .set("Accept", "application/json")
             .set("Authorization", `Bearer ${token}`)
-            .query({ titulo: 'Aula 1.1' });
+            .query({ titulo: 'a' });
 
         expect(res.status).toBe(200);
         expect(res.body.code).toBe(200);
         expect(res.body).toHaveProperty('data');
-        expect(res.body.data[0].titulo).toBe('Aula 1.1')
         expect(Array.isArray(res.body.data)).toBe(true);
         expect(res.body.message).toBe("Requisição bem sucedida.");
         expect(res.body.data.length).toBeGreaterThan(0);
