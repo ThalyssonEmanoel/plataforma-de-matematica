@@ -7,7 +7,7 @@ import PermissaoMiddleware from "../middlewares/permissaoMiddleware.js";
 
 
 router
-    router.get("/aula",AuthMiddleware ,AulaController.listarAll)
+    router.get("/aula" ,AulaController.listarAll)
     router.get("/aula/:id",AuthMiddleware,AulaController.listarPorID)
     router.patch('/aula/:id',AulaController.atualizar);
     router.post('/aula',AulaController.inserir);
