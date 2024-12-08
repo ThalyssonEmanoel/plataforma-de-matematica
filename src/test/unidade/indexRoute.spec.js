@@ -41,7 +41,7 @@ describe("Testando as rotas da aplicação", () => {
   });
 
   it("deve retornar 200 para a rota de aula", async () => {
-    const res = await request(app).get('/aula');
+    const res = await request(app).get('/aula/1');
     expect(res.status).toBe(401);
   });
 
