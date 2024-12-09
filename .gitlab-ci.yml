@@ -1,0 +1,49 @@
+# Exemplo completo (testes, build e deploy) de Arquivo .gitlab-ci.yml
+# A ideia é demonstrar como funciona esta configuração
+# para então ser possível realizar o CI/CD de qualquer
+# aplicação que você queira
+
+# Variáveis que poderão ser usadas nos Jobs
+variables:
+  MYSQL_DATABASE: "ensalamento"
+  MYSQL_ROOT_PASSWORD: "UmDoisTres"
+  DATABASE_URL: "mysql://root:UmDoisTres@banco-mysql:3306/ensalamento"
+
+# Aqui se definem os estágios que poderão ser executados
+# Os Jobs que fazer parte de um estágio podem executar ao mesmo tempo, porém
+# todos os Jobs do estágio devem ser finalizados antes de prosseguir ao próximo
+# Sendo assim caso um Job dependa do outro, devem ser de estágios diferentes 
+stages:
+  - test
+  
+# Este Job irá executar todos os testes da aplicação
+# A ideia é que se os testes falharem os próximos Jobs não serão executados
+testar-app:
+  stage: test
+  # será utilizada a imagem do node para este Job, permitindo executar npm install e tudo mais
+  image: node:20-alpine
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "120-criando-o-ci-cd"'
+      allow_failure: false
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "Developer"'
+      allow_failure: false
+      when: always
+    - when: never
+  variables:
+    FF_NETWORK_PER_BUILD: "true"     # activate container-to-container networking
+  services:
+    - name: mysql:latest
+      alias: banco-mysql
+  script:
+    - echo $DATABASE_URL
+    # É necessário renomear o env e instalar as dependências pois o projeto foi recém clonado
+    - cp ".env copy.example" .env 
+    - npm install
+    # Cria as tables
+    
+    - npx prisma migrate dev
+    - npm run seed
+    # Executa todos os testes do jest
+    - npm run test
+
