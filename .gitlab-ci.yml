@@ -5,9 +5,9 @@
 
 # Variáveis que poderão ser usadas nos Jobs
 variables:
-  MYSQL_DATABASE: "ensalamento"
-  MYSQL_ROOT_PASSWORD: "UmDoisTres"
-  DATABASE_URL: "mysql://root:UmDoisTres@banco-mysql:3306/ensalamento"
+  MYSQL_DATABASE: "plataforma-matematica"
+  MYSQL_ROOT_PASSWORD: "admin"
+  DATABASE_URL: "mysql://root:admin@banco-mysql:3306/plataforma-matematica"
 
 # Aqui se definem os estágios que poderão ser executados
 # Os Jobs que fazer parte de um estágio podem executar ao mesmo tempo, porém
@@ -26,12 +26,15 @@ testar-app:
     - if: '$CI_COMMIT_BRANCH == "120-criando-o-ci-cd"'
       allow_failure: false
       when: always
+    - if: '$CI_COMMIT_BRANCH == "Developer"'
+      allow_failure: false
+      when: always
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "Developer"'
       allow_failure: false
       when: always
     - when: never
   variables:
-    FF_NETWORK_PER_BUILD: "true"     # activate container-to-container networking
+    FF_NETWORK_PER_BUILD: "true"
   services:
     - name: mysql:latest
       alias: banco-mysql
@@ -40,9 +43,10 @@ testar-app:
     # É necessário renomear o env e instalar as dependências pois o projeto foi recém clonado
     - cp ".env copy.example" .env 
     - npm install
+
     # Cria as tables
-    
     - npx prisma migrate dev
+
     - npm run seed
     # Executa todos os testes do jest
     - npm run test
