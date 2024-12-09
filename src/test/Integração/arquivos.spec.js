@@ -118,7 +118,7 @@ describe('GET /arquivos/* - busca arquivos.', () => {
     it('1- Deve retornar o pdf informado na requisição.', async () => {
 
         const res = await request(app)
-            .get('/arquivo/exemplo/conteudo/exercicios.pdf')
+            .get('/arquivos/exemplo/conteudo/exercicios.pdf')
             .set("Accept", "application/json")
             .set("Authorization", `Bearer ${token}`)
 

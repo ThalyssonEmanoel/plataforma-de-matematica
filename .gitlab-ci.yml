@@ -23,13 +23,14 @@ testar-app:
   # será utilizada a imagem do node para este Job, permitindo executar npm install e tudo mais
   image: node:20-alpine
   rules:
-    - if: '$CI_COMMIT_BRANCH == "120-criando-o-ci-cd"'
-      allow_failure: false
-      when: always
     - if: '$CI_COMMIT_BRANCH == "Developer"'
       allow_failure: false
       when: always
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "Developer"'
+      allow_failure: false
+      when: always
+    - when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"'
       allow_failure: false
       when: always
     - when: never
@@ -40,14 +41,15 @@ testar-app:
       alias: banco-mysql
   script:
     - echo $DATABASE_URL
-    # É necessário renomear o env e instalar as dependências pois o projeto foi recém clonado
+
     - cp ".env copy.example" .env 
+
     - npm install
 
-    # Cria as tables
     - npx prisma migrate dev
 
     - npm run seed
+
     # Executa todos os testes do jest
     - npm run test
 
