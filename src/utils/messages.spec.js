@@ -1,0 +1,101 @@
+import { messages, sendError, sendResponse } from './messages';
+import request from 'supertest';
+import express from 'express';
+
+const app = express();
+app.use(express.json());
+
+app.get('/test-error', (req, res) => {
+    sendError(res, 400, "Mensagem de erro");
+});
+
+app.get('/test-response', (req, res) => {
+    sendResponse(res, 200, { data: { message: "Success" } });
+});
+
+describe('messages', () => {
+    test('should return correct http code messages', () => {
+        expect(messages.httpCodes[200]).toBe("Requisição bem sucedida.");
+        expect(messages.httpCodes[404]).toBe("O recurso solicitado não foi encontrado no servidor.");
+        expect(messages.httpCodes[500]).toBe("Servidor encontrou um erro interno.");
+    });
+
+    test('should return correct resource found message', () => {
+        expect(messages.error.resourceFound("ID")).toBe("O campo ID já existe.");
+    });
+
+    test('should return correct page is not available message', () => {
+        expect(messages.error.pageIsNotAvailable("Home")).toBe("A página Home não está disponível.");
+    });
+
+    test('should return correct page not contains data message', () => {
+        expect(messages.error.pageNotContainsData("Home")).toBe("A página Home não contém dados.");
+    });
+
+    test('should return correct validation reference message', () => {
+        const result = messages.validationReference.resourceWithReference("Recurso", "Referência");
+        expect(result).toEqual({ message: "Recurso com referência em Referência. Exclusão impedida." });
+    });
+    test('should return correct custom validation messages for invalid fields', () => {
+        expect(messages.customValidation.invalidTitulo.message).toBe("Título inválido. Verifique o formato e tente novamente.");
+        expect(messages.customValidation.invalidNome.message).toBe("Nome inválido. Verifique o formato e tente novamente.");
+        expect(messages.customValidation.invalidMatricula.message).toBe("Matrícula inválido. Verifique o formato e tente novamente.");
+    });
+
+    test('should return correct custom validation messages for length', () => {
+        expect(messages.customValidation.lengthTooBig("Nome", 10)).toBe("O campo Nome deve ter no máximo 10 de tamanho.");
+        expect(messages.customValidation.lengthTooShort("Nome", 3)).toBe("O campo Nome deve ter no mínimo 3 de tamanho.");
+    });
+
+    test('should return correct custom validation messages for value', () => {
+        expect(messages.customValidation.valueTooBig("Idade", 18)).toBe("O campo Idade deve ser no máximo 18.");
+        expect(messages.customValidation.valueTooSmall("Idade", 5)).toBe("O campo Idade deve ser no mínimo 5.");
+    });
+
+    test('should return correct success messages', () => {
+        expect(messages.success.success).toBe("Operação concluída com sucesso.");
+    });
+
+    test('should return correct error messages', () => {
+        expect(messages.error.error).toBe("Ocorreu um erro ao processar a solicitação.");
+        expect(messages.error.resourceNotFound("ID")).toBe("O campo ID não foi encontrado.");
+    });
+
+    test('should return correct custom validation messages', () => {
+        expect(messages.customValidation.invalidTitulo.message).toBe("Título inválido. Verifique o formato e tente novamente.");
+        expect(messages.customValidation.lengthTooBig("Nome", 10)).toBe("O campo Nome deve ter no máximo 10 de tamanho.");
+    });
+
+    test('should return correct auth messages', () => {
+        expect(messages.auth.authenticationFailed).toBe("Falha na autenticação. Credenciais inválidas.");
+        expect(messages.auth.userNotFound("123")).toBe("Usuário com ID 123 não encontrado.");
+    });
+});
+
+describe('sendError', () => {
+    test('should send error response with correct message', async () => {
+        const response = await request(app).get('/test-error');
+        expect(response.status).toBe(400);
+        expect(response.body).toEqual({
+            data: [],
+            error: true,
+            code: 400,
+            message: "Requisição com sintaxe incorreta ou outros problemas.",
+            errors: [{ message: "Mensagem de erro" }]
+        });
+    });
+});
+
+describe('sendResponse', () => {
+    test('should send response with correct message', async () => {
+        const response = await request(app).get('/test-response');
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual({
+            error: false,
+            code: 200,
+            message: "Requisição bem sucedida.",
+            errors: [],
+            data: { message: "Success" }
+        });
+    });
+});
