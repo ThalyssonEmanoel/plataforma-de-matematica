@@ -71,6 +71,15 @@ describe('messages', () => {
         expect(messages.auth.userNotFound("123")).toBe("Usuário com ID 123 não encontrado.");
     });
 });
+describe('info messages', () => {
+    test('should return correct welcome message', () => {
+        expect(messages.info.welcome).toBe("Bem-vindo à nossa aplicação!");
+    });
+
+    test('should return correct userLoggedIn message', () => {
+        expect(messages.info.userLoggedIn("Daniel")).toBe("Usuário Daniel logado com sucesso.");
+    });
+});
 describe('auth messages', () => {
     test('should return correct authenticationFailed message', () => {
         expect(messages.auth.authenticationFailed).toBe("Falha na autenticação. Credenciais inválidas.");

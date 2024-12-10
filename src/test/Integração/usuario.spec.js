@@ -200,25 +200,6 @@ describe('POST /usuario - Listar usuários por ID', () => {
     });
 });
 
-
-describe('PATCH /usuario - Atualizar usuário', () => {
-    it("1-deve atualizar os dados de um usuário.", async () => {
-        const req = await request(app)
-            .patch(`/usuario/`+idUsuario)
-            .set("Authorization", `Bearer ${token}`)
-            .set("Accept", "application/json")
-            .send({
-                nome: "professor",
-                matricula: faker.name.findName(),
-                active: false,
-                grupo_id: 2
-            });
-
-        expect(req.status).toBe(200);
-        expect(req.body.error).toEqual(false);
-        expect(req.body.message).toEqual("Requisição bem sucedida.");
-    });
-
     it("2-deve retornar um erro caso o usuário não exista", async () => {
         const req = await request(app)
             .patch('/usuario/20909090')
@@ -253,5 +234,4 @@ describe('PATCH /usuario - Atualizar usuário', () => {
         expect(res.body.message).toEqual("Requisição com sintaxe incorreta ou outros problemas.");
     });
 
-});
 

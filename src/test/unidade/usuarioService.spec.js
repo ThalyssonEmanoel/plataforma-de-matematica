@@ -43,7 +43,32 @@ describe('UsuarioService', () => {
             expect(result).toEqual(usuarios);
         });
     });
+    describe('listarUsuarios', () => {
+        it('should list users with valid filters', async () => {
+            const filtros = { nome: 'test' };
+            const validFiltros = { nome: 'test' };
+            const usuarios = [{ id: 1, nome: 'test' }];
 
+            UsuarioSchema.listarUsuarios.parse.mockReturnValue(validFiltros);
+            usuarioRepository.listarUsuarios.mockResolvedValue(usuarios);
+
+            const result = await UsuarioService.listarUsuarios(filtros);
+
+            expect(UsuarioSchema.listarUsuarios.parse).toHaveBeenCalledWith(filtros);
+            expect(usuarioRepository.listarUsuarios).toHaveBeenCalledWith(validFiltros);
+            expect(result).toEqual(usuarios);
+        });
+
+        it('should throw error if no users found', async () => {
+            const filtros = { nome: 'test' };
+            const validFiltros = { nome: 'test' };
+
+            UsuarioSchema.listarUsuarios.parse.mockReturnValue(validFiltros);
+            usuarioRepository.listarUsuarios.mockResolvedValue(null);
+
+            await expect(UsuarioService.listarUsuarios(filtros)).rejects.toBeInstanceOf(APIErro);
+        });
+    });
     describe('buscarUsuarioPorId', () => {
         it('should return user by id', async () => {
             const filtro = { id: 1 };
