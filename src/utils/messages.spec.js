@@ -71,7 +71,47 @@ describe('messages', () => {
         expect(messages.auth.userNotFound("123")).toBe("Usuário com ID 123 não encontrado.");
     });
 });
+describe('auth messages', () => {
+    test('should return correct authenticationFailed message', () => {
+        expect(messages.auth.authenticationFailed).toBe("Falha na autenticação. Credenciais inválidas.");
+    });
 
+    test('should return correct userNotFound message', () => {
+        expect(messages.auth.userNotFound("123")).toBe("Usuário com ID 123 não encontrado.");
+    });
+
+    test('should return correct invalidPermission message', () => {
+        expect(messages.auth.invalidPermission).toBe("Permissão insuficiente para executar a operação.");
+    });
+
+    test('should return correct duplicateEntry message', () => {
+        expect(messages.auth.duplicateEntry("email")).toBe("Já existe um registro com o mesmo email.");
+    });
+
+    test('should return correct accountLocked message', () => {
+        expect(messages.auth.accountLocked).toBe("Conta bloqueada. Entre em contato com o suporte.");
+    });
+
+    test('should return correct invalidToken message', () => {
+        expect(messages.auth.invalidToken).toBe("Token inválido. Faça login novamente.");
+    });
+
+    test('should return correct timeoutError message', () => {
+        expect(messages.auth.timeoutError).toBe("Tempo de espera excedido. Tente novamente mais tarde.");
+    });
+
+    test('should return correct databaseConnectionError message', () => {
+        expect(messages.auth.databaseConnectionError).toBe("Erro de conexão com o banco de dados. Tente novamente mais tarde.");
+    });
+
+    test('should return correct emailAlreadyExists message', () => {
+        expect(messages.auth.emailAlreadyExists("test@example.com")).toBe("O endereço de e-mail test@example.com já está em uso.");
+    });
+
+    test('should return correct invalidCredentials message', () => {
+        expect(messages.auth.invalidCredentials).toBe("Credenciais inválidas. Verifique seu usuário e senha.");
+    });
+});
 describe('sendError', () => {
     test('should send error response with correct message', async () => {
         const response = await request(app).get('/test-error');
