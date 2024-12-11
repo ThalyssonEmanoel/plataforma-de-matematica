@@ -47,8 +47,6 @@ testar-app:
 
     - npm install
 
-    - npx prisma version
-    - until mysqladmin ping -h banco-mysql --silent; do echo "Aguardando banco..."; sleep 2; done
     - npx prisma migrate dev
 
     - npm run seed
