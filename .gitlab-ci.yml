@@ -5,10 +5,9 @@
 
 # Variáveis que poderão ser usadas nos Jobs
 variables:
-  MYSQL_DATABASE: "ensalamento"
-  MYSQL_ROOT_PASSWORD: "UmDoisTres"
-  DATABASE_URL: "mysql://root:UmDoisTres@banco-mysql:3306/ensalamento"
-
+  MYSQL_DATABASE: "plataforma-matematica"
+  MYSQL_ROOT_PASSWORD: "admin"
+  DATABASE_URL: "mysql://root:admin@banco-mysql:3306/plataforma-matematica"
 
 # Aqui se definem os estágios que poderão ser executados
 # Os Jobs que fazer parte de um estágio podem executar ao mesmo tempo, porém
@@ -48,9 +47,15 @@ testar-app:
 
     - npm install
 
+    - echo "Debug OpenSSL:"
+    - openssl version
+    - npm install
+    - npx prisma version
+    - npx prisma generate
+    - npx prisma migrate dev
+
     - npx prisma migrate dev
 
     - npm run seed
 
     - npm run test
-
