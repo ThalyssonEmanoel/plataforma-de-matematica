@@ -58,7 +58,7 @@ class ModuloController{
 
   //POST
   static inserir = async (req, res) => {
-    console.log(res.body)
+
 console.log('Iniciando inserção de módulo...');
 console.log('Arquivo recebido:', req.file);
 
