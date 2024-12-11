@@ -21,7 +21,7 @@ stages:
 testar-app:
   stage: test
   # será utilizada a imagem do node para este Job, permitindo executar npm install e tudo mais
-  image: node:20-alpine
+  image: node:20-bullseye
   rules:
     - if: '$CI_COMMIT_BRANCH == "Developer"'
       allow_failure: false
@@ -48,8 +48,7 @@ testar-app:
     - npm install
 
     - npx prisma version
-    - npx prisma generate
-
+    - until mysqladmin ping -h banco-mysql --silent; do echo "Aguardando banco..."; sleep 2; done
     - npx prisma migrate dev
 
     - npm run seed
