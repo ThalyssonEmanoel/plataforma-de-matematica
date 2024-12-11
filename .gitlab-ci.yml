@@ -21,7 +21,7 @@ stages:
 testar-app:
   stage: test
   # será utilizada a imagem do node para este Job, permitindo executar npm install e tudo mais
-  image: node:20-alpine
+  image: node:20-bullseye
   rules:
     - if: '$CI_COMMIT_BRANCH == "Developer"'
       allow_failure: false
@@ -40,8 +40,6 @@ testar-app:
     - name: mysql:latest
       alias: banco-mysql
   script:
-    - echo $DATABASE_URL
-
     - cp ".env copy.example" .env 
 
     - npm install
@@ -50,6 +48,4 @@ testar-app:
 
     - npm run seed
 
-    # Executa todos os testes do jest
     - npm run test
-
