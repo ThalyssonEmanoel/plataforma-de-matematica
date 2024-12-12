@@ -25,7 +25,7 @@ const turmaSchema = {
     TurmaDetalhes: {
         type: "object",
         example: {
-            titulo: "1º série D",
+            nome: "1º série D",
         }
     },
 

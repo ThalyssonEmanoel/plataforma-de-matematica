@@ -1,9 +1,8 @@
-
 const usuarioRoutes = {
     "/usuario": {
         get:{
             tags:["Usuários"],
-            summary:"Lista todos os usuarios",
+            summary:"Lista todos os usuários",
             security: [{ bearerAuth: [] }],
             parameters:[
                 {
@@ -61,10 +60,33 @@ const usuarioRoutes = {
            summary:"Cria um novo usuário",
            security:[{ bearerAuth: [] }],
            requestBody:{
-            content:{
-                "aplication/json":{
-                    schema:{
-                        $ref: "#/components/schemas/createUsuarioBody"
+            content: {
+                "application/json": {
+                    schema: {
+                        type: "object",
+                        properties: {
+                            nome: {
+                                type: "string",
+                                description: "Nome do usuário."
+                            },
+                            matricula: {
+                                type: "string",
+                                description: "Matrícula do usuário."
+                            },
+                            active: {
+                                type: "boolean",
+                                description: "status do usuário."
+                            },
+                            senha: {
+                                type: "string",
+                                description: "Senha do usuário."
+                            },
+                            grupo_id: {
+                                type: "integer",
+                                description: "Grupo de permissões do usuário."
+                            },
+                        },
+                        required: ["nome", "matricula", "active", "senha", "grupo_id"]
                     }
                 }
             },
@@ -99,7 +121,7 @@ const usuarioRoutes = {
     "/usuario/{id}": {
         get: {
             tags: ["Usuários"],
-            summary: "Lista todos os usuario",
+            summary: "Lista um usuário pelo id dele",
             security: [{ bearerAuth: [] }],
             parameters: [
                 {
