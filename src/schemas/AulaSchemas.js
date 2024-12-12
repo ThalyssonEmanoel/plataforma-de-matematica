@@ -58,28 +58,14 @@ class AulaSchema{
         modulo_id: z.coerce.number().int(),
         titulo: z.string().max(100).nullish(),
         video: z.string().url().max(240),
-        pdf_questoes: z.string().max(200).optional(),
-        pdf_resolucao: z.string().max(200).optional(),
         descricao: z.string()
       })
 
      static UpdateSchema = z.object({
             //ID
-            id: z.number({
-                invalid_type_error: "ID informado não é do tipo number",
-            }).int({
-                message: "ID informado não é um número inteiro",
-            }).positive({
-                message: "ID informado não é positivo",
-            }),
+            id: z.coerce.number().int(),
             // MODULO_ID
-            modulo_id: z.preprocess((val) => Number(val), z.number({
-                invalid_type_error: "ID informado não é do tipo number",
-            }).int({
-                message: "ID informado não é um número inteiro"
-            }).positive({
-                message: "ID informado não é positivo"
-            })),
+            modulo_id: z.coerce.number().int().optional(),
             // TITULO
             titulo: z.string({
                 invalid_type_error: "Título precisa ser uma String",
@@ -90,15 +76,6 @@ class AulaSchema{
             }).url({
                 message: "URL inválida",
             }).max(240).optional(),
-            // PDF_QUESTÕES
-            pdf_questoes: z.string({
-                invalid_type_error: "PDF de questões precisa ser uma String",
-            }).max(200).optional(),
-            // PDF_RESOLUCAO
-            pdf_resolucao: z.string({
-                invalid_type_error: "PDF de resolução precisa ser uma String",
-            }).max(200).optional(),
-            // DESCRICAO
             descricao: z.string({
                 invalid_type_error: "Descrição precisa ser uma String",
             }).optional(),

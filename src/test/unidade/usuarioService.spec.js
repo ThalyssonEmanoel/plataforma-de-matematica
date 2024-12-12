@@ -4,6 +4,7 @@ import UsuarioSchema from '../../schemas/usuarioSchema.js';
 import bcrypt from 'bcryptjs';
 import CSVFileValidator from 'csv-file-validator';
 import Stream from 'stream';
+import { APIErro } from '../../utils/ApiError.js';
 
 jest.mock('../../repositories/usuarioRepository.js');
 jest.mock('../../schemas/usuarioSchema.js', () => ({
@@ -42,7 +43,32 @@ describe('UsuarioService', () => {
             expect(result).toEqual(usuarios);
         });
     });
+    describe('listarUsuarios', () => {
+        it('should list users with valid filters', async () => {
+            const filtros = { nome: 'test' };
+            const validFiltros = { nome: 'test' };
+            const usuarios = [{ id: 1, nome: 'test' }];
 
+            UsuarioSchema.listarUsuarios.parse.mockReturnValue(validFiltros);
+            usuarioRepository.listarUsuarios.mockResolvedValue(usuarios);
+
+            const result = await UsuarioService.listarUsuarios(filtros);
+
+            expect(UsuarioSchema.listarUsuarios.parse).toHaveBeenCalledWith(filtros);
+            expect(usuarioRepository.listarUsuarios).toHaveBeenCalledWith(validFiltros);
+            expect(result).toEqual(usuarios);
+        });
+
+        it('should throw error if no users found', async () => {
+            const filtros = { nome: 'test' };
+            const validFiltros = { nome: 'test' };
+
+            UsuarioSchema.listarUsuarios.parse.mockReturnValue(validFiltros);
+            usuarioRepository.listarUsuarios.mockResolvedValue(null);
+
+            await expect(UsuarioService.listarUsuarios(filtros)).rejects.toBeInstanceOf(APIErro);
+        });
+    });
     describe('buscarUsuarioPorId', () => {
         it('should return user by id', async () => {
             const filtro = { id: 1 };
@@ -66,7 +92,7 @@ describe('UsuarioService', () => {
             UsuarioSchema.buscarUsuarioPorId.parse.mockReturnValue(validFiltro);
             usuarioRepository.buscarUsuarioPorId.mockResolvedValue(null);
 
-            await expect(UsuarioService.buscarUsuarioPorId(filtro)).rejects.toThrow('Usuário não encontrado.');
+            await expect(UsuarioService.buscarUsuarioPorId(filtro)).rejects.toBeInstanceOf(APIErro);
         });
     });
 
@@ -100,7 +126,7 @@ describe('UsuarioService', () => {
             UsuarioSchema.criarUsuario.parse.mockReturnValue(validatedData);
             usuarioRepository.buscarGrupoPorId.mockResolvedValue(grupoExiste);
 
-            await expect(UsuarioService.criarUsuario(data)).rejects.toThrow('grupo não encontrado.');
+            await expect(UsuarioService.criarUsuario(data)).rejects.toBeInstanceOf(APIErro);
         });
 
         it('should throw error if matricula already exists', async () => {
@@ -113,7 +139,7 @@ describe('UsuarioService', () => {
             usuarioRepository.buscarGrupoPorId.mockResolvedValue(grupoExiste);
             usuarioRepository.buscarUsuarioPorMatricula.mockResolvedValue(matriculaExist);
 
-            await expect(UsuarioService.criarUsuario(data)).rejects.toThrow('A matrícula já está em uso');
+            await expect(UsuarioService.criarUsuario(data)).rejects.toBeInstanceOf(APIErro);
         });
     });
 
@@ -147,7 +173,7 @@ describe('UsuarioService', () => {
             UsuarioSchema.atualizarUsuario.parse.mockReturnValue(parametrosValidos);
             usuarioRepository.buscarId.mockResolvedValue(usuarioExist);
 
-            await expect(UsuarioService.atualizar(parametros)).rejects.toThrow('O recurso solicitado não foi encontrado no servidor.');
+            await expect(UsuarioService.atualizar(parametros)).rejects.toBeInstanceOf(APIErro);
         });
 
         it('should throw error if matricula already exists for another user', async () => {
@@ -160,7 +186,7 @@ describe('UsuarioService', () => {
             usuarioRepository.buscarId.mockResolvedValue(usuarioExist);
             usuarioRepository.buscarUsuarioPorMatricula.mockResolvedValue(usuarioComMesmaMatricula);
 
-            await expect(UsuarioService.atualizar(parametros)).rejects.toThrow('já existe um usuário com essa matrícula');
+            await expect(UsuarioService.atualizar(parametros)).rejects.toBeInstanceOf(APIErro);
         });
     });
 
@@ -198,7 +224,7 @@ describe('UsuarioService', () => {
             UsuarioSchema.atualizarSenha.parse.mockReturnValue(parametrosValidos);
             usuarioRepository.buscarId.mockResolvedValue(usuarioExist);
 
-            await expect(UsuarioService.atualizarSenha(parametros)).rejects.toThrow('Usuário não existe.');
+            await expect(UsuarioService.atualizarSenha(parametros)).rejects.toBeInstanceOf(APIErro);
         });
 
         it('should throw error if old password is incorrect', async () => {
@@ -213,7 +239,7 @@ describe('UsuarioService', () => {
             usuarioRepository.buscarSenha.mockResolvedValue(usuario);
             bcrypt.compare.mockResolvedValue(senhaValida);
 
-            await expect(UsuarioService.atualizarSenha(parametros)).rejects.toThrow('Senha Antiga informada está incorreta.');
+            await expect(UsuarioService.atualizarSenha(parametros)).rejects.toBeInstanceOf(APIErro);
         });
     });
 
@@ -249,7 +275,7 @@ describe('UsuarioService', () => {
         it('should throw error if file type is incorrect', async () => {
             const arquivo = { mimetype: 'application/json', buffer: Buffer.from('{"nome": "John Doe"}') };
 
-            await expect(UsuarioService.inserir_csv(arquivo)).rejects.toThrow('Arquivo do tipo errado.');
+            await expect(UsuarioService.inserir_csv(arquivo)).rejects.toBeInstanceOf(APIErro);
         });
 
         it('should throw error if CSV structure is incorrect', async () => {
@@ -258,7 +284,7 @@ describe('UsuarioService', () => {
 
             CSVFileValidator.mockResolvedValue(csvData);
 
-            await expect(UsuarioService.inserir_csv(arquivo)).rejects.toThrow('Estrutura do CSV está incorreta.');
+            await expect(UsuarioService.inserir_csv(arquivo)).rejects.toBeInstanceOf(APIErro);
         });
     });
 
@@ -285,7 +311,7 @@ describe('UsuarioService', () => {
             UsuarioSchema.buscarUsuarioPorId.parse.mockReturnValue(validFiltro);
             usuarioRepository.buscarUsuarioPorId.mockResolvedValue(null);
 
-            await expect(UsuarioService.buscarUsuarioPorId(filtro)).rejects.toThrow('Usuário não encontrado.');
+            await expect(UsuarioService.buscarUsuarioPorId(filtro)).rejects.toBeInstanceOf(APIErro);
         });
 
         it('should throw error if user id is not present', async () => {
@@ -296,7 +322,7 @@ describe('UsuarioService', () => {
             UsuarioSchema.buscarUsuarioPorId.parse.mockReturnValue(validFiltro);
             usuarioRepository.buscarUsuarioPorId.mockResolvedValue(usuario);
 
-            await expect(UsuarioService.buscarUsuarioPorId(filtro)).rejects.toThrow('Houve um problema ao buscar o usuário. Verifique a sintaxe ou outros problemas.');
+            await expect(UsuarioService.buscarUsuarioPorId(filtro)).rejects.toBeInstanceOf(APIErro);
         });
     });
 

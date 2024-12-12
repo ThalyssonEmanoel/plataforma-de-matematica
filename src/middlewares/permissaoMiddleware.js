@@ -25,7 +25,7 @@ const PermissaoMiddleware = async (req, res, next) => {
             id: id,
         }
     })
-      
+  console.log('Usuário retornado pelo Prisma:', usuario); // Adicione este log
     const rotaAtual = req.route.path.replace('/','').replace('/:',':'); 
     const metodoAtual = req.method.toLowerCase();
 
@@ -42,7 +42,6 @@ const PermissaoMiddleware = async (req, res, next) => {
     permissoes.find(p => {
         const rotaMatch = p.rota == rotaAtual;
         const metodoPermitido = p[metodoAtual];
-        console.log(rotaMatch && metodoPermitido)
         if(rotaMatch && metodoPermitido){
           permissao = true
         }

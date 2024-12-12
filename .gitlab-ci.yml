@@ -1,0 +1,51 @@
+# Exemplo completo (testes, build e deploy) de Arquivo .gitlab-ci.yml
+# A ideia é demonstrar como funciona esta configuração
+# para então ser possível realizar o CI/CD de qualquer
+# aplicação que você queira
+
+# Variáveis que poderão ser usadas nos Jobs
+variables:
+  MYSQL_DATABASE: "plataforma-matematica"
+  MYSQL_ROOT_PASSWORD: "admin"
+  DATABASE_URL: "mysql://root:admin@banco-mysql:3306/plataforma-matematica"
+
+# Aqui se definem os estágios que poderão ser executados
+# Os Jobs que fazer parte de um estágio podem executar ao mesmo tempo, porém
+# todos os Jobs do estágio devem ser finalizados antes de prosseguir ao próximo
+# Sendo assim caso um Job dependa do outro, devem ser de estágios diferentes 
+stages:
+  - test
+  
+# Este Job irá executar todos os testes da aplicação
+# A ideia é que se os testes falharem os próximos Jobs não serão executados
+testar-app:
+  stage: test
+  # será utilizada a imagem do node para este Job, permitindo executar npm install e tudo mais
+  image: node:20-bullseye
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "Developer"'
+      allow_failure: false
+      when: always
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "Developer"'
+      allow_failure: false
+      when: always
+    - when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"'
+      allow_failure: false
+      when: always
+    - when: never
+  variables:
+    FF_NETWORK_PER_BUILD: "true"
+  services:
+    - name: mysql:latest
+      alias: banco-mysql
+  script:
+    - cp ".env copy.example" .env 
+
+    - npm install
+
+    - npx prisma migrate dev
+
+    - npm run seed
+
+    - npm run test
