@@ -28,6 +28,7 @@ async function seedDatabase() {
     let SALT = parseInt(process.env.SALT);
     let salt = await bcrypt.genSalt(SALT);
     const senhaHash = await bcrypt.hash("senhatest", salt);
+    const senhaComplexa = await bcrypt.hash("#senhaS2", salt);
 
     // Inserindo dados na tabela `grupo`
     const grupos = await prisma.grupo.createMany({
@@ -83,7 +84,7 @@ async function seedDatabase() {
     const usuarios = await prisma.usuario.createMany({
       data: [
         { nome: "professor", grupo_id: 2, senha: senhaHash, matricula: "12345", active: true },
-        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "12346", active: true },
+        { nome: "professor2", grupo_id: 2, senha: senhaComplexa, matricula: "1020304050", active: true },
         { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "12347", active: false },
         { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "12348", active: true },
         { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "12349", active: true },
@@ -120,13 +121,13 @@ async function seedDatabase() {
     // Inserindo dados na tabela `modulo`
     const modulos = await prisma.modulo.createMany({
       data: [
-        { turma_id: 1, titulo: 'Módulo 1', descricao: 'Descrição do Módulo 1 do 1º Ano', image: "http://localhost:3051/imagens/image1.png" },
-        { turma_id: 1, titulo: 'Módulo 2', descricao: 'Descrição do Módulo 2 do 1º Ano', image: "http://localhost:3051/imagens/image2.png" },
-        { turma_id: 2, titulo: 'Módulo 1', descricao: 'Descrição do Módulo 1 do 2º Ano', image: "http://localhost:3051/imagens/image3.png" },
-        { turma_id: 2, titulo: 'Módulo 2', descricao: 'Descrição do Módulo 2 do 2º Ano', image: "http://localhost:3051/imagens/image1.png" },
-        { turma_id: 3, titulo: 'Módulo 1', descricao: 'Descrição do Módulo 1 do 3º Ano', image: "http://localhost:3051/imagens/image2.png" },
-        { turma_id: 3, titulo: 'Módulo 2', descricao: 'Descrição do Módulo 2 do 3º Ano', image: "http://localhost:3051/imagens/image3.png" },
-      ],
+        { turma_id: 1, titulo: 'Introdução à Aritmética', descricao: 'Aprenda as operações básicas de adição, subtração, multiplicação e divisão.', image: "http://localhost:3051/imagens/image1.png" },
+        { turma_id: 1, titulo: 'Frações e Decimais', descricao: 'Compreenda frações, números decimais e suas conversões.', image: "http://localhost:3051/imagens/image2.png" },
+        { turma_id: 2, titulo: 'Geometria Básica', descricao: 'Estude figuras geométricas, perímetro e área.', image: "http://localhost:3051/imagens/image3.png" },
+        { turma_id: 2, titulo: 'Equações Algébricas', descricao: 'Resolva equações do 1º e 2º grau com facilidade.', image: "http://localhost:3051/imagens/image1.png" },
+        { turma_id: 3, titulo: 'Trigonometria', descricao: 'Explore razões trigonométricas e o círculo unitário.', image: "http://localhost:3051/imagens/image2.png" },
+        { turma_id: 3, titulo: 'Estatística e Probabilidade', descricao: 'Introdução a média, mediana, moda e cálculo de probabilidades.', image: "http://localhost:3051/imagens/image3.png" },
+    ],    
     });
 
     // Inserindo dados na tabela `aula`
