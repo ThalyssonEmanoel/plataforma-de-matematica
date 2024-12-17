@@ -20,7 +20,7 @@ const upload = multer({ storage: storage });
 router
   .get("/modulo", moduloController.listar)
   .get("/modulo/:id", moduloController.listarPorId)
-  .post("/modulo", AuthMiddleware, PermissaoMiddleware, upload.single('imagem'), moduloController.inserir)
+  .post("/modulo", upload.single('imagem'), moduloController.inserir)
   .patch("/modulo/:id", upload.single('imagem'), moduloController.atualizar)
   .delete("/modulo/:id", moduloController.deletar)
  
