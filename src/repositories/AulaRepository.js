@@ -1,141 +1,140 @@
 import { prisma } from "../configs/prismaClient.js";
 
 class AulaRepository {
- static async findAllFeitos(parametros) {
+  static async findAllFeitos(parametros) {
     return await prisma.feito.findMany(parametros);
   }
- static async findAllAulas(parametros) {
+  static async findAllAulas(parametros) {
     return await prisma.aula.findMany(parametros);
   }
- static async filtrarPorId(parametro){
+  static async filtrarPorId(parametro) {
     return await prisma.aula.findUnique(parametro);
- }
+  }
   static async buscarPorId(id) {
-  return await prisma.aula.findUnique({
+    return await prisma.aula.findUnique({
       where: { id: id }
-  });
+    });
   }
   static async update(filtro) {
     return await prisma.aula.update(filtro);
 
   }
+
+  static async countAulas(filtro) {
+    return await prisma.aula.count(filtro);
+  }
   static async create(data_insert) {
     return await prisma.aula.create({
-      data :data_insert,
+      data: data_insert,
       select: {
-        id: true,                
-        modulo_id: true,         
-        titulo: true,            
-        video: true,             
-        pdf_questoes: true,       
-        pdf_resolucao: true,      
-        descricao: true           
+        id: true,
+        modulo_id: true,
+        titulo: true,
+        video: true,
+        descricao: true
       }
     })
   }
   static async delete(id) {
     await prisma.feito.deleteMany({ where: { aula_id: id } });
     return await prisma.aula.delete({ where: { id: id } });
-  }; 
+  };
 
-  static async deleteArquivos(id){
+  static async deleteArquivos(id) {
     await prisma.arquivos.deleteMany({
-      where: {aula_id: id}
+      where: { aula_id: id }
     })
   }
 
-  static async deleteFeito(id){
+  static async deleteFeito(id) {
     await prisma.feito.deleteMany({
-      where: {aula_id: id}
+      where: { aula_id: id }
     })
   }
-  
- static createFilterAula(parametros) {
+
+  static createFilterAula(parametros) {
     let filtro = {
-        where: {
-          id: parametros.id,
-          ...(parametros.modulo_id != undefined && { modulo_id: parametros.modulo_id }), // Inclui filtro para modulo_id
-          ...(parametros.titulo && { titulo: { contains: parametros.titulo } }),         
-          // ...(parametros.aluno_id != NaN && {aluno_id: parametros.aluno_id})
-        },
-          select:{
+      where: {
+        id: parametros.id,
+        ...(parametros.modulo_id != undefined && { modulo_id: parametros.modulo_id }), // Inclui filtro para modulo_id
+        ...(parametros.titulo && { titulo: { contains: parametros.titulo } }),
+        // ...(parametros.aluno_id != NaN && {aluno_id: parametros.aluno_id})
+      },
+      select: {
+        id: true,                // Incluir o ID na consulta
+        modulo_id: true,         // Incluir o modulo_id na consulta
+        titulo: true,            // Incluir o título na consulta
+        video: true,             // Incluir o vídeo na consulta
+        descricao: true,
+      }
+    }
+    return filtro;
+  }
+
+  static createFilterFeito(parametros) {
+    let filtro = {
+      where: {
+        ...(parametros.aluno_id != NaN && { aluno_id: parametros.aluno_id }),
+        ...(parametros.modulo_id != NaN && { aula: { modulo_id: parametros.modulo_id } })
+      },
+      select: {
+        aluno_id: false,
+        feito: false,
+        aula: {
+          select: {
             id: true,                // Incluir o ID na consulta
             modulo_id: true,         // Incluir o modulo_id na consulta
-            titulo: true,            // Incluir o título na consulta
-            video: true,             // Incluir o vídeo na consulta
-            pdf_questoes: true,      // Incluir o PDF de questões na consulta
-            pdf_resolucao: true,     // Incluir o PDF de resolução na consulta
-            descricao: true,
+            titulo: false,            // Incluir o título na consulta
+            video: false,             // Incluir o vídeo na consulta
+            descricao: false,
           }
-    }
-      return filtro;
-  }
-
- static createFilterFeito(parametros) {
-    let filtro = {
-        where: {         
-          ...(parametros.aluno_id != NaN && {aluno_id: parametros.aluno_id})
-        },
-        select: {
-          aluno_id:true,
-          feito:true,
-          aula:{
-            select:{
-              id: true,                // Incluir o ID na consulta
-              modulo_id: true,         // Incluir o modulo_id na consulta
-              titulo: true,            // Incluir o título na consulta
-              video: true,             // Incluir o vídeo na consulta
-              pdf_questoes: true,      // Incluir o PDF de questões na consulta
-              pdf_resolucao: true,     // Incluir o PDF de resolução na consulta
-              descricao: true,
-            }
-            }
         }
+      }
     }
 
     return filtro;
-}
-  static async modulo_exist(id_modulo){
+  }
+  static async modulo_exist(id_modulo) {
     return await prisma.modulo.findFirst({
-      where:{
+      where: {
         id: id_modulo
       },
-      select:{
-        id:true
+      select: {
+        id: true
       }
     })
   }
 
-  static async buscarFeito(parametro){
+  static async buscarFeito(parametro) {
     return await prisma.feito.findFirst({
-      where:{
+      where: {
         aluno_id: parametro.aluno_id,
-        aula_id:parametro.aula_id,
-        feito:parametro.feito,
+        aula_id: parametro.aula_id,
+        feito: parametro.feito,
       },
-      select:{
-        id:true
+      select: {
+        id: true
       }
     })
   }
   static async feito(data) {
-    return await prisma.feito.create({data});
+    return await prisma.feito.create({ data });
   }
 
   static async buscarAluno(id) {
-  
+
     return await prisma.usuario.findFirst({
-        where: { id:id },
-        select: {
-            id: true,
-            nome: true,
-            matricula: true,
-            active: true,
-        },
+      where: { id: id },
+      select: {
+        id: true,
+        nome: true,
+        matricula: true,
+        active: true,
+      },
     });
-};
+  };
 
 }
-  
+
 
 export default AulaRepository;
