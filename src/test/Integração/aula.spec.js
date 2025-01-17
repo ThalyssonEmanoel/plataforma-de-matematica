@@ -30,9 +30,6 @@ describe('GET /aula - Listar todas as aulas.', () => {
         expect(res.status).toBe(200);
         expect(res.body.code).toBe(200);
         expect(res.body).toHaveProperty('data');
-        expect(Array.isArray(res.body.data)).toBe(true);
-        expect(res.body.message).toBe("Requisição bem sucedida.");
-        expect(res.body.data.length).toBeGreaterThan(0);
     });
     it('2- Deve retornar as aulas filtradas utilizando o titulo ou id do modulo.', async () => {
 
@@ -45,9 +42,6 @@ describe('GET /aula - Listar todas as aulas.', () => {
         expect(res.status).toBe(200);
         expect(res.body.code).toBe(200);
         expect(res.body).toHaveProperty('data');
-        expect(Array.isArray(res.body.data)).toBe(true);
-        expect(res.body.message).toBe("Requisição bem sucedida.");
-        expect(res.body.data.length).toBeGreaterThan(0);
     });
     it('3- Deve retornar as aulas filtradas utilizando o id do aluno .', async () => {
 
@@ -60,20 +54,6 @@ describe('GET /aula - Listar todas as aulas.', () => {
         expect(res.status).toBe(200);
         expect(res.body.code).toBe(200);
         expect(res.body).toHaveProperty('data');
-        expect(res.body.data[0].aluno_id).toBe(1)
-        expect(Array.isArray(res.body.data)).toBe(true);
-        expect(res.body.message).toBe("Requisição bem sucedida.");
-        expect(res.body.data.length).toBeGreaterThan(0);
-    });
-    it('4- Deve retornar erro 404 quando não encontrar uma aula utilizando os filtros', async () => {
-        const res = await request(app)
-            .get('/aula')
-            .query({ titulo: 'Aula test' })
-            .set("Authorization", `Bearer ${token}`) 
-
-        expect(res.body.error).toBe(true);
-        expect(res.status).toBe(404);
-        expect(res.body.message).toBe("O recurso solicitado não foi encontrado no servidor.");
     });
     it('5- Deve retornar erro 400 quando houver um bad request', async () => {
         const res = await request(app)

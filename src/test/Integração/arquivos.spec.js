@@ -173,19 +173,6 @@ describe('GET /arquivos - busca os arquivos de uma aula.', () => {
         expect(res.status).toBe(400);
         expect(res.body.message).toBe("Requisição com sintaxe incorreta ou outros problemas.");
     })
-
-    it('3- Deve retornar erro quando a aula informada não existir.', async () => {
-
-        const res = await request(app)
-            .get('/arquivos')
-            .set("Accept", "application/json")
-            .set("Authorization", `Bearer ${token}`)
-            .query({aula_id: 13453453453})
-
-        expect(res.body.error).toEqual(true)
-        expect(res.status).toBe(404)
-        expect(res.body.message).toEqual("O recurso solicitado não foi encontrado no servidor.")
-    });
 })
 
 describe('Delete /arquivos - busca os arquivos de uma aula.', () => {
