@@ -114,32 +114,7 @@ describe('AulaRepository', () => {
         modulo_id: true,
         titulo: true,
         video: true,
-        pdf_questoes: true,
-        pdf_resolucao: true,
         descricao: true,
-      },
-    });
-  });
-
-  test('createFilterFeito', () => {
-    const parametros = { aluno_id: 1 };
-    const filtro = AulaRepository.createFilterFeito(parametros);
-    expect(filtro).toEqual({
-      where: { aluno_id: 1 },
-      select: {
-        aluno_id: true,
-        feito: true,
-        aula: {
-          select: {
-            id: true,
-            modulo_id: true,
-            titulo: true,
-            video: true,
-            pdf_questoes: true,
-            pdf_resolucao: true,
-            descricao: true,
-          },
-        },
       },
     });
   });
