@@ -33,7 +33,7 @@ class AulaService {
             }
         }
 
-        const totalPages = Math.ceil(totalAulas / perPage);
+        const totalPages = Math.ceil(totalAulas.id / perPage);
 
         return {
             aulas,
