@@ -1,7 +1,7 @@
 import AulaRepository from "../repositories/AulaRepository.js";
 import AulaSchema from "../schemas/AulaSchemas.js";
 import { APIErro } from "../utils/ApiError.js";
-import  fs  from "fs";
+import fs from "fs";
 import path from "path";
 
 class AulaService {
@@ -11,41 +11,41 @@ class AulaService {
         const { page, perPage } = parametrosValidados;
         const offset = (page - 1) * perPage;
 
-        if (parametrosValidados.titulo || parametrosValidados.modulo_id) {
-            const filtroRepository = AulaRepository.createFilterAula(parametrosValidados);
-            const aulas = await AulaRepository.findAllAulas({
-                ...filtroRepository,
-                skip: offset,
-                take: perPage
-            });
-            if (aulas.length === 0) {
-                throw new APIErro(404, [{ message: "Nenhuma aula encontrada.", }])
-            }
-            return aulas;
-        }
+        const filtroFeito = AulaRepository.createFilterFeito(parametrosValidados);
+        const filtroRepository = AulaRepository.createFilterAula(parametrosValidados);
 
-        if (parametrosValidados.aluno_id) {
-            const filtroRepository = AulaRepository.createFilterFeito(parametrosValidados);
-            const aulasFeitasRevisadas = await AulaRepository.findAllFeitos({
-                ...filtroRepository,
-                skip: offset,
-                take: perPage
-            });
-            if (aulasFeitasRevisadas.length === 0) {
-                throw new APIErro(404, [{ message: "Nenhuma aula encontrada.", }])
-            }
-            return aulasFeitasRevisadas;
-        }
+        const totalAulas = await AulaRepository.countAulas(filtroRepository);
 
-        const todasAsAulas = await AulaRepository.findAllAulas({
+        const aulas = await AulaRepository.findAllAulas({
+            ...filtroRepository,
             skip: offset,
             take: perPage
         });
-        if (todasAsAulas.length === 0) {
-            throw new APIErro(404, [{ message: "Nenhuma aula encontrada.", }])
+
+        const aulasFeitasRevisadas = await AulaRepository.findAllFeitos({
+            ...filtroFeito
+        });
+
+        if (aulas.length === 0) {
+            return {
+                aulas: null,
+                feitas: null
+            }
         }
-        return todasAsAulas;
+
+        const totalPages = Math.ceil(totalAulas.id / perPage);
+
+        return {
+            aulas,
+            feitas: aulasFeitasRevisadas,
+            pagination: {
+                totalPages,
+                currentPage: page,
+                perPage
+            }
+        };
     }
+
 
     static async listarPorID(idDoParam) {
         const IdValidado = AulaSchema.listarPorIdSchema.parse(idDoParam);
@@ -139,7 +139,7 @@ class AulaService {
 
         const folderPath = path.join(process.cwd(), './uploads/arquivos', String(aulaExists.id));
 
-        fs.rm(folderPath, { recursive: true, force: true }, () => {});
+        fs.rm(folderPath, { recursive: true, force: true }, () => { });
 
         const aulaDeletada = await AulaRepository.delete(aulaExists.id)
 

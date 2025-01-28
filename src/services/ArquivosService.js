@@ -11,7 +11,7 @@ class ArquivosService {
        
         const arquivos = await ArquivosRepository.BuscarArquivos(parametrosValidados.aula_id);
         if (arquivos.length === 0) {
-            throw new APIErro(404, [{ message: "Nenhum arquivo encontrado.", }])
+            return null
         }
 
         return arquivos;
