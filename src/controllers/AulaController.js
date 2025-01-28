@@ -32,7 +32,7 @@ class AulaController {
       return sendResponse(res, 200, { data: aulaExist });
 
     } catch (err) {
-
+      console.error(err)
       if (err instanceof ZodError) {
         return sendError(res, 400, await zodCommon(err));
 

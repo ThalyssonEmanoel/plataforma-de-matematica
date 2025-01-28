@@ -10,7 +10,7 @@ describe('Teste de Autenticação', () => {
         .post('/login')
         .set("Accept", "aplication/json")
         .send({
-            matricula:"12345",
+            matricula:"123456",
             senha:"senhatest"
         })
         expect(res.status).toBe(200)
@@ -35,7 +35,7 @@ describe('Teste de Autenticação', () => {
         .post('/login')
         .set("Accept", "aplication/json")
         .send({
-            matricula:"12345",
+            matricula:"123456",
             senha:"senhaerrada"
         })
         expect(req.status).toBe(401)
