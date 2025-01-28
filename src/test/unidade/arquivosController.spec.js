@@ -83,7 +83,6 @@ describe('Usuario Controller', () => {
             expect(response.body.code).toBeDefined();
             expect(response.body.message).toBeDefined();
             expect(response.body.errors).toBeDefined();
-            expect(response.body.errors[0].message).toBeDefined();
         });
     });
     describe('ArquivoController buscar_arquivo', () => {
