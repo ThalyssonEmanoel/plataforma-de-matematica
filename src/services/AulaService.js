@@ -10,33 +10,34 @@ class AulaService {
         const parametrosValidados = AulaSchema.listarSchema.parse(parametros);
         const { page, perPage } = parametrosValidados;
         const offset = (page - 1) * perPage;
-    
+
         const filtroFeito = AulaRepository.createFilterFeito(parametrosValidados);
         const filtroRepository = AulaRepository.createFilterAula(parametrosValidados);
-    
+
         const totalAulas = await AulaRepository.countAulas(filtroRepository);
-    
+
         const aulas = await AulaRepository.findAllAulas({
             ...filtroRepository,
             skip: offset,
             take: perPage
         });
-    
+
         const aulasFeitasRevisadas = await AulaRepository.findAllFeitos({
             ...filtroFeito
         });
-    
+
         if (aulas.length === 0) {
-            return null;
+            return {
+                aulas: null,
+                feitas: null
+            }
         }
-    
-        const totalPages = Math.ceil(totalAulas / perPage);
-    
+
+        const totalPages = Math.ceil(totalAulas.id / perPage);
+
         return {
-            data: {
-                aulas,
-                feitas: aulasFeitasRevisadas
-            },
+            aulas,
+            feitas: aulasFeitasRevisadas,
             pagination: {
                 totalPages,
                 currentPage: page,
@@ -44,7 +45,7 @@ class AulaService {
             }
         };
     }
-    
+
 
     static async listarPorID(idDoParam) {
         const IdValidado = AulaSchema.listarPorIdSchema.parse(idDoParam);

@@ -83,11 +83,12 @@ async function seedDatabase() {
     // Inserindo dados na tabela `usuario`
     const usuarios = await prisma.usuario.createMany({
       data: [
-        { nome: "professor", grupo_id: 2, senha: senhaHash, matricula: "12345", active: true },
+        { nome: "professor", grupo_id: 2, senha: senhaHash, matricula: "123456", active: true },
         { nome: "professor2", grupo_id: 2, senha: senhaComplexa, matricula: "1020304050", active: true },
-        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "12347", active: false },
-        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "12348", active: true },
-        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "12349", active: true },
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123457", active: false },
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123458", active: true },
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123459", active: true },
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123461", active: true },
       ],
     });
 
@@ -97,6 +98,7 @@ async function seedDatabase() {
         { nome: '1º Ano' },
         { nome: '2º Ano' },
         { nome: '3º Ano' },
+        { nome: 'Graduação' },
       ],
     });
 
@@ -115,6 +117,7 @@ async function seedDatabase() {
         { usuario_id: 5, turma_id: 1 },
         { usuario_id: 5, turma_id: 2 },
         { usuario_id: 5, turma_id: 3 },
+        { usuario_id: 6, turma_id: 4 },
       ],
     });
 
@@ -127,6 +130,7 @@ async function seedDatabase() {
         { turma_id: 2, titulo: 'Equações Algébricas', descricao: 'Resolva equações do 1º e 2º grau com facilidade.', image: "http://localhost:3051/imagens/image1.png" },
         { turma_id: 3, titulo: 'Trigonometria', descricao: 'Explore razões trigonométricas e o círculo unitário.', image: "http://localhost:3051/imagens/image2.png" },
         { turma_id: 3, titulo: 'Estatística e Probabilidade', descricao: 'Introdução a média, mediana, moda e cálculo de probabilidades.', image: "http://localhost:3051/imagens/image3.png" },
+        { turma_id: 4, titulo: 'Estatística e Probabilidade Avançado', descricao: 'Introdução a média, mediana, moda e cálculo de probabilidades.', image: "http://localhost:3051/imagens/image3.png" },
     ],    
     });
 
@@ -344,7 +348,7 @@ async function seedDatabase() {
           "descricao": "A trigonometria é uma parte fundamental da matemática, especialmente para o estudo de triângulos e suas propriedades. Nesta aula, vamos aprender sobre as três funções trigonométricas básicas: seno, cosseno e tangente, focando em como calcular esses valores em triângulos retângulos. Além disso, discutiremos as aplicações práticas da trigonometria em diversas áreas, como na física, na engenharia, na navegação e até em áreas como a arquitetura e a medicina, mostrando a importância dessa área da matemática para a resolução de problemas complexos e a análise de fenômenos do mundo real."
         },
         {
-          "modulo_id": 5,
+          "modulo_id": 7,
           "titulo": "Cálculo Diferencial: Derivadas e Suas Aplicações",
           "video": "https://www.youtube.com/watch?v=GPTxrh_mhow&list=PLTPg64KdGgYhYpS5nXdFgdqEZDOS5lARB&index=12",
           "descricao": "O cálculo diferencial é uma das áreas mais essenciais da matemática moderna. Nesta aula, vamos aprender o conceito de derivada, que descreve a taxa de variação de uma função em relação a uma variável. Vamos entender como calcular derivadas e explorar como elas são aplicadas na resolução de problemas do mundo real, como otimização de lucros e minimização de custos em empresas, além de sua utilização em modelagem de fenômenos naturais, como a velocidade de partículas e o crescimento populacional. Compreender as derivadas é crucial para quem deseja aprofundar seus estudos em cálculo e em diversas áreas da ciência e da engenharia."
