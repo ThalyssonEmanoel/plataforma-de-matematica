@@ -112,15 +112,16 @@ model turma {
 }
 
 model usuario {
-  id        Int         @unique(map: "id") @default(autoincrement())
-  nome      String      @db.VarChar(100)
-  grupo_id  Int
-  senha     String      @db.VarChar(240)
-  matricula String      @unique(map: "matricula") @db.VarChar(20)
-  active    Boolean
-  aluno     aluno[]
-  professor professor[]
-  grupo     grupo       @relation(fields: [grupo_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_usuario_grupo1")
+  id            Int         @unique(map: "id") @default(autoincrement())
+  nome          String      @db.VarChar(100)
+  grupo_id      Int
+  senha         String      @db.VarChar(240)
+  matricula     String      @unique(map: "matricula") @db.VarChar(20)
+  active        Boolean
+  refresh_token String?     @db.VarChar(200)
+  aluno         aluno[]
+  professor     professor[]
+  grupo         grupo       @relation(fields: [grupo_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_usuario_grupo1")
 
   @@id([id, grupo_id])
   @@index([grupo_id], map: "fk_usuario_grupo1_idx")
