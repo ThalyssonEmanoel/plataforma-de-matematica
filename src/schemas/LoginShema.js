@@ -8,8 +8,13 @@ class  LoginSchema{
     });
 
     static logout = z.object({
-      id: z.int().min(1),
-  });
+      id: z.number().min(1),
+    });
+
+    static token = z.object({
+      refresh_token: z.string().min(1),
+    });
+    
 }
 
 export default LoginSchema;
