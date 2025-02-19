@@ -8,6 +8,8 @@ variables:
   MYSQL_DATABASE: "plataforma-matematica"
   MYSQL_ROOT_PASSWORD: "admin"
   DATABASE_URL: "mysql://root:admin@banco-mysql:3306/plataforma-matematica"
+  IMAGEM_DOCKER: registry.fslab.dev/plataforma-matematica/api:latest
+  KUBECTL_CONFIG: $KUBECTL_CONFIG
 
 # Aqui se definem os estágios que poderão ser executados
 # Os Jobs que fazer parte de um estágio podem executar ao mesmo tempo, porém
@@ -15,6 +17,8 @@ variables:
 # Sendo assim caso um Job dependa do outro, devem ser de estágios diferentes 
 stages:
   - test
+  - build
+  - deploy
   
 # Este Job irá executar todos os testes da aplicação
 # A ideia é que se os testes falharem os próximos Jobs não serão executados
@@ -40,7 +44,7 @@ testar-app:
     - name: mysql:latest
       alias: banco-mysql
   script:
-    - cp ".env copy.example" .env 
+    - cp .env.example .env 
 
     - npm install
 
@@ -49,3 +53,46 @@ testar-app:
     - npm run seed
 
     - npm run test
+
+buildar-docker-api:
+  stage: build
+  image: docker:dind
+  only:
+    - master
+  script:
+    - cp .env.example .env
+    - docker build -t $IMAGEM_DOCKER .
+    - docker push $IMAGEM_DOCKER
+
+fazer-deploy:
+  stage: deploy
+  needs: ["buildar-docker"]
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: ['']
+  only:
+    - master
+  script:
+    - cat $KUBECTL_CONFIG > ~/.kube/config
+
+    - kubectl config get-contexts
+    - kubectl get node
+    - kubectl get pods
+
+    # Primeiro remove o deployment que estava em execução anteriormente.
+    - kubectl delete deployment plataforma-matematica-api || true
+
+    # Dependendo da situação seria interessante esperar um pouco antes de aplicar novamente
+    # para impedir que por um curto período de tempo existam as duas aplicações (antiga e nova) em execução
+    - sleep 10
+
+    # Aplica o deployment no cluster
+    - kubectl apply -f deploy/api-plataforma-matematica-deployment.yaml
+
+    # DEPOIS: VER UM JEITO DE ESPERAR SÓ O NECESSÁRIO E NÃO CHUTANDO ALTO ASSIM
+    - sleep 60
+    
+    # Log para ver se deu certo (E ver o erro caso não tenha dado)
+    - kubectl get pods
+    - kubectl describe deploy/plataforma-matematica-api
+    - kubectl logs deploy/plataforma-matematica-api

@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plataforma-matematica-api
+spec:
+  selector:
+    matchLabels:
+      app: plataforma-matematica-api
+  template:
+    metadata:
+      labels:
+        app: plataforma-matematica-api
+    spec:
+      # O secret 'regcred' contém as credenciais para ser possível acessar
+      # imagens docker do registry privado do fslab (registry.fslab.dev)
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: plataforma-matematica-api
+        image: registry.fslab.dev/plataforma-matematica/api:latest
+        resources: {}
+        ports:
+        - containerPort: 3000
+        env:
+        - name: "DEBUGLOG"
+          value: "false"
+        - name: "SWAGGER_PROD_URL"
+          value: "https://plataforma-matematica-api.app.fslab.dev/"
+        # - name: DB_URL
+        #   valueFrom:
+        #     configMapKeyRef:
+        #       name: panela-mongodb-configmap
+        #       key: DB_URL_USUARIOS
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: plataforma-matematica-api
+spec:
+  type: ClusterIP
+  selector:
+    app: plataforma-matematica-api
+  ports:
+  # assim não ficará disponível via domínio automático .app.fslab.dev, apenas internamente no cluster
+  - port: 80
+    targetPort: 3051
+
