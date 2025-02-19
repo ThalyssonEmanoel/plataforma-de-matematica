@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS `plataforma_matematica`.`usuario` (
   `grupo_id` INT NOT NULL,
   `senha` VARCHAR(240) NOT NULL,
   `matricula` VARCHAR(20) NOT NULL UNIQUE,
+  `refresh_token` VARCHAR(240),
   `active` TINYINT(1) NOT NULL,
   PRIMARY KEY (`id`, `grupo_id`),
   INDEX `fk_usuario_grupo1_idx` (`grupo_id` ASC),
