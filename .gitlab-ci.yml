@@ -67,7 +67,7 @@ buildar-docker-api:
 
 fazer-deploy:
   stage: deploy
-  needs: ["buildar-docker"]
+  needs: ["buildar-docker-api"]
   image:
     name: bitnami/kubectl:latest
     entrypoint: ['']
