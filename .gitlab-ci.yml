@@ -5,9 +5,9 @@
 
 # Variáveis que poderão ser usadas nos Jobs
 variables:
-  MYSQL_DATABASE: "plataforma-matematica"
-  MYSQL_ROOT_PASSWORD: "admin"
-  DATABASE_URL: "mysql://root:admin@banco-mysql:3306/plataforma-matematica"
+  DATABASE_URL_PROD: $DATABASE_URL
+  IMAGEM_DOCKER: registry.fslab.dev/plataforma-matematica/api:latest
+  KUBECTL_CONFIG: $KUBECTL_CONFIG
 
 # Aqui se definem os estágios que poderão ser executados
 # Os Jobs que fazer parte de um estágio podem executar ao mesmo tempo, porém
@@ -49,3 +49,49 @@ testar-app:
     - npm run seed
 
     - npm run test
+
+
+buildar-docker-api:
+  stage: build
+  image: docker:dind
+  only:
+    - master
+  script:
+    - cp .env.example .env
+    - echo "DATABASE_URL=${DATABASE_URL_PROD}" >> .env
+    - docker build -t $IMAGEM_DOCKER .
+    - docker push $IMAGEM_DOCKER
+
+
+fazer-deploy:
+  stage: deploy
+  needs: ["buildar-docker-api"]
+  image:
+    name: bitnami/kubectl:latest
+    entrypoint: ['']
+  only:
+    - master
+  script:
+    - cat $KUBECTL_CONFIG > ~/.kube/config
+
+    - kubectl config get-contexts
+    - kubectl get node
+    - kubectl get pods
+
+    # Primeiro remove o deployment que estava em execução anteriormente.
+    - kubectl delete deployment plataforma-matematica-api || true
+
+    # Dependendo da situação seria interessante esperar um pouco antes de aplicar novamente
+    # para impedir que por um curto período de tempo existam as duas aplicações (antiga e nova) em execução
+    - sleep 10
+
+    # Aplica o deployment no cluster
+    - kubectl apply -f deploy/api-plataforma-matematica-deployment.yaml
+
+    # DEPOIS: VER UM JEITO DE ESPERAR SÓ O NECESSÁRIO E NÃO CHUTANDO ALTO ASSIM
+    - sleep 60
+    
+    # Log para ver se deu certo (E ver o erro caso não tenha dado)
+    - kubectl get pods
+    - kubectl describe deploy/plataforma-matematica-api
+    - kubectl logs deploy/plataforma-matematica-api
