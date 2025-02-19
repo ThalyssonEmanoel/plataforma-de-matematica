@@ -15,6 +15,8 @@ variables:
 # Sendo assim caso um Job dependa do outro, devem ser de estágios diferentes 
 stages:
   - test
+  - build
+  - deploy
   
 # Este Job irá executar todos os testes da aplicação
 # A ideia é que se os testes falharem os próximos Jobs não serão executados
@@ -36,11 +38,14 @@ testar-app:
     - when: never
   variables:
     FF_NETWORK_PER_BUILD: "true"
+    MYSQL_DATABASE: "plataforma-matematica"
+    MYSQL_ROOT_PASSWORD: "admin"
+    DATABASE_URL: "mysql://root:admin@banco-mysql:3306/plataforma-matematica"
   services:
     - name: mysql:latest
       alias: banco-mysql
   script:
-    - cp ".env copy.example" .env 
+    - cp .env.example .env 
 
     - npm install
 
