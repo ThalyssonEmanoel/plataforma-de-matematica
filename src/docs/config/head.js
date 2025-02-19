@@ -18,8 +18,9 @@ import usuarioSchema from "../schemas/usuarioSchema.js";
 
 // Função para definir as URLs do servidor dependendo do ambiente
 const getServersInCorrectOrder = () => {
-    const devUrl = { url: "http://localhost:3051" };
-    const prodUrl = { url: "http://localhost:3051" };
+    const devUrl = { url: process.env.SWAGGER_DEV_URL || "http://localhost:3051" };
+    const prodUrl = { url: process.env.SWAGGER_PROD_URL || "http://localhost:3051" };
+  
 
     if (process.env.NODE_ENV === "production") return [prodUrl, devUrl];
     else return [devUrl, prodUrl];

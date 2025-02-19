@@ -1,18 +1,9 @@
-# Plataforma Matemática
-
-# Construir os serviços da api no docker-compose
-version: '3.8'
-
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    build: .
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      SECRET_KEY: ${SECRET_KEY}
       PORT: 3000
-      DATABASE_URL: ${DATABASE_URL}
+      DATABASE_URL: "mysql://root:password@db:3306/db"
     ports:
       - "3000:3000"
     depends_on:
@@ -22,8 +13,19 @@ services:
     command: npm run dev
 
   db:
-    image: mysql:latest
+    image: mysql:5.7
     restart: always
+    environment:
+      MYSQL_DATABASE: 'db'
+      # So you don't have to use root, but you can if you like
+      MYSQL_USER: 'user'
+      # You can use whatever password you like
+      MYSQL_PASSWORD: 'password'
+      # Password for root access
+      MYSQL_ROOT_PASSWORD: 'password'
+    ports:
+      # <Port exposed> : <MySQL Port running inside container>
+      - '3306:3306'
     volumes:
       - vol-db:/var/lib/mysql
 
