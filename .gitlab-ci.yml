@@ -38,6 +38,9 @@ testar-app:
     - when: never
   variables:
     FF_NETWORK_PER_BUILD: "true"
+    MYSQL_DATABASE: "plataforma-matematica"
+    MYSQL_ROOT_PASSWORD: "admin"
+    DATABASE_URL: "mysql://root:admin@banco-mysql:3306/plataforma-matematica"
   services:
     - name: mysql:latest
       alias: banco-mysql
