@@ -83,12 +83,20 @@ async function seedDatabase() {
     // Inserindo dados na tabela `usuario`
     const usuarios = await prisma.usuario.createMany({
       data: [
-        { nome: "professor", grupo_id: 2, senha: senhaHash, matricula: "123456", active: true },
-        { nome: "professor2", grupo_id: 2, senha: senhaComplexa, matricula: "1020304050", active: true },
-        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123457", active: false },
-        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123458", active: true },
-        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123459", active: true },
-        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123461", active: true },
+        { nome: "professor", grupo_id: 2, senha: senhaHash, matricula: "123456", active: true, refresh_token: null },
+        { nome: "professor2", grupo_id: 2, senha: senhaComplexa, matricula: "1020304050", active: true, refresh_token: null },
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123457", active: false, refresh_token: null },
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123458", active: true, refresh_token: null },
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123459", active: true , refresh_token: null},
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "123461", active: true , refresh_token: null},
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "34663467", active: false , refresh_token: null},
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "34264646", active: true , refresh_token: null},
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "64633734", active: true , refresh_token: null},
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "23646364", active: true , refresh_token: null},
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "75784833", active: false , refresh_token: null},
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "35734678", active: true , refresh_token: null},
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "37734733", active: true , refresh_token: null},
+        { nome: faker.name.findName(), grupo_id: 1, senha: senhaHash, matricula: "64637866", active: true , refresh_token: null},
       ],
     });
 

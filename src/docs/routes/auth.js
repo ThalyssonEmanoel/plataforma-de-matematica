@@ -12,7 +12,7 @@ const loginRoutes = {
                                 matricula: {
                                     type: "string",
                                     description: "Matricula do usuário.",
-                                    example: "12345"
+                                    example: "123456"
                                 },
                                 senha: {
                                     type: "string",
