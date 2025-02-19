@@ -1,20 +1,23 @@
-FROM node:alpine
-WORKDIR /app
-COPY package.json package-lock.json ./
-COPY . .
-EXPOSE 3000
-RUN npm ci
-RUN npm run prisma
-CMD ["node", "server.js"] 
-# ou ENTRYPOINT [ 'node', 'server.js']
+FROM node:20-alpine3.18
 
-# - docker build -t plataforma-matematica-img .
-# - docker build -t plataforma-matematica-img .
-# - docker images
-# - docker run -d -p 8080:8080 --name plantaforma-matematica-cont plataforma-matematica-img
-# - docker ps
-# - curl http://localhost:8080
-# - docker stop plataforma-matematica-cont
-# - docker rm plataforma-matematica-cont
-# - Se houver mais alguma, adicione aqui...
+WORKDIR /node-app
+
+ARG NODE_ENV=production
+ENV NODE_ENV=${NODE_ENV}
+
+ARG PORT=3000
+ENV PORT=${PORT}
+EXPOSE ${PORT}
+
+# Primeiro instala as dependências
+COPY package.json package-lock.json ./
+RUN npm ci
+
+# Depois copia o projeto (Isto torna mais rápido o build devido ao cache)
+COPY . .
+run npx prisma generate
+
+# Ponto de partida
+ENTRYPOINT npm start
+
 
