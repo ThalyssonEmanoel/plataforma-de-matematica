@@ -5,9 +5,7 @@
 
 # Variáveis que poderão ser usadas nos Jobs
 variables:
-  MYSQL_DATABASE: "plataforma-matematica"
-  MYSQL_ROOT_PASSWORD: "admin"
-  DATABASE_URL: "mysql://root:admin@banco-mysql:3306/plataforma-matematica"
+  DATABASE_URL: $DATABASE_URL
   IMAGEM_DOCKER: registry.fslab.dev/plataforma-matematica/api:latest
   KUBECTL_CONFIG: $KUBECTL_CONFIG
 
@@ -54,6 +52,7 @@ testar-app:
 
     - npm run test
 
+
 buildar-docker-api:
   stage: build
   image: docker:dind
@@ -61,8 +60,10 @@ buildar-docker-api:
     - master
   script:
     - cp .env.example .env
+    - echo "DATABASE_URL=${DATABASE_URL}" >> .env
     - docker build -t $IMAGEM_DOCKER .
     - docker push $IMAGEM_DOCKER
+
 
 fazer-deploy:
   stage: deploy

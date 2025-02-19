@@ -25,7 +25,7 @@ spec:
         - name: "DEBUGLOG"
           value: "false"
         - name: "SWAGGER_PROD_URL"
-          value: "https://plataforma-matematica-api.app.fslab.dev/"
+          value: "https://plataforma-matematica-api.app.fslab.dev"
         # - name: DB_URL
         #   valueFrom:
         #     configMapKeyRef:
@@ -41,7 +41,6 @@ spec:
   selector:
     app: plataforma-matematica-api
   ports:
-  # assim não ficará disponível via domínio automático .app.fslab.dev, apenas internamente no cluster
   - port: 80
-    targetPort: 3051
+    targetPort: 3000
 
