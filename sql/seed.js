@@ -124,7 +124,7 @@ async function seedDatabase() {
         { usuario_id: 4, turma_id: 3 },
         { usuario_id: 5, turma_id: 1 },
         { usuario_id: 5, turma_id: 2 },
-        { usuario_id: 5, turma_id: 3 },
+        { usuario_id: 5, turma_id: 4 },
         { usuario_id: 6, turma_id: 4 },
       ],
     });
@@ -132,13 +132,23 @@ async function seedDatabase() {
     // Inserindo dados na tabela `modulo`
     const modulos = await prisma.modulo.createMany({
       data: [
-        { turma_id: 1, titulo: 'Introdução à Aritmética', descricao: 'Aprenda as operações básicas de adição, subtração, multiplicação e divisão.', image: "http://localhost:3051/imagens/image1.png" },
-        { turma_id: 1, titulo: 'Frações e Decimais', descricao: 'Compreenda frações, números decimais e suas conversões.', image: "http://localhost:3051/imagens/image2.png" },
-        { turma_id: 2, titulo: 'Geometria Básica', descricao: 'Estude figuras geométricas, perímetro e área.', image: "http://localhost:3051/imagens/image3.png" },
-        { turma_id: 2, titulo: 'Equações Algébricas', descricao: 'Resolva equações do 1º e 2º grau com facilidade.', image: "http://localhost:3051/imagens/image1.png" },
-        { turma_id: 3, titulo: 'Trigonometria', descricao: 'Explore razões trigonométricas e o círculo unitário.', image: "http://localhost:3051/imagens/image2.png" },
-        { turma_id: 3, titulo: 'Estatística e Probabilidade', descricao: 'Introdução a média, mediana, moda e cálculo de probabilidades.', image: "http://localhost:3051/imagens/image3.png" },
-        { turma_id: 4, titulo: 'Estatística e Probabilidade Avançado', descricao: 'Introdução a média, mediana, moda e cálculo de probabilidades.', image: "http://localhost:3051/imagens/image3.png" },
+        { turma_id: 1, titulo: 'Introdução à Aritmética', descricao: 'Aprenda as operações básicas de adição, subtração, multiplicação e divisão.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image1.png" },
+        { turma_id: 1, titulo: 'Frações e Decimais', descricao: 'Compreenda frações, números decimais e suas conversões.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image2.png" },
+        { turma_id: 2, titulo: 'Geometria Básica', descricao: 'Estude figuras geométricas, perímetro e área.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image6.png" },
+        { turma_id: 2, titulo: 'Equações Algébricas', descricao: 'Resolva equações do 1º e 2º grau com facilidade.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image3.png" },
+        { turma_id: 3, titulo: 'Trigonometria', descricao: 'Explore razões trigonométricas e o círculo unitário.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image4.png" },
+        { turma_id: 3, titulo: 'Estatística e Probabilidade', descricao: 'Introdução a média, mediana, moda e cálculo de probabilidades.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image5.png" },
+        { turma_id: 4, titulo: 'Estatística e Probabilidade Avançado', descricao: 'Introdução a média, mediana, moda e cálculo de probabilidades.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image3.png" },
+        { turma_id: 1, titulo: 'Números Complexos', descricao: 'Aprenda sobre a unidade imaginária e operações com números complexos.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image1.png" },
+        { turma_id: 1, titulo: 'Funções Exponenciais', descricao: 'Explore o comportamento das funções exponenciais e suas aplicações.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image5.png" },
+        { turma_id: 2, titulo: 'Funções Logarítmicas', descricao: 'Entenda logaritmos e suas propriedades essenciais.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image3.png" },
+        { turma_id: 2, titulo: 'Matrizes e Determinantes', descricao: 'Estude operações com matrizes e o cálculo de determinantes.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image4.png" },
+        { turma_id: 3, titulo: 'Sistemas Lineares', descricao: 'Aprenda a resolver sistemas de equações lineares usando matrizes.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image5.png" },
+        { turma_id: 3, titulo: 'Derivadas e Aplicações', descricao: 'Introdução ao cálculo diferencial e suas aplicações.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image2.png" },
+        { turma_id: 4, titulo: 'Integrais e Aplicações', descricao: 'Compreenda a integração e sua relação com áreas e volumes.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image4.png" },
+        { turma_id: 4, titulo: 'Progressões Aritméticas e Geométricas', descricao: 'Explore sequências numéricas e suas propriedades.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image5.png" },
+        { turma_id: 2, titulo: 'Teorema de Pitágoras e Aplicações', descricao: 'Aprofunde-se nas relações métricas dos triângulos retângulos.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image1.png" },
+        { turma_id: 4, titulo: 'Números Primos e Criptografia', descricao: 'Descubra como os números primos são usados na segurança digital.', image: "https://plataforma-matematica-api.app.fslab.dev/imagens/image4.png" },
     ],    
     });
 
@@ -148,7 +158,7 @@ async function seedDatabase() {
         {
           "modulo_id": 2,
           "titulo": "Introdução à Álgebra: Conceitos Básicos",
-          "video": "https://www.youtube.com/watch?v=ralJmHG-DII",
+          "video": "https://www.youtube.com/watch?v=0UGJRHq2PS4&list=PLTPg64KdGgYhYpS5nXdFgdqEZDOS5lARB&index=1",
           "descricao": "Nesta aula, abordaremos os conceitos iniciais fundamentais da álgebra, uma das áreas mais importantes da matemática. A álgebra lida com símbolos e as regras para manipulação desses símbolos, permitindo resolver uma ampla gama de problemas matemáticos. Começaremos com os conceitos de variáveis, constantes e expressões algébricas. Além disso, explicaremos como essas ferramentas podem ser utilizadas para resolver equações e entender as relações entre diferentes valores. A compreensão desses conceitos é essencial para avançar em outras disciplinas matemáticas, como geometria, cálculo e aritmética, e também serve de base para o aprendizado em física, economia e outras áreas científicas. A aula incluirá exemplos práticos de resolução de equações simples para aplicar o que foi aprendido."
         },
         {
