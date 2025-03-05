@@ -33,8 +33,8 @@ const upload = multer({
 
 
 router
-    router.get("/arquivos", ArquivosController.listar)
-    router.get('/arquivos/*', ArquivosController.buscar_arquivo);
+    router.get("/arquivos",AuthMiddleware, PermissaoMiddleware, ArquivosController.listar)
+    router.get('/arquivos/*',AuthMiddleware, PermissaoMiddleware, ArquivosController.buscar_arquivo);
     router.post(
         '/arquivos', AuthMiddleware, PermissaoMiddleware,
         upload,
