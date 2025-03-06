@@ -26,8 +26,9 @@ const PermissaoMiddleware = async (req, res, next) => {
         }
     })
   console.log('Usuário retornado pelo Prisma:', usuario); // Adicione este log
-    const rotaAtual = req.route.path.replace('/','').replace('/:',':'); 
+    let rotaAtual = req.route.path.replace('/','').replace('/:',':'); 
     const metodoAtual = req.method.toLowerCase();
+    rotaAtual = rotaAtual.split(":")[0]
 
     const permissoes = await prisma.rota.findMany({
         where: {
