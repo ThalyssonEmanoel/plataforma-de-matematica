@@ -10,102 +10,102 @@ env.config();
 
 class ArquivosController {
 
-    static listar = async (req, res) => {
-        try {
-            const { aula_id } = req.query;
+  static listar = async (req, res) => {
+    try {
+      const { aula_id } = req.query;
 
-            const parametros = {
-                aula_id: aula_id,
-            }
+      const parametros = {
+        aula_id: aula_id,
+      }
 
-            const aulaExist = await ArquivosService.listar(parametros);
+      const aulaExist = await ArquivosService.listar(parametros);
 
-            return sendResponse(res, 200, { data: aulaExist });
+      return sendResponse(res, 200, { data: aulaExist });
 
-        } catch (err) {
+    } catch (err) {
 
-            if (err instanceof ZodError) {
-                return sendError(res, 400, await zodCommon(err));
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
 
-            } else if (err instanceof APIErro) {
-                const { code, errors } = err.toJson();
-                return sendError(res, code, ...errors);
-            }
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
 
-            return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-        }
-    };
-
-
-    static inserir = async (req, res) => {
-        try {
-            const { conteudo, gabarito } = req.files;
-
-            if (!conteudo && !gabarito) {
-                return sendError(res, 400, ['Nenhum arquivo enviado.']);
-            }
-
-            const parametros = {
-                aula_id: req.body.aula_id,
-            };
-
-            const questaoCreate = await ArquivosService.create(parametros, conteudo, gabarito)
-
-            return sendResponse(res, 201, { data: questaoCreate });
-
-        } catch (err) {
-            if (err instanceof ZodError) {
-                return sendError(res, 400, await zodCommon(err));
-
-            } else if (err instanceof APIErro) {
-                const { code, errors } = err.toJson();
-                return sendError(res, code, ...errors);
-            }
-
-            return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-        }
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
     }
+  };
 
 
-    static buscar_arquivo = async (req, res) => {
-        try {
-            const fileName = req.params[0]
-            const filePath = path.join(process.cwd(), './uploads/arquivos', fileName);
+  static inserir = async (req, res) => {
+    try {
+      const { conteudo, gabarito } = req.files;
 
-            res.sendFile(filePath, (err) => {
-                if (err) {
-                    return sendError(res, 404, ['Arquivo não foi encontrado']);
-                }
-            });
+      if (!conteudo && !gabarito) {
+        return sendError(res, 400, ['Nenhum arquivo enviado.']);
+      }
 
-        } catch (err) {
-            return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+      const parametros = {
+        aula_id: req.body.aula_id,
+      };
+
+      const questaoCreate = await ArquivosService.create(parametros, conteudo, gabarito)
+
+      return sendResponse(res, 201, { data: questaoCreate });
+
+    } catch (err) {
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
+
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+    }
+  }
+
+
+  static buscar_arquivo = async (req, res) => {
+    try {
+      const fileName = req.params[0]
+      const filePath = path.join(process.cwd(), './uploads/arquivos', fileName);
+
+      res.sendFile(filePath, (err) => {
+        if (err) {
+          return sendError(res, 404, ['Arquivo não foi encontrado']);
         }
-    };
+      });
 
-    static deletar = async (req, res) => {
-        try {
+    } catch (err) {
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+    }
+  };
 
-            const id = { id: req.params.id };
+  static deletar = async (req, res) => {
+    try {
 
-            const arquivoDeletada = await ArquivosService.deletar(id);
+      const id = { id: req.params.id };
 
-            return sendResponse(res, 200, { data: arquivoDeletada });
+      const arquivoDeletada = await ArquivosService.deletar(id);
 
-        } catch (err) {
-            
-            
-            if (err instanceof ZodError) {
-                return sendError(res, 400, await zodCommon(err));
+      return sendResponse(res, 200, { data: arquivoDeletada });
 
-            } else if (err instanceof APIErro) {
-                const { code, errors } = err.toJson();
-                return sendError(res, code, ...errors);
-            }
+    } catch (err) {
 
-            return sendError(res, 500, "Ocorreu um erro interno no servidor!");
-        }
-    };
+
+      if (err instanceof ZodError) {
+        return sendError(res, 400, await zodCommon(err));
+
+      } else if (err instanceof APIErro) {
+        const { code, errors } = err.toJson();
+        return sendError(res, code, ...errors);
+      }
+
+      return sendError(res, 500, "Ocorreu um erro interno no servidor!");
+    }
+  };
 }
 
 export default ArquivosController;
