@@ -1,5 +1,7 @@
 import express from "express";
-import TurmaController from "../controllers/turmaController.js"
+import TurmaController from "../controllers/turmaController.js";
+import AuthMiddleware from "../middlewares/AuthMiddleware.js";
+import PermissaoMiddleware from "../middlewares/permissaoMiddleware.js";
 const router = express.Router();
 
 /**
@@ -8,7 +10,8 @@ const router = express.Router();
 */
 
 router
-  router.get("/turma", TurmaController.listar)
-  router.get("/turma/:id",TurmaController.listarPorID)
-  router.patch("/turma/:id",TurmaController.atualizar)  
-  export default router;
+  .get("/turma", AuthMiddleware, PermissaoMiddleware, TurmaController.listar)
+  .get("/turma/:id", AuthMiddleware, PermissaoMiddleware, TurmaController.listarPorID)
+  .patch("/turma/:id", AuthMiddleware, PermissaoMiddleware, TurmaController.atualizar);
+
+export default router;

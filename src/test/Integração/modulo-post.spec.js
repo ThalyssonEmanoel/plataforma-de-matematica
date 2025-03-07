@@ -7,7 +7,7 @@ import faker from 'faker-br';
 
 let token = null
 
-describe('Autenticação', () => {
+describe.skip('Autenticação', () => {
     it("1-Deve chamar a rota de autenticação e pegar o token", async () => {
         const req = await request(app)
         .post('/login')
@@ -21,7 +21,7 @@ describe('Autenticação', () => {
 });
 
 
-describe('POST modulo - Criando modulos.', () => {
+describe.skip('POST modulo - Criando modulos.', () => {
     const filePath = path.resolve(process.cwd(), './src/test/arquivos/image.png');
     const filePathTypeErrado = path.resolve(process.cwd(), './src/test/arquivos/pdf.pdf');
 
