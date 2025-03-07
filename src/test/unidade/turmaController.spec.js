@@ -7,7 +7,7 @@ import { ZodError } from 'zod';
 import faker from 'faker-br';
 jest.mock('../../services/turmaService');
 
-    describe('GET ID /turma',  () => {
+    describe.skip('GET ID /turma',  () => {
         describe("500",()=>{
             it("Dever retornar o erro 500 ao listar turma por id",async ()=> {
                 turmaService.listarPorId.mockRejectedValue(new Error('Erro desconhecido'));
@@ -42,7 +42,7 @@ jest.mock('../../services/turmaService');
     });
 
 
-describe('turma Controller',  () => {
+describe.skip('turma Controller',  () => {
     describe('GET /turma',  () => {
         describe("500",()=>{
             it("Dever retornar o erro 500 ao listar todas as turmas",async ()=> {

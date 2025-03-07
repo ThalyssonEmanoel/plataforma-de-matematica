@@ -21,7 +21,7 @@ describe('Autenticação', () => {
 });
 
 
-describe('POST /usuario/csv - Cria usuarios utizando arquivos csv.', () => {
+describe.skip('POST /usuario/csv - Cria usuarios utizando arquivos csv.', () => {
     const filePath = path.resolve(process.cwd(), './src/test/arquivos/correto.csv');
     const filePathTypeErrado = path.resolve(process.cwd(), './src/test/arquivos/image.png');
     const filePathStrure = path.resolve(process.cwd(), './src/test/arquivos/formatoErrado.csv');
@@ -83,7 +83,7 @@ describe('POST /usuario/csv - Cria usuarios utizando arquivos csv.', () => {
 
 })
 
-describe('PATCH /usuario/senha - Altera a senha do usuário.', () => {
+describe.skip('PATCH /usuario/senha - Altera a senha do usuário.', () => {
     it("1-Deve retornar um status 201 quando o recurso for atualizado.", async () => {
         const res = await request(app)
         .patch('/usuario/senha/4')

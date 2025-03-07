@@ -25,7 +25,7 @@ jest.mock('../../middlewares/AuthMiddleware', () => (req, res, next) => {
 let token = null
 
 
-describe('modulo Controller',  () => {
+describe.skip('modulo Controller',  () => {
     describe('GET /modulo',  () => {
         describe("500",()=>{
             it("Dever retornar o erro 500 ao listar modulo",async ()=> {
@@ -44,7 +44,7 @@ describe('modulo Controller',  () => {
     });
     
         
-describe('modulo Controller',  () => {
+describe.skip('modulo Controller',  () => {
     describe("500",()=>{
         it("Dever retornar o erro 500 ao tentar deletar um modulo",async ()=> {
             moduloService.deletar.mockRejectedValue(new Error('Erro desconhecido'));

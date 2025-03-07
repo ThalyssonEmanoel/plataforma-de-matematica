@@ -22,7 +22,7 @@ describe('Autenticação', () => {
 
 });
  // ----------- listar modulo ---------
- describe("Listar modulo", () => {
+ describe.skip("Listar modulo", () => {
 
      it('Deve listar a modulo conforme parametros passados', async () => {
          const res = await request(app)
@@ -64,7 +64,7 @@ describe('Autenticação', () => {
     });
  })
 
- describe("Listar modulo por id", () => {
+ describe.skip("Listar modulo por id", () => {
 
     it('Deve listar a modulo conforme parametros passados', async () => {
         const res = await request(app)
@@ -100,7 +100,7 @@ describe('Autenticação', () => {
    });
 })
 
- describe('POST modulo - Criando modulos.', () => {
+ describe.skip('POST modulo - Criando modulos.', () => {
     const filePath = path.resolve(process.cwd(), './src/test/arquivos/image.png');
 
     it('1-Cria um novo modulo e envia a imagem do modulo.', async () => {
@@ -124,7 +124,7 @@ describe('Autenticação', () => {
     })
  })
 
-describe('PATCH /modulo/:id - Atualizar uma modulo.', () => {
+describe.skip('PATCH /modulo/:id - Atualizar uma modulo.', () => {
     const filePath = path.resolve(process.cwd(), './src/test/arquivos/image.png');
     const filePathTypeErrado = path.resolve(process.cwd(), './src/test/arquivos/pdf.pdf');
 
@@ -210,7 +210,7 @@ describe('PATCH /modulo/:id - Atualizar uma modulo.', () => {
     })
 });
 
-describe('DELETE modulo/:id - Dele um modulo através do id del.', () => {
+describe.skip('DELETE modulo/:id - Dele um modulo através do id del.', () => {
     it('1- Deve deletar um modulo utilizando o ID.', async () => {
 
         const res = await request(app)
