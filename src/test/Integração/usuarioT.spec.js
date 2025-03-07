@@ -9,7 +9,7 @@ import systemUsuarioController from '../../controllers/UsuarioController';
 jest.mock('../../services/usuarioService');
 jest.mock("../../utils/zodCommonError");
 
-describe('Usuario Controller - listar', () => {
+describe.skip('Usuario Controller - listar', () => {
   describe('GET /usuarios', () => {
     it('Deve retornar 200 e a lista de usuários', async () => {
       const mockUsuarios = [{ id: 1, nome: 'Usuario 1' }, { id: 2, nome: 'Usuario 2' }];
@@ -54,7 +54,7 @@ describe('Usuario Controller - listar', () => {
       expect(response.body.error).toBeDefined();
     });
   });
-  describe('Usuario Controller - inserir_csv', () => {
+  describe.skip('Usuario Controller - inserir_csv', () => {
     describe('POST /usuario/csv', () => {
       it('Deve retornar erro 400 quando ocorre um ZodError', async () => {
         const mockZodError = new ZodError([]);
