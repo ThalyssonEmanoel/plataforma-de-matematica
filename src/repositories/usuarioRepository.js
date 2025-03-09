@@ -3,7 +3,7 @@ import bcrypt from 'bcrypt';
 
 class usuarioRepository {
   
-  static async listarUsuarios(filtros, skip, take) {
+  static async listarUsuarios(filtros, skip, take, order) {
     const where = {
       ...filtros,
       active: filtros.active === 'true' ? true : filtros.active === 'false' ? false : undefined,
@@ -12,6 +12,7 @@ class usuarioRepository {
         where,
         skip: skip,
         take: take,
+        orderBy: { id: order },
         select: {
             id: true,
             nome: true,
@@ -19,9 +20,9 @@ class usuarioRepository {
             active: true,
         },
     });
-}
+  }
 
-static async buscarUsuarioPorId(id) {
+  static async buscarUsuarioPorId(id) {
   
     return await prisma.usuario.findUnique({
         where: { id:id },
@@ -32,68 +33,57 @@ static async buscarUsuarioPorId(id) {
             active: true,
         },
     });
-};
+  };
 
+  static async buscarId(id) {
+    return await prisma.usuario.findUnique({
+        where: { id:id }
+    });
+  };
 
+  static async atualizarUsuario(filtro) {
+    return await prisma.usuario.update(filtro);
+  };
 
-static async buscarId(id) {
-  return await prisma.usuario.findUnique({
-      where: { id:id }
-  });
-};
+  static async buscarGrupoPorId(id) {
+    return await prisma.grupo.findUnique({
+        where: { id },
+        select: {
+            id: true,
+        },
+    });
+  };
 
-static async atualizarUsuario(filtro) {
-  return await prisma.usuario.update(filtro);
-};
-
-
-static async buscarGrupoPorId(id) {
-  return await prisma.grupo.findUnique({
-      where: { id },
+  static async buscarSenha(id){
+    return await prisma.usuario.findUnique({
+      where: { id:id },
       select: {
           id: true,
+          matricula: true,
+          senha:true
       },
-  });
-};
+    })
+  }
 
-static async buscarSenha(id){
-  return await prisma.usuario.findUnique({
-    where: { id:id },
-    select: {
+  static async buscarUsuarioPorMatricula(matricula) {
+    return await prisma.usuario.findFirst({
+      where: {
+        matricula: matricula
+      },
+      select: {
         id: true,
+        nome: true,
+        senha: true,
         matricula: true,
-        senha:true
-    },
-})
-}
-
-
-static async buscarUsuarioPorMatricula(matricula) {
-  return await prisma.usuario.findFirst({
-    where: {
-      matricula: matricula
-    },
-    select: {
-      id: true,
-      nome: true,
-      senha: true,
-      matricula: true,
-      active: true
-    }
-  });
-}
-
-
-
+        active: true
+      }
+    });
+  }
 
   static async criarUsuario(data) {
     data.senha = await bcrypt.hash(data.senha, parseInt(process.env.SALT, 10));
-
-return await prisma.usuario.create({data});
-
-}
-
-
+    return await prisma.usuario.create({data});
+  }
 
   static async listar_csv() {
     return await prisma.usuario.findMany({
