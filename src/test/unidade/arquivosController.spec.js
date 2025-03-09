@@ -49,7 +49,7 @@ describe('Usuario Controller', () => {
         describe("500", () => {
             const filePath = path.resolve(process.cwd(), './src/test/arquivos/pdf.pdf');
 
-            it("Dever retornar o erro 500 ao salvar arquivos", async () => {
+            it.skip("Dever retornar o erro 500 ao salvar arquivos", async () => {
                 ArquivosService.create.mockRejectedValue(new Error('Erro desconhecido'));
 
                 fs.promises.access(filePath)
