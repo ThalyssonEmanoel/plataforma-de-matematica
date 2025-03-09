@@ -1,13 +1,17 @@
-import { number } from "zod";
 import {prisma} from "../configs/prismaClient.js";
 import bcrypt from 'bcrypt';
 
-
 class usuarioRepository {
   
-  static async listarUsuarios(filtros) {
+  static async listarUsuarios(filtros, skip, take) {
+    const where = {
+      ...filtros,
+      active: filtros.active === 'true' ? true : filtros.active === 'false' ? false : undefined,
+    };
     return await prisma.usuario.findMany({
-        where: filtros,
+        where,
+        skip: skip,
+        take: take,
         select: {
             id: true,
             nome: true,
@@ -131,6 +135,10 @@ return await prisma.usuario.create({data});
         active: true,
       },
     });
+  }
+
+  static async contarUsuarios() {
+    return await prisma.usuario.count();
   }
 }
 
