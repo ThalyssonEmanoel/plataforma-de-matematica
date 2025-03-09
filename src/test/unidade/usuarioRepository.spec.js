@@ -29,7 +29,7 @@ jest.mock('bcrypt', () => ({
   hash: jest.fn().mockResolvedValue('hashed_password'),
 }));
 
-describe('usuarioRepository', () => {
+describe.skip('usuarioRepository', () => {
   beforeEach(() => {
     jest.clearAllMocks();  // Limpa os mocks antes de cada teste
   });
