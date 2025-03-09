@@ -12,7 +12,7 @@ class systemUsuarioController {
   static listar = async (req, res) => {
     try {
         const { page = 1, limit = 10, ...filtros } = req.query;
-        const { usuarios, total } = await UsuarioService.listarUsuarios(filtros, page, limit);
+        const { usuarios, total } = await UsuarioService.listarUsuarios(filtros, page, limit, 'desc');
         return sendResponse(res, 200, { data: usuarios, total });
     } catch (err) {
       if (err instanceof ZodError) {

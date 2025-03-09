@@ -12,12 +12,12 @@ dotenv.config();
 
 class UsuarioService {
 
-  static async listarUsuarios(filtros, page, limit) {
+  static async listarUsuarios(filtros, page, limit, order = 'asc') {
     const validFiltros = UsuarioSchema.listarUsuarios.parse(filtros);
     const skip = (page - 1) * limit;
     const take = parseInt(limit, 10);
     const [usuarios, total] = await Promise.all([
-      usuarioRepository.listarUsuarios(validFiltros, skip, take),
+      usuarioRepository.listarUsuarios(validFiltros, skip, take, order),
       usuarioRepository.contarUsuarios()
     ]);
     if (!usuarios) {
