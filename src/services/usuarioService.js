@@ -10,101 +10,102 @@ import { APIErro } from "../utils/ApiError.js"
 
 dotenv.config();
 
-
 class UsuarioService {
 
-  static async listarUsuarios(filtros) {
+  static async listarUsuarios(filtros, page, limit, order = 'asc') {
     const validFiltros = UsuarioSchema.listarUsuarios.parse(filtros);
-    const usuario = await usuarioRepository.listarUsuarios(validFiltros);
-    if (!usuario) {
-      throw new APIErro( 404 ,[{message: "Usuário não encontrado.",}])
+    const skip = (page - 1) * limit;
+    const take = parseInt(limit, 10);
+    const [usuarios, total] = await Promise.all([
+      usuarioRepository.listarUsuarios(validFiltros, skip, take, order),
+      usuarioRepository.contarUsuarios()
+    ]);
+    if (!usuarios) {
+      throw new APIErro(404, [{ message: "Usuário não encontrado." }]);
     }
-    return usuario
-}
+    return { usuarios, total };
+  }
 
-static async buscarUsuarioPorId(filtro) {
-  const {id} = UsuarioSchema.buscarUsuarioPorId.parse(filtro)
-    const usuario = await usuarioRepository.buscarUsuarioPorId(id);
-    
-    if (!usuario) {
-      throw new APIErro( 404 ,[{message: "Usuário não encontrado.",}])
+  static async buscarUsuarioPorId(filtro) {
+    const {id} = UsuarioSchema.buscarUsuarioPorId.parse(filtro)
+      const usuario = await usuarioRepository.buscarUsuarioPorId(id);
+      
+      if (!usuario) {
+        throw new APIErro( 404 ,[{message: "Usuário não encontrado.",}])
+      }
+      if (!usuario.id) {
+        throw new APIErro( 404 ,[{message: "Houve um problema ao buscar o usuário. Verifique a sintaxe ou outros problemas.",}])
     }
-    if (!usuario.id) {
-      throw new APIErro( 404 ,[{message: "Houve um problema ao buscar o usuário. Verifique a sintaxe ou outros problemas.",}])
-  }
-    
-    return usuario;
-}
-
-static async criarUsuario(data) {
-
-  const { nome,matricula, active,senha,grupo_id} = UsuarioSchema.criarUsuario.parse(data);
-
-
-  const grupoExiste = await usuarioRepository.buscarGrupoPorId(grupo_id);
-  if (!grupoExiste) {
-    throw new APIErro( 404 ,[{message: "grupo não encontrado.",}])
+      
+      return usuario;
   }
 
-  const matriculaExist = await usuarioRepository.buscarUsuarioPorMatricula(matricula);
+  static async criarUsuario(data) {
 
-  if (matriculaExist) {
-    throw new APIErro( 400 ,[{message: "A matrícula já está em uso",}])
-  }
-  const filtroRepository = await usuarioRepository.criarUsuario({
-    nome:nome,
-    matricula:matricula,
-    active: active,
-    senha: senha,
-    grupo_id: grupo_id
-  })
-  return filtroRepository
-}
+    const { nome,matricula, active,senha,grupo_id} = UsuarioSchema.criarUsuario.parse(data);
 
 
+    const grupoExiste = await usuarioRepository.buscarGrupoPorId(grupo_id);
+    if (!grupoExiste) {
+      throw new APIErro( 404 ,[{message: "grupo não encontrado.",}])
+    }
 
+    const matriculaExist = await usuarioRepository.buscarUsuarioPorMatricula(matricula);
 
-static async atualizar (parametros){
-  const parametrosValidos = UsuarioSchema.atualizarUsuario.parse(parametros)
-  const { id, nome, matricula, active, senha, grupo_id } = parametrosValidos
-
-
-  const usuarioExist = await usuarioRepository.buscarId(id)
-
-
-  if (!usuarioExist) {
-    throw new APIErro( 404 ,[{message: "O recurso solicitado não foi encontrado no servidor.",}])
-  }
-
-  const usuarioComMesmaMatricula = await usuarioRepository.buscarUsuarioPorMatricula(matricula)
-
-
-  if (usuarioComMesmaMatricula && usuarioComMesmaMatricula.id !== id) {
-    throw new APIErro( 400 ,[{message: "já existe um usuário com essa matrícula",}])
-  }
-
-  const filtro = {
-    where: { id: id },
-    data: {
-      nome: nome,
-      matricula: matricula,
+    if (matriculaExist) {
+      throw new APIErro( 400 ,[{message: "A matrícula já está em uso",}])
+    }
+    const filtroRepository = await usuarioRepository.criarUsuario({
+      nome:nome,
+      matricula:matricula,
       active: active,
       senha: senha,
-      grupo_id: grupo_id,
-    },
-    select: {
-      id: true,
-      nome: true,
-      matricula: true,
-      active: true,
-      grupo_id: true,
-    },
+      grupo_id: grupo_id
+    })
+    return filtroRepository
   }
 
-  const usuarioAtualizado = await usuarioRepository.atualizarUsuario(filtro)
- 
-  return usuarioAtualizado
-}
+  static async atualizar (parametros){
+    const parametrosValidos = UsuarioSchema.atualizarUsuario.parse(parametros)
+    const { id, nome, matricula, active, senha, grupo_id } = parametrosValidos
+
+
+    const usuarioExist = await usuarioRepository.buscarId(id)
+
+
+    if (!usuarioExist) {
+      throw new APIErro( 404 ,[{message: "O recurso solicitado não foi encontrado no servidor.",}])
+    }
+
+    const usuarioComMesmaMatricula = await usuarioRepository.buscarUsuarioPorMatricula(matricula)
+
+
+    if (usuarioComMesmaMatricula && usuarioComMesmaMatricula.id !== id) {
+      throw new APIErro( 400 ,[{message: "já existe um usuário com essa matrícula",}])
+    }
+
+    const filtro = {
+      where: { id: id },
+      data: {
+        nome: nome,
+        matricula: matricula,
+        active: active,
+        senha: senha,
+        grupo_id: grupo_id,
+      },
+      select: {
+        id: true,
+        nome: true,
+        matricula: true,
+        active: true,
+        grupo_id: true,
+      },
+    }
+
+    const usuarioAtualizado = await usuarioRepository.atualizarUsuario(filtro)
+  
+    return usuarioAtualizado
+  }
 
   static async atualizarSenha (parametros){
     const parametrosValidos = UsuarioSchema.atualizarSenha.parse(parametros)
@@ -136,7 +137,6 @@ static async atualizar (parametros){
   
     return await usuarioRepository.atualizarUsuario(filtro)
   }
-
 
   static async inserir_csv(arquivo) {
     if (arquivo.mimetype != "text/csv") {

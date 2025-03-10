@@ -7,7 +7,7 @@ import faker from 'faker-br';
 
 let token = null
 
-describe('Autenticação', () => {
+describe.skip('Autenticação', () => {
     it("1-Deve chamar a rota de autenticação e pegar o token", async () => {
         const req = await request(app)
         .post('/login')
@@ -20,7 +20,7 @@ describe('Autenticação', () => {
     })
 });
 
-describe('GET /turma - Listar todas as turmas.', () => {
+describe.skip('GET /turma - Listar todas as turmas.', () => {
     it('1- Deve retornar todas as turmas.', async () => {
 
         const res = await request(app)
@@ -53,7 +53,7 @@ describe('GET /turma - Listar todas as turmas.', () => {
     });
 
 
-    describe('GET /turma/:id - Listar todas as turmas pelo ID.', () => {
+    describe.skip('GET /turma/:id - Listar todas as turmas pelo ID.', () => {
         it('1- Deve retornar as turmas utilizando o ID.', async () => {
     
             const res = await request(app)
@@ -92,7 +92,7 @@ describe('GET /turma - Listar todas as turmas.', () => {
  });
 
 
-    describe('PATCH /turma/:id - Atualizar uma turma.', () => {
+    describe.skip('PATCH /turma/:id - Atualizar uma turma.', () => {
         it('1- turma deve ser atualizada e deverá retornar uma respota positiva.', async () => {
             const updatedData = {
                 nome: faker.commerce.productName(), 

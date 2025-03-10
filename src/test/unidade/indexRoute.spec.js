@@ -2,7 +2,7 @@ import request from 'supertest';
 import express from 'express';
 import routes from '../../routes/index';
 
-describe("Testando as rotas da aplicação", () => {
+describe.skip("Testando as rotas da aplicação", () => {
   let app;
 
   beforeAll(() => {

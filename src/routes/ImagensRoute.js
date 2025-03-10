@@ -1,6 +1,8 @@
 import express from "express";
 import path from "path";
-const cominho = process.cwd()
+import AuthMiddleware from "../middlewares/AuthMiddleware.js";
+import PermissaoMiddleware from "../middlewares/permissaoMiddleware.js";
+const cominho = process.cwd();
 
 const router = express.Router();
 

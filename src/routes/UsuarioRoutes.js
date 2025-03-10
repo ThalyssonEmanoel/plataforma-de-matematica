@@ -19,12 +19,12 @@ const upload = multer({ storage: storage });
 const router = express.Router();
 
 router
-  .get("/usuario", systemUsuarioController.listar)
-  .get("/usuario/:id", systemUsuarioController.buscarPorId)
-  .post("/usuario", systemUsuarioController.criarUsuario)
-  .post("/usuario/csv", upload.single('file-csv'), systemUsuarioController.inserir_csv)
-  .patch("/usuario/:id", systemUsuarioController.atualizar)
-  .patch("/usuario/senha/:id", systemUsuarioController.atualizarSenha)
+  .get("/usuario",AuthMiddleware,PermissaoMiddleware ,systemUsuarioController.listar)
+  .get("/usuario/:id",AuthMiddleware,PermissaoMiddleware, systemUsuarioController.buscarPorId)
+  .post("/usuario",AuthMiddleware,PermissaoMiddleware, systemUsuarioController.criarUsuario)
+  .post("/usuario/csv",AuthMiddleware,PermissaoMiddleware, upload.single('file-csv'), systemUsuarioController.inserir_csv)
+  .patch("/usuario/:id",AuthMiddleware,PermissaoMiddleware, systemUsuarioController.atualizar)
+  .patch("/usuario/senha/:id",AuthMiddleware,PermissaoMiddleware, systemUsuarioController.atualizarSenha)
 
 
  
