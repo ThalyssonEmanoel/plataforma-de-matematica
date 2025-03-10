@@ -56,6 +56,10 @@ async function seedDatabase() {
         { rota: 'arquivos', get: true, post: true, patch: true, put: true, delete: true },
         { rota: 'arquivos/*', get: true, post: true, patch: true, put: true, delete: true },
         { rota: 'arquivos:id', get: true, post: true, patch: true, put: true, delete: true },
+
+        { rota: 'arquivos', get: true, post: false, patch: false, put: false, delete: false },
+        { rota: 'arquivos/*', get: true, post: false, patch: false, put: false, delete: false },
+        { rota: 'arquivos:id', get: true, post: false, patch: false, put: false, delete: false },
       ],
     });
 
@@ -67,6 +71,9 @@ async function seedDatabase() {
         { rota_id: 3, grupo_id: 1 }, // alunos - turma
         { rota_id: 4, grupo_id: 1 }, // alunos - usuario
         { rota_id: 5, grupo_id: 1 }, // alunos - aula/status
+        { rota_id: 14, grupo_id: 1 }, // alunos - turma
+        { rota_id: 15, grupo_id: 1 }, // alunos - usuario
+        { rota_id: 16, grupo_id: 1 }, // alunos - aula/status
 
         { rota_id: 5, grupo_id: 2 }, // alunos - aula/status
         { rota_id: 6, grupo_id: 2 }, // professores - aula

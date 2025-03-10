@@ -18,10 +18,10 @@ const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
 
 router
-  .get("/modulo", moduloController.listar)
-  .get("/modulo/:id", moduloController.listarPorId)
-  .post("/modulo", upload.single('imagem'), moduloController.inserir)
-  .patch("/modulo/:id", upload.single('imagem'), moduloController.atualizar)
-  .delete("/modulo/:id", moduloController.deletar)
- 
-  export default router;
+  .get("/modulo", AuthMiddleware, PermissaoMiddleware, moduloController.listar)
+  .get("/modulo/:id", AuthMiddleware, PermissaoMiddleware, moduloController.listarPorId)
+  .post("/modulo", AuthMiddleware, PermissaoMiddleware, upload.single('imagem'), moduloController.inserir)
+  .patch("/modulo/:id", AuthMiddleware, PermissaoMiddleware, upload.single('imagem'), moduloController.atualizar)
+  .delete("/modulo/:id", AuthMiddleware, PermissaoMiddleware, moduloController.deletar);
+
+export default router;

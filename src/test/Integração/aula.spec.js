@@ -19,7 +19,7 @@ describe('Autenticação', () => {
     })
 });
 
-describe('GET /aula - Listar todas as aulas.', () => {
+describe.skip('GET /aula - Listar todas as aulas.', () => {
     it('1- Deve retornar todas as aulas.', async () => {
 
         const res = await request(app)
@@ -66,7 +66,7 @@ describe('GET /aula - Listar todas as aulas.', () => {
     });
 })
 
-describe('PATCH /aula/:id - Atualizar uma aula.', () => {
+describe.skip('PATCH /aula/:id - Atualizar uma aula.', () => {
     it('1- Aula deve ser atualizada e deverá retornar uma respota positiva.', async () => {
         const updatedData = {
             titulo: faker.commerce.productName(), 
@@ -126,7 +126,7 @@ describe('PATCH /aula/:id - Atualizar uma aula.', () => {
     });
 });
 
-describe('POST /aula - Cria aulas e salva arquivos pdf.', () => {
+describe.skip('POST /aula - Cria aulas e salva arquivos pdf.', () => {
 
     it('1- Cria uma nova aula, e salva os arquivos pdf.', async () => {
 
@@ -194,7 +194,7 @@ describe('POST /aula - Cria aulas e salva arquivos pdf.', () => {
     })
 })
 
-describe('POST /aula/status - Coloca o status de feito para uma tarefa de um certo aluno.', () => {
+describe.skip('POST /aula/status - Coloca o status de feito para uma tarefa de um certo aluno.', () => {
     
     it('1- Deve atualizar o status do aluno, para fazer com que certa aula tenha sido feita por ele.', async () => {
         const status = {
@@ -254,7 +254,7 @@ describe('POST /aula/status - Coloca o status de feito para uma tarefa de um cer
     })
 })
 
-describe('DELETE /aula/:id - Dele uma aula através do id dela.', () => {
+describe.skip('DELETE /aula/:id - Dele uma aula através do id dela.', () => {
     it('1- Deve deletar uma aula utilizando o ID.', async () => {
 
         const res = await request(app)

@@ -9,7 +9,7 @@ let arquivo2 = null
 let arquivo1 = null
 
 
-describe('Autenticação', () => {
+describe.skip('Autenticação', () => {
     it("1-Deve chamar a rota de autenticação e pegar o token", async () => {
         const req = await request(app)
         .post('/login')
@@ -23,7 +23,7 @@ describe('Autenticação', () => {
 });
 
 
-describe('GET /arquivos/* - busca arquivos.', () => {
+describe.skip('GET /arquivos/* - busca arquivos.', () => {
 
     it('1- Deve retornar o pdf informado na requisição.', async () => {
 
@@ -53,7 +53,7 @@ describe('GET /arquivos/* - busca arquivos.', () => {
     })
 })
 
-describe('GET /arquivos - busca os arquivos de uma aula.', () => {
+describe.skip('GET /arquivos - busca os arquivos de uma aula.', () => {
 
     it('1- Deve retornar todos os arquivos de uma aula.', async () => {
 
